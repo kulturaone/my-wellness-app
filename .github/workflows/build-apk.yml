@@ -61,6 +61,9 @@ jobs:
         with:
           path: app/src/main/assets/www
 
+      - name: Wait for artifact indexing
+        run: sleep 15
+
       - name: Deploy free iOS PWA to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
