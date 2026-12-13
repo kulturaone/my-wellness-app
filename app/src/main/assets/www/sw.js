@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-wellness-pwa-v0.0.1-1';
+const CACHE_NAME = 'my-wellness-pwa-v0.0.2-2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const PRECACHE_URLS = [
   './pwa-192x192.png',
   './pwa-512x512.png',
   './pwa-maskable-512x512.png',
-  './secret-console.html',
+  './neon-racer.html',
   './secret-gta.html',
   './secret-kombat.html',
   './secret-pool.html'

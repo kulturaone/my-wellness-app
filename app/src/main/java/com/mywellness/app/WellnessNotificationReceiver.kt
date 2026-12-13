@@ -68,29 +68,16 @@ class WellnessNotificationReceiver : BroadcastReceiver() {
                     )
                 }
             }
-            WellnessNotificationScheduler.SLOT_DR_BURGER_AM -> {
-                if (WellnessNotificationScheduler.ENABLE_DR_BURGER) {
-                    WellnessNotificationScheduler.scheduleSlot(
-                        context,
-                        WellnessNotificationScheduler.SLOT_DR_BURGER_AM,
-                        1002,
-                        WellnessNotificationScheduler.DR_BURGER_AM_HOUR,
-                        WellnessNotificationScheduler.DR_BURGER_AM_MINUTE,
-                        forceTomorrow = true
-                    )
-                }
-            }
-            WellnessNotificationScheduler.SLOT_DR_BURGER_PM -> {
-                if (WellnessNotificationScheduler.ENABLE_DR_BURGER) {
-                    WellnessNotificationScheduler.scheduleSlot(
-                        context,
-                        WellnessNotificationScheduler.SLOT_DR_BURGER_PM,
-                        1003,
-                        WellnessNotificationScheduler.DR_BURGER_PM_HOUR,
-                        WellnessNotificationScheduler.DR_BURGER_PM_MINUTE,
-                        forceTomorrow = true
-                    )
-                }
+            WellnessNotificationScheduler.SLOT_DR_BURGER_AM,
+            WellnessNotificationScheduler.SLOT_DR_BURGER_PM,
+            WellnessNotificationScheduler.SLOT_DR_BURGER_SNOOZE,
+            WellnessNotificationScheduler.SLOT_DR_BURGER_USER -> {
+                val raw = WellnessNotificationScheduler.loadStateSnapshot(context)
+                WellnessNotificationScheduler.syncDrBurgerSchedule(
+                    context,
+                    raw,
+                    minAfterMs = System.currentTimeMillis() + 65_000L
+                )
             }
             WellnessNotificationScheduler.SLOT_SELFCARE_AM -> {
                 if (WellnessNotificationScheduler.ENABLE_SELFCARE) {
@@ -183,19 +170,10 @@ class WellnessNotificationReceiver : BroadcastReceiver() {
                     postYesterdayRecap(context, state)
                 }
             }
-            WellnessNotificationScheduler.SLOT_DR_BURGER_AM -> {
-                if (WellnessNotificationScheduler.ENABLE_DR_BURGER) {
-                    postDrBurgerReminderIfNeeded(context, state, isMorning = true)
-                }
-            }
-            WellnessNotificationScheduler.SLOT_DR_BURGER_PM -> {
-                if (WellnessNotificationScheduler.ENABLE_DR_BURGER) {
-                    postDrBurgerReminderIfNeeded(context, state, isMorning = false)
-                }
-            }
+            WellnessNotificationScheduler.SLOT_DR_BURGER_USER,
             WellnessNotificationScheduler.SLOT_DR_BURGER_SNOOZE -> {
                 if (WellnessNotificationScheduler.ENABLE_DR_BURGER) {
-                    postDrBurgerSnoozeReminder(context, state)
+                    postUserDrBurgerReminder(context, state, intent)
                 }
             }
             WellnessNotificationScheduler.SLOT_SELFCARE_AM,
@@ -439,52 +417,45 @@ class WellnessNotificationReceiver : BroadcastReceiver() {
     }
 
     @SuppressLint("MissingPermission")
-    private fun postDrBurgerReminderIfNeeded(context: Context, state: JSONObject?, isMorning: Boolean) {
-        val cal = Calendar.getInstance()
-        val todayStr = formatDateStr(cal)
-        val slotKey = if (isMorning) "${todayStr}_6_10am" else "${todayStr}_8pm_1am"
+    private fun postUserDrBurgerReminder(context: Context, state: JSONObject?, intent: Intent?) {
+        val enabledPopups = state?.optJSONObject("enabledPopups")
+        if (enabledPopups != null && enabledPopups.has("drBurger") && !enabledPopups.optBoolean("drBurger", true)) {
+            return
+        }
 
-        val dismissedObj = state?.optJSONObject("drBurgerDismissed")
-        if (dismissedObj?.optBoolean(slotKey, false) == true) return
-
-        val savedThreat = state?.optJSONObject("drBurgerThreatsBySlot")?.optString(slotKey, "")?.trim()
-        val threatIdx = (cal.get(Calendar.DAY_OF_YEAR) + if (isMorning) 0 else 1) % drBurgerThreats.size
-        val threat = if (!savedThreat.isNullOrEmpty()) savedThreat else drBurgerThreats[threatIdx]
-
-        val title = if (isMorning) "🍔 Dr. Burger — Morning Dose" else "🍔 Dr. Burger — Evening Dose"
-        val shortText = "dont forget your medicine. - Dr Burger"
-        val expandedText = "$shortText\n$threat"
-
-        val notif = NotificationCompat.Builder(context, WellnessNotificationScheduler.CHANNEL_DR_BURGER)
-            .setSmallIcon(R.drawable.ic_stat_wellness)
-            .setContentTitle(title)
-            .setContentText(shortText)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(expandedText))
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setAutoCancel(true)
-            .setContentIntent(openAppIntent(context, if (isMorning) 2004 else 2005))
-            .build()
-
-        NotificationManagerCompat.from(context).notify(3004, notif)
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun postDrBurgerSnoozeReminder(context: Context, state: JSONObject?) {
-        val snoozeSlot = state?.optString("drBurgerSnoozeSlot", "") ?: ""
-        if (snoozeSlot.isNotEmpty() &&
-            state?.optJSONObject("drBurgerDismissed")?.optBoolean(snoozeSlot, false) == true
+        val slotKey = intent?.getStringExtra(WellnessNotificationScheduler.EXTRA_DRB_SLOT_KEY) ?: ""
+        if (slotKey.isNotEmpty() &&
+            state?.optJSONObject("drBurgerDismissed")?.optBoolean(slotKey, false) == true
         ) {
             return
         }
-        val savedThreat = if (snoozeSlot.isNotEmpty()) {
-            state?.optJSONObject("drBurgerThreatsBySlot")?.optString(snoozeSlot, "")?.trim()
+        // Skip if this medication was already marked taken today
+        if (slotKey.contains("_med_")) {
+            val parts = slotKey.split("_med_")
+            if (parts.size == 2) {
+                val taken = state?.optJSONObject("days")
+                    ?.optJSONObject(parts[0])
+                    ?.optJSONObject("medsTaken")
+                    ?.optBoolean(parts[1], false) == true
+                if (taken) return
+            }
+        }
+
+        val savedThreat = if (slotKey.isNotEmpty()) {
+            state?.optJSONObject("drBurgerThreatsBySlot")?.optString(slotKey, "")?.trim()
         } else {
             ""
         }
-        val threat = if (!savedThreat.isNullOrEmpty()) savedThreat else drBurgerThreats[0]
+        val cal = Calendar.getInstance()
+        val threatIdx = (cal.get(Calendar.DAY_OF_YEAR) + cal.get(Calendar.HOUR_OF_DAY)) % drBurgerThreats.size
+        val threat = if (!savedThreat.isNullOrEmpty()) savedThreat else drBurgerThreats[threatIdx]
 
-        val title = "🍔 Dr. Burger — 1-Hour Reminder"
-        val shortText = "Your 1-hour snooze is up! dont forget your medicine. - Dr Burger"
+        val title = intent?.getStringExtra(WellnessNotificationScheduler.EXTRA_DRB_TITLE)
+            ?.takeIf { it.isNotBlank() }
+            ?: "🍔 Dr. Burger Reminder"
+        val shortText = intent?.getStringExtra(WellnessNotificationScheduler.EXTRA_DRB_BODY)
+            ?.takeIf { it.isNotBlank() }
+            ?: "dont forget your medicine. - Dr Burger"
         val expandedText = "$shortText\n$threat"
 
         val notif = NotificationCompat.Builder(context, WellnessNotificationScheduler.CHANNEL_DR_BURGER)

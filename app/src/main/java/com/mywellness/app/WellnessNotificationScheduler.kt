@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.Build
 import org.json.JSONObject
 import java.util.Calendar
+import java.util.Locale
 import kotlin.random.Random
 
 object WellnessNotificationScheduler {
@@ -27,10 +28,14 @@ object WellnessNotificationScheduler {
     const val CHANNEL_MONTHLY_BACKUP = "wellness_monthly_backup"
 
     const val EXTRA_SLOT = "extra_notification_slot"
+    const val EXTRA_DRB_TITLE = "extra_drb_title"
+    const val EXTRA_DRB_BODY = "extra_drb_body"
+    const val EXTRA_DRB_SLOT_KEY = "extra_drb_slot_key"
     const val SLOT_RECAP = "recap"
     const val SLOT_DR_BURGER_AM = "dr_burger_am"
     const val SLOT_DR_BURGER_PM = "dr_burger_pm"
     const val SLOT_DR_BURGER_SNOOZE = "dr_burger_snooze"
+    const val SLOT_DR_BURGER_USER = "dr_burger_user"
     const val SLOT_SELFCARE_AM = "selfcare_am"
     const val SLOT_SELFCARE_PM = "selfcare_pm"
     const val SLOT_NOTES_AM = "notes_am"
@@ -80,45 +85,191 @@ object WellnessNotificationScheduler {
             .edit()
             .putString(KEY_STATE_JSON, stateJson)
             .apply()
-        syncDrBurgerSnooze(context, stateJson)
+        syncDrBurgerSchedule(context, stateJson)
     }
 
-    fun syncDrBurgerSnooze(context: Context, stateJson: String?) {
+    private fun format12h(hour24: Int, minute: Int): String {
+        val h12 = if (hour24 % 12 == 0) 12 else hour24 % 12
+        val ap = if (hour24 >= 12) "PM" else "AM"
+        return String.format(Locale.US, "%d:%02d %s", h12, minute, ap)
+    }
+
+    private fun dateKey(cal: Calendar): String {
+        return String.format(
+            Locale.US,
+            "%04d-%02d-%02d",
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH) + 1,
+            cal.get(Calendar.DAY_OF_MONTH)
+        )
+    }
+
+    private data class DrBurgerCandidate(
+        val triggerMs: Long,
+        val title: String,
+        val body: String,
+        val slotKey: String
+    )
+
+    fun syncDrBurgerSchedule(context: Context, stateJson: String?, minAfterMs: Long = 0L) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        // Always cancel legacy hardcoded AM/PM slots so Dr. Burger strictly follows user inputs
+        cancelSlot(context, SLOT_DR_BURGER_AM, 1002)
+        cancelSlot(context, SLOT_DR_BURGER_PM, 1003)
+
         if (!ENABLE_DR_BURGER || stateJson.isNullOrBlank()) {
-            cancelSlot(context, SLOT_DR_BURGER_SNOOZE, 1009)
+            cancelSlot(context, SLOT_DR_BURGER_USER, 1009)
             prefs.edit().remove(KEY_DR_BURGER_SNOOZE_MS).apply()
             return
         }
         try {
             val state = JSONObject(stateJson)
-            val snoozeUntil = state.optLong("drBurgerSnoozeUntil", 0L)
-            val snoozeSlot = state.optString("drBurgerSnoozeSlot", "")
-            val dismissed = snoozeSlot.isNotEmpty() &&
-                state.optJSONObject("drBurgerDismissed")?.optBoolean(snoozeSlot, false) == true
+            val enabledPopups = state.optJSONObject("enabledPopups")
+            if (enabledPopups != null && enabledPopups.has("drBurger") && !enabledPopups.optBoolean("drBurger", true)) {
+                cancelSlot(context, SLOT_DR_BURGER_USER, 1009)
+                prefs.edit().remove(KEY_DR_BURGER_SNOOZE_MS).apply()
+                return
+            }
+
             val now = System.currentTimeMillis()
-            if (snoozeUntil > now + 5_000L && !dismissed) {
-                val lastScheduled = prefs.getLong(KEY_DR_BURGER_SNOOZE_MS, 0L)
-                if (lastScheduled != snoozeUntil) {
-                    val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-                    val intent = Intent(context, WellnessNotificationReceiver::class.java).apply {
-                        putExtra(EXTRA_SLOT, SLOT_DR_BURGER_SNOOZE)
-                    }
-                    val pendingIntent = PendingIntent.getBroadcast(
-                        context,
-                        1009,
-                        intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
-                    alarmManager.setAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP,
-                        snoozeUntil,
-                        pendingIntent
-                    )
-                    prefs.edit().putLong(KEY_DR_BURGER_SNOOZE_MS, snoozeUntil).apply()
+            val floorMs = maxOf(now + 4_000L, minAfterMs)
+            val dismissedObj = state.optJSONObject("drBurgerDismissed")
+            val daysObj = state.optJSONObject("days")
+            val candidates = mutableListOf<DrBurgerCandidate>()
+
+            // 1. User's custom countdown timer
+            val customTimerUntil = state.optLong("drBurgerCustomTimerUntil", 0L)
+            val customMins = state.optInt("drBurgerCustomTimerMins", 0)
+            val customTimerKey = "timer_${customTimerUntil}"
+            val customDismissed = dismissedObj?.optBoolean(customTimerKey, false) == true
+            if (customTimerUntil > floorMs && !customDismissed) {
+                val tTitle = if (customMins > 0) "🍔 Dr. Burger — ${customMins}-Min Timer" else "🍔 Dr. Burger — Custom Timer"
+                val tBody = if (customMins > 0) {
+                    "Your ${customMins}-min timer is up! dont forget your medicine. - Dr Burger"
+                } else {
+                    "Your custom timer is up! dont forget your medicine. - Dr Burger"
                 }
+                candidates.add(DrBurgerCandidate(customTimerUntil, tTitle, tBody, customTimerKey))
+            }
+
+            // 2. User's custom snooze reminder
+            val snoozeUntil = state.optLong("drBurgerSnoozeUntil", 0L)
+            val snoozeMins = state.optInt("drBurgerSnoozeMins", 0)
+            val snoozeSlot = state.optString("drBurgerSnoozeSlot", "")
+            val snoozeDismissed = snoozeSlot.isNotEmpty() && dismissedObj?.optBoolean(snoozeSlot, false) == true
+            if (snoozeUntil > floorMs && !snoozeDismissed) {
+                val sTitle = if (snoozeMins > 0) "🍔 Dr. Burger — ${snoozeMins}-Min Snooze" else "🍔 Dr. Burger — Snooze Reminder"
+                val sBody = if (snoozeMins > 0) {
+                    "Your ${snoozeMins}-min snooze is up! dont forget your medicine. - Dr Burger"
+                } else {
+                    "Your snooze is up! dont forget your medicine. - Dr Burger"
+                }
+                candidates.add(DrBurgerCandidate(snoozeUntil, sTitle, sBody, snoozeSlot))
+            }
+
+            // 3. User's scheduled Medications (name, dose, unit & exact HH:MM time)
+            val medsArr = state.optJSONArray("medications")
+            if (medsArr != null) {
+                for (i in 0 until medsArr.length()) {
+                    val med = medsArr.optJSONObject(i) ?: continue
+                    if (!med.optBoolean("enabled", true)) continue
+                    val medId = med.optString("id", "")
+                    val medName = med.optString("name", "").trim().ifEmpty { "Medication" }
+                    val timeStr = med.optString("time", "").trim()
+                    val parts = timeStr.split(":")
+                    if (parts.size != 2) continue
+                    val hh = parts[0].toIntOrNull() ?: continue
+                    val mm = parts[1].toIntOrNull() ?: continue
+                    if (hh !in 0..23 || mm !in 0..59) continue
+
+                    val cal = Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY, hh)
+                        set(Calendar.MINUTE, mm)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }
+                    var dayStr = dateKey(cal)
+                    var slotKey = "${dayStr}_med_${medId}"
+                    val takenToday = daysObj?.optJSONObject(dayStr)?.optJSONObject("medsTaken")?.optBoolean(medId, false) == true
+                    val dismissedToday = dismissedObj?.optBoolean(slotKey, false) == true
+                    if (cal.timeInMillis <= floorMs || takenToday || dismissedToday) {
+                        cal.add(Calendar.DAY_OF_YEAR, 1)
+                        dayStr = dateKey(cal)
+                        slotKey = "${dayStr}_med_${medId}"
+                    }
+                    val doseVal = med.optDouble("startDose", med.optDouble("dose", 1.0))
+                    val doseStr = if (doseVal == doseVal.toInt().toDouble()) doseVal.toInt().toString() else String.format(Locale.US, "%.1f", doseVal)
+                    val unitStr = med.optString("unit", "mg").trim().ifEmpty { "dose" }
+                    candidates.add(
+                        DrBurgerCandidate(
+                            triggerMs = cal.timeInMillis,
+                            title = "🍔 Dr. Burger • ${format12h(hh, mm)} Meds",
+                            body = "Take ${medName} — ${doseStr} ${unitStr}",
+                            slotKey = slotKey
+                        )
+                    )
+                }
+            }
+
+            // 4. User's custom daily Dr. Burger times (appState.drBurgerTimes)
+            val timesArr = state.optJSONArray("drBurgerTimes")
+            if (timesArr != null) {
+                for (i in 0 until timesArr.length()) {
+                    val timeStr = timesArr.optString(i, "").trim()
+                    val parts = timeStr.split(":")
+                    if (parts.size != 2) continue
+                    val hh = parts[0].toIntOrNull() ?: continue
+                    val mm = parts[1].toIntOrNull() ?: continue
+                    if (hh !in 0..23 || mm !in 0..59) continue
+
+                    val cal = Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY, hh)
+                        set(Calendar.MINUTE, mm)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }
+                    var dayStr = dateKey(cal)
+                    var slotKey = "${dayStr}_t_${timeStr}"
+                    val dismissedToday = dismissedObj?.optBoolean(slotKey, false) == true
+                    if (cal.timeInMillis <= floorMs || dismissedToday) {
+                        cal.add(Calendar.DAY_OF_YEAR, 1)
+                        dayStr = dateKey(cal)
+                        slotKey = "${dayStr}_t_${timeStr}"
+                    }
+                    candidates.add(
+                        DrBurgerCandidate(
+                            triggerMs = cal.timeInMillis,
+                            title = "🍔 Dr. Burger • ${format12h(hh, mm)} Reminder",
+                            body = "dont forget your medicine. - Dr Burger",
+                            slotKey = slotKey
+                        )
+                    )
+                }
+            }
+
+            val next = candidates.minByOrNull { it.triggerMs }
+            if (next != null) {
+                val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+                val intent = Intent(context, WellnessNotificationReceiver::class.java).apply {
+                    putExtra(EXTRA_SLOT, SLOT_DR_BURGER_USER)
+                    putExtra(EXTRA_DRB_TITLE, next.title)
+                    putExtra(EXTRA_DRB_BODY, next.body)
+                    putExtra(EXTRA_DRB_SLOT_KEY, next.slotKey)
+                }
+                val pendingIntent = PendingIntent.getBroadcast(
+                    context,
+                    1009,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                alarmManager.setAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    next.triggerMs,
+                    pendingIntent
+                )
+                prefs.edit().putLong(KEY_DR_BURGER_SNOOZE_MS, next.triggerMs).apply()
             } else {
-                cancelSlot(context, SLOT_DR_BURGER_SNOOZE, 1009)
+                cancelSlot(context, SLOT_DR_BURGER_USER, 1009)
                 prefs.edit().remove(KEY_DR_BURGER_SNOOZE_MS).apply()
             }
         } catch (_: Exception) {
@@ -148,7 +299,7 @@ object WellnessNotificationScheduler {
             "Dr. Burger Medicine Reminders",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "Twice-daily AM and PM medicine reminders from Dr. Burger."
+            description = "Custom medicine, taper schedule, and timer reminders from Dr. Burger."
         }
 
         val selfCareChannel = NotificationChannel(
@@ -208,13 +359,8 @@ object WellnessNotificationScheduler {
             cancelSlot(context, SLOT_RECAP, 1001)
         }
 
-        if (ENABLE_DR_BURGER) {
-            scheduleSlot(context, SLOT_DR_BURGER_AM, 1002, DR_BURGER_AM_HOUR, DR_BURGER_AM_MINUTE)
-            scheduleSlot(context, SLOT_DR_BURGER_PM, 1003, DR_BURGER_PM_HOUR, DR_BURGER_PM_MINUTE)
-        } else {
-            cancelSlot(context, SLOT_DR_BURGER_AM, 1002)
-            cancelSlot(context, SLOT_DR_BURGER_PM, 1003)
-        }
+        // Dr. Burger alarms strictly follow the user's configured times, medications & timers
+        syncDrBurgerSchedule(context, loadStateSnapshot(context))
 
         if (ENABLE_SELFCARE) {
             scheduleSlot(context, SLOT_SELFCARE_AM, 1004, SELFCARE_AM_HOUR, SELFCARE_AM_MINUTE)
@@ -245,7 +391,6 @@ object WellnessNotificationScheduler {
         }
 
         scheduleNextInputReminder(context, forceNew = false)
-        syncDrBurgerSnooze(context, loadStateSnapshot(context))
     }
 
     fun scheduleNextInputReminder(context: Context, forceNew: Boolean = false) {

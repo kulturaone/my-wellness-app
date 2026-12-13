@@ -60,6 +60,7 @@ class MainActivity : AppCompatActivity() {
     private var pendingExportJson: String? = null
     private var pendingExportPngBase64: String? = null
     private var pendingExportWavBase64: String? = null
+    private var pendingExportIcs: String? = null
     private val syncHandler = Handler(Looper.getMainLooper())
     private val periodicSyncRunnable = object : Runnable {
         override fun run() {
@@ -124,6 +125,23 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, "Beat Lab WAV saved!", Toast.LENGTH_SHORT).show()
                 } catch (_: Exception) {
                     Toast.makeText(this, "Could not save WAV audio file.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+    private val createIcsLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("text/calendar")) { uri: Uri? ->
+            val payload = pendingExportIcs
+            pendingExportIcs = null
+            if (uri != null && payload != null) {
+                try {
+                    contentResolver.openOutputStream(uri)?.use { stream ->
+                        stream.write(payload.toByteArray(Charsets.UTF_8))
+                        stream.flush()
+                    }
+                    Toast.makeText(this, "Calendar (.ics) saved — tap to import!", Toast.LENGTH_SHORT).show()
+                } catch (_: Exception) {
+                    Toast.makeText(this, "Could not save .ics calendar file.", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -307,6 +325,21 @@ class MainActivity : AppCompatActivity() {
                     } catch (_: Exception) {
                         pendingExportWavBase64 = null
                         Toast.makeText(this@MainActivity, "Unable to open Save Audio dialog.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                return true
+            }
+
+            @JavascriptInterface
+            fun exportIcsCalendar(filename: String, icsContent: String): Boolean {
+                val safeName = if (filename.isNotBlank()) filename else "my-wellness-schedule.ics"
+                pendingExportIcs = icsContent
+                runOnUiThread {
+                    try {
+                        createIcsLauncher.launch(safeName)
+                    } catch (_: Exception) {
+                        pendingExportIcs = null
+                        Toast.makeText(this@MainActivity, "Unable to open Save Calendar (.ics) dialog.", Toast.LENGTH_SHORT).show()
                     }
                 }
                 return true
@@ -564,7 +597,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun installSecretGameTrigger() {
         if (!::webView.isInitialized) return
-        val script = "(function(){\n  if (window.__wellnessSecretHooked) return;\n  window.__wellnessSecretHooked = true;\n  var FRAME_ID = '__wellness_secret_console_frame';\n  var ASSET_MAP = {\n    console: 'https://appassets.androidplatform.net/assets/www/secret-console.html',\n    gta: 'https://appassets.androidplatform.net/assets/www/secret-gta.html',\n    kombat: 'https://appassets.androidplatform.net/assets/www/secret-kombat.html',\n    pool: 'https://appassets.androidplatform.net/assets/www/secret-pool.html'\n  };\n  function notifySecretState(active) {\n    try { window.postMessage({ type: 'WELLNESS_SECRET_GAME_STATE', active: Boolean(active) }, '*'); } catch (_) {}\n  }\n  function openSecretView(kind) {\n    var src = ASSET_MAP[kind] || ASSET_MAP.console;\n    var existing = document.getElementById(FRAME_ID);\n    if (existing) {\n      existing.src = src;\n      notifySecretState(true);\n      return;\n    }\n    var f = document.createElement('iframe');\n    f.id = FRAME_ID;\n    f.src = src;\n    f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#07060e;';\n    document.body.appendChild(f);\n    notifySecretState(true);\n  }\n  function closeSecretView() {\n    var f = document.getElementById(FRAME_ID);\n    if (f) {\n      f.remove();\n      notifySecretState(false);\n      return true;\n    }\n    return false;\n  }\n  window.__closeSecretKombat = closeSecretView;\n  window.__closeSecretGta = closeSecretView;\n  window.__closeSecretConsole = closeSecretView;\n\n  window.addEventListener('message', function(ev) {\n    if (!ev || !ev.data || !ev.data.type) return;\n    var t = ev.data.type;\n    if (t === 'LAUNCH_SECRET_GAME' && ev.data.game) {\n      openSecretView(ev.data.game);\n    } else if (t === 'BACK_TO_SECRET_CONSOLE') {\n      openSecretView('console');\n    } else if (t === 'CLOSE_SECRET_CONSOLE' || t === 'CLOSE_SECRET_GTA' || t === 'CLOSE_SECRET_KOMBAT' || t === 'CLOSE_SECRET_GAME') {\n      closeSecretView();\n    }\n  });\n\n  var taps = 0, lastTap = 0;\n  var logo = document.querySelector('.header-row-1') || document.querySelector('.brand-icon') || document.querySelector('.brand-title');\n  if (logo) {\n    logo.style.cursor = 'pointer';\n    logo.addEventListener('click', function() {\n      var now = Date.now();\n      if (now - lastTap > 1600) taps = 0;\n      taps++;\n      lastTap = now;\n      if (taps >= 3) {\n        taps = 0;\n        openSecretView('console');\n      }\n    });\n  }\n})();"
+        val script = "(function(){\n  if (window.__wellnessSecretHooked) return;\n  window.__wellnessSecretHooked = true;\n  var FRAME_ID = '__wellness_secret_console_frame';\n  var ASSET_MAP = {\n    racer: 'https://appassets.androidplatform.net/assets/www/neon-racer.html',\n    gta: 'https://appassets.androidplatform.net/assets/www/secret-gta.html',\n    kombat: 'https://appassets.androidplatform.net/assets/www/secret-kombat.html',\n    pool: 'https://appassets.androidplatform.net/assets/www/secret-pool.html'\n  };\n  function notifySecretState(active) {\n    try { window.postMessage({ type: 'WELLNESS_SECRET_GAME_STATE', active: Boolean(active) }, '*'); } catch (_) {}\n  }\n  function openSecretView(kind) {\n    var src = ASSET_MAP[kind];\n    if (!src) return;\n    var existing = document.getElementById(FRAME_ID);\n    if (existing) {\n      existing.src = src;\n      notifySecretState(true);\n      return;\n    }\n    var f = document.createElement('iframe');\n    f.id = FRAME_ID;\n    f.src = src;\n    f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#07060e;';\n    document.body.appendChild(f);\n    notifySecretState(true);\n  }\n  function closeSecretView() {\n    var f = document.getElementById(FRAME_ID);\n    if (f) {\n      f.remove();\n      notifySecretState(false);\n      return true;\n    }\n    return false;\n  }\n  window.__closeSecretKombat = closeSecretView;\n  window.__closeSecretGta = closeSecretView;\n  window.__closeSecretConsole = closeSecretView;\n\n  window.addEventListener('message', function(ev) {\n    if (!ev || !ev.data || !ev.data.type) return;\n    var t = ev.data.type;\n    if (t === 'LAUNCH_SECRET_GAME' && ev.data.game) {\n      openSecretView(ev.data.game);\n    } else if (t === 'BACK_TO_SECRET_CONSOLE' || t === 'CLOSE_SECRET_CONSOLE' || t === 'CLOSE_SECRET_GTA' || t === 'CLOSE_SECRET_KOMBAT' || t === 'CLOSE_SECRET_GAME') {\n      closeSecretView();\n    }\n  });\n})();"
         webView.evaluateJavascript(script, null)
     }
 
