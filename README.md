@@ -1,25 +1,16 @@
-# My Wellness App — Android APK + Free iOS Home Screen App (v0.0.2)
+# My Wellness App — GitHub Pages Web App (v0.0.3)
 
-Both Android and iPhone share the exact same single web bundle inside `app/src/main/assets/www/` (including your wellness app and all secret arcade games).
+Hosted directly on **GitHub Pages** so every push updates every iPhone, Android, and desktop user globally within seconds — no app store review and no APK reinstalls.
 
-## Android: Build APK in the Cloud with GitHub Actions (Free, No Android Studio)
-1. Create a GitHub repository and upload all files from this folder (including `.github/workflows/build-apk.yml`).
-2. Open the **Actions** tab and wait ~2 minutes for **Build Android APK & iOS PWA** to finish.
-3. Download `com.mywellness.app-v0.0.2-debug-apk` from **Artifacts**, transfer `app-debug.apk` to your Android phone, and tap to install.
-   - *Tip when resetting to v0.0.1 (code 1):* Export a JSON backup first, uninstall any older debug build with a higher version code, then install the fresh v0.0.1 APK and import your backup.
+## Deploy & Instant Global Updates (Free Forever)
+1. Upload or push all files from this folder to your GitHub repository (including `.github/workflows/deploy-pages.yml` and `docs/`).
+2. In GitHub, open **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**.
+3. Wait ~20 seconds for **Deploy to GitHub Pages** to go green. Open your live `https://<username>.github.io/<repo>/` link:
+   - **iPhone / iPad (Safari):** Tap **Share > Add to Home Screen** for a full-screen app icon.
+   - **Android (Chrome):** Tap **Menu > Add to Home screen / Install app**.
+   - **Updates:** Push any new version to `main` — every installed phone pulls the latest update automatically next time it opens online (while continuing to work offline in between).
 
-## iPhone / iPad: Free Home Screen App via GitHub Pages ($0 Forever, Never Expires)
-1. In your GitHub repo, go to **Settings > Pages**.
-2. Under **Build and deployment > Source**, select **GitHub Actions**.
-3. Re-run (or push to) the workflow — the `deploy-ios-pwa` job publishes `app/src/main/assets/www/` to your free GitHub Pages URL.
-4. Open that URL in **Safari** on your iPhone, tap **Share**, and tap **Add to Home Screen**. It launches full-screen offline with your app icon and all secret arcade games.
-
-## Local Android Build (Optional)
-- Open this folder in **Android Studio** and click **Build > Build Bundle(s) / APK(s) > Build APK(s)**, or run `gradle assembleDebug`.
-
-## Package Details
-- Application Name: My Wellness App
-- Package ID: com.mywellness.app
-- Version: 0.0.2 (code 2)
-- Min SDK: Android 24 · Target SDK: Android 35
-- Shared App Bundle: `app/src/main/assets/www/index.html`
+## Included Files
+- `docs/index.html` — Exact wellness app HTML
+- `docs/manifest.webmanifest` & `docs/sw.js` — Standalone PWA install + network-first instant updates + offline cache
+- `docs/secret-gta.html`, `docs/neon-racer.html`, `docs/secret-kombat.html`, `docs/secret-pool.html`, `docs/secret-tetris.html` — All 5 built-in offline arcade games
