@@ -1,4 +1,5 @@
-const CACHE_NAME = 'my-wellness-pages-v0.0.3';
+const CACHE_PREFIX = 'my-wellness-pages-';
+const CACHE_NAME = CACHE_PREFIX + 'v0.0.3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -14,16 +15,34 @@ const PRECACHE_URLS = [
   './secret-tetris.html'
 ];
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        PRECACHE_URLS.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k.startsWith(CACHE_PREFIX))
+          .map((k) => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });
@@ -33,26 +52,38 @@ self.addEventListener('fetch', (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Network-first for HTML so every GitHub Pages push delivers instant global updates
-  if (event.request.mode === 'navigate' || reqUrl.pathname.endsWith('.html')) {
+  // Network-first with HTTP cache bypass for HTML, games & manifest so every GitHub Pages push updates globally on first open
+  const isFreshDoc =
+    event.request.mode === 'navigate' ||
+    reqUrl.pathname.endsWith('.html') ||
+    reqUrl.pathname.endsWith('/') ||
+    reqUrl.pathname.endsWith('manifest.webmanifest');
+
+  if (isFreshDoc) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-cache' })
+      fetch(event.request, { cache: 'reload' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(event.request).then((hit) => hit || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(event.request, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html'))
+        )
     );
     return;
   }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
+      const networkFetch = fetch(event.request, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
         .catch(() => cached);
