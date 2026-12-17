@@ -1,9 +1,0 @@
-R_DEF: Internal format may change without notice
-local
-drawable ic_splash_blank
-drawable ic_splash_logo
-drawable ic_stat_wellness
-mipmap ic_launcher
-mipmap ic_launcher_round
-string app_name
-style Theme.MyWellnessApp
