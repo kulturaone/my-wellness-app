@@ -12,7 +12,17 @@ const PRECACHE_URLS = [
   './secret-gta.html',
   './secret-kombat.html',
   './secret-pool.html',
-  './secret-tetris.html'
+  './secret-tetris.html',
+  './secret-brawler.html',
+  './secret-cctv.html',
+  './secret-hockey.html',
+  './secret-hoopsjam.html',
+  './secret-rungun.html',
+  './secret-shmup.html',
+  './secret-lightgun.html',
+  './secret-dungeon.html',
+  './secret-boxing.html',
+  './secret-runner.html'
 ];
 
 self.addEventListener('message', (event) => {

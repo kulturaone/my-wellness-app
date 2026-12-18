@@ -13,4 +13,4 @@ Hosted directly on **GitHub Pages** so every push updates every iPhone, Android,
 ## Included Files
 - `docs/index.html` — Exact wellness app HTML
 - `docs/manifest.webmanifest` & `docs/sw.js` — Standalone PWA install + network-first instant updates + offline cache
-- `docs/secret-gta.html`, `docs/neon-racer.html`, `docs/secret-kombat.html`, `docs/secret-pool.html`, `docs/secret-tetris.html` — All 5 built-in offline arcade games
+- `docs/secret-gta.html`, `docs/neon-racer.html`, `docs/secret-kombat.html`, `docs/secret-pool.html`, `docs/secret-tetris.html`, `docs/secret-brawler.html`, `docs/secret-cctv.html`, `docs/secret-hockey.html`, `docs/secret-hoopsjam.html`, `docs/secret-rungun.html`, `docs/secret-shmup.html`, `docs/secret-lightgun.html`, `docs/secret-dungeon.html`, `docs/secret-boxing.html` — All 14 built-in offline arcade games

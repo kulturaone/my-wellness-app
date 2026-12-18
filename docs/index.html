@@ -3998,6 +3998,77 @@
       display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
 
+    /* Gentle "Compare Last Week" Sparkline inside Tracker Details */
+    .tracker-spark-box {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--card-sub); border: 1px solid var(--border-main);
+    }
+    .tracker-spark-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums;
+    }
+    .tracker-spark-title { font-weight: 700; color: var(--text-soft); letter-spacing: 0.02em; }
+    .tracker-spark-delta {
+      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: var(--card-pill); color: var(--text-soft);
+    }
+    .tracker-spark-delta.good { background: var(--emerald-bg); color: var(--emerald-text); }
+    .tracker-spark-delta.warn { background: var(--amber-bg); color: var(--amber-text); }
+    .tracker-spark-svg { width: 100%; height: 34px; display: block; overflow: visible; }
+    .tracker-spark-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 9.5px; color: var(--text-muted);
+    }
+
+    /* Weekly Recap Local Pattern Cards */
+    .recap-patterns-wrap {
+      display: flex; flex-direction: column; gap: 7px; margin-top: 10px;
+    }
+    .recap-patterns-kicker {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .recap-pattern-card {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 9px 11px; border-radius: 10px;
+      background: var(--card-sub); border: 1px solid var(--border-main);
+      font-size: 11.5px; line-height: 1.42; color: var(--text-main);
+    }
+    .recap-pattern-icon { font-size: 16px; line-height: 1.1; flex-shrink: 0; }
+    .recap-pattern-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 1px; }
+
+    /* Offline Safety Net Banners & Modals */
+    .safety-net-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--card-bg); border: 1px solid var(--amber-border);
+      font-size: 11.5px; line-height: 1.4; color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+    .safety-net-banner.recovery {
+      border-color: var(--emerald-border); background: var(--emerald-bg);
+    }
+    .import-summary-bar {
+      padding: 9px 11px; border-radius: 10px;
+      background: var(--emerald-bg); border: 1px solid var(--emerald-border);
+      font-size: 12px; font-weight: 700; color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+    .import-cat-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .import-cat-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 9px;
+      background: var(--card-sub); border: 1px solid var(--border-main);
+      font-size: 12px; cursor: pointer;
+    }
+    .import-cat-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--emerald-accent); cursor: pointer; }
+    .snapshot-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 11px; border-radius: 10px;
+      background: var(--card-sub); border: 1px solid var(--border-main);
+    }
+
     /* Secondary / Fun Blocks Collapsed by Default */
     .fun-collapse-card { padding: 0; overflow: hidden; }
     .fun-collapse-header {
@@ -4608,7 +4679,7 @@
     <!-- 1. CALM COMPACT HEADER (MAX 2–3 PRIMARY BADGES, EXTRAS BEHIND •••) -->
     <header class="card app-header">
       <div class="header-top-compact">
-        <div class="header-brand-wrap">
+        <div id="header-brand-logo-trigger" class="header-brand-wrap" style="cursor:pointer; user-select:none; -webkit-user-select:none;">
           <div class="brand-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 7h16" /><path d="M7 12h10" /><path d="M10 17h4" />
@@ -4803,6 +4874,34 @@
         </div>
       </div>
       <button type="button" id="dismiss-timer-done-notif-btn" class="btn-secondary-sm" style="padding:4px 10px; font-size:11px;">Dismiss</button>
+    </section>
+
+    <!-- OFFLINE RELIABILITY BANNERS (IndexedDB Auto-Recovery & 7+ Day Export Reminder) -->
+    <section id="idb-recovery-banner" class="safety-net-banner recovery hidden" role="status" aria-live="polite">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <span style="font-size:18px; line-height:1;">🛟</span>
+        <div style="min-width:0;">
+          <div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--emerald-text);">Local Recovery Snapshot Available</div>
+          <div id="idb-recovery-banner-text" style="font-size:11.5px; color:var(--text-main);">Saved data found in IndexedDB after a browser cache clear.</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" id="idb-recovery-restore-btn" class="btn-primary-sm" style="padding:5px 10px; font-size:11px;">Restore Now</button>
+        <button type="button" id="idb-recovery-dismiss-btn" class="btn-secondary-sm" style="padding:5px 8px; font-size:11px;">Dismiss</button>
+      </div>
+    </section>
+
+    <section id="export-reminder-banner" class="safety-net-banner hidden" role="status" aria-live="polite">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <span style="font-size:16px; line-height:1;">💾</span>
+        <div id="export-reminder-banner-text" style="font-size:11.5px; color:var(--text-main);">
+          It&apos;s been 7+ days since your last JSON backup—save a quick offline copy anytime.
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" id="export-reminder-now-btn" class="btn-primary-sm" style="padding:4px 10px; font-size:11px;">Export Now</button>
+        <button type="button" id="export-reminder-snooze-btn" class="btn-secondary-sm" style="padding:4px 8px; font-size:11px;">Later</button>
+      </div>
     </section>
 
     <!-- DAILY-FIRST QUICK FOCUS FILTER (Defaults to Daily Flow to keep screen calm) -->
@@ -5075,6 +5174,7 @@
               <button type="submit" class="log-submit-btn">Log</button>
             </form>
           </div>
+          <div id="spark-calories" class="tracker-spark-box"></div>
         </div>
       </div>
     </section>
@@ -5118,6 +5218,7 @@
             <button type="button" class="urge-btn" data-urge-habit="nicotine">🌊 Ride Out Urge (3m)</button>
             <span id="urge-tally-nicotine" class="urge-tally">0 survived · ~$0 saved</span>
           </div>
+          <div id="spark-nicotine" class="tracker-spark-box"></div>
         </div>
       </div>
     </section>
@@ -5157,6 +5258,7 @@
             <button type="button" class="urge-btn" data-urge-habit="smokeVape">🌊 Ride Out Urge (3m)</button>
             <span id="urge-tally-smokeVape" class="urge-tally">0 survived · ~$0 saved</span>
           </div>
+          <div id="spark-smokeVape" class="tracker-spark-box"></div>
         </div>
       </div>
     </section>
@@ -5199,6 +5301,7 @@
             <button type="button" class="urge-btn" data-urge-habit="drinking">🌊 Ride Out Urge (3m)</button>
             <span id="urge-tally-drinking" class="urge-tally">0 survived · ~$0 saved</span>
           </div>
+          <div id="spark-drinking" class="tracker-spark-box"></div>
         </div>
       </div>
     </section>
@@ -5242,6 +5345,7 @@
             <button type="button" class="urge-btn" data-urge-habit="weed">🌊 Ride Out Urge (3m)</button>
             <span id="urge-tally-weed" class="urge-tally">0 survived · ~$0 saved</span>
           </div>
+          <div id="spark-weed" class="tracker-spark-box"></div>
         </div>
       </div>
     </section>
@@ -5370,6 +5474,7 @@
             <input type="text" id="caf-custom-note-input" class="text-input caf-note-field" maxlength="40" placeholder="Drink / note (optional)" />
             <button type="submit" id="log-caf-custom-btn" class="log-submit-btn">+ Add mg</button>
           </form>
+          <div id="spark-caffeine" class="tracker-spark-box"></div>
         </div>
       </div>
     </section>
@@ -5408,6 +5513,7 @@
           <p id="wellness-quote-text" class="quote-body">&ldquo;Check in honestly anytime—small awareness shifts lead to steady days.&rdquo;</p>
           <div id="wellness-quote-author" class="quote-author">— My Wellness App</div>
         </div>
+        <div id="spark-wellness" class="tracker-spark-box"></div>
       </div>
     </section>
 
@@ -5654,6 +5760,10 @@
             <div id="daily-idea-title" style="font-size:13px; font-weight:700;">Go out for coffee at a local spot</div>
             <div id="daily-idea-sub" style="font-size:11px; color:var(--text-muted); margin-top:2px;">Step outside, grab a drink, and reset your scenery.</div>
           </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid var(--border-main);">
+          <span style="font-size:11px; color:var(--text-muted);">Need a quick offline reset?</span>
+          <button type="button" id="launch-side-quest-irl-btn" class="btn-secondary-sm" style="padding:5px 10px; font-size:10.5px;">⚡ Side Quest: 60s IRL</button>
         </div>
       </div>
     </section>
@@ -6413,9 +6523,71 @@
       <div id="recap-summary-banner" class="settings-box" style="padding:10px 12px; background:var(--emerald-bg); border-color:var(--emerald-border); font-size:12px; line-height:1.45; color:var(--text-main); font-weight:600;">
         Solid week of showing up.
       </div>
+      <div id="recap-patterns-wrap" class="recap-patterns-wrap">
+        <div class="recap-patterns-kicker">Local Log Patterns (100% Offline)</div>
+        <div id="recap-patterns-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+      </div>
       <div class="modal-footer" style="margin-top:12px; justify-content:space-between;">
         <button type="button" id="open-flex-card-recap-btn" class="btn-secondary-sm" style="padding:8px 14px;">📸 Flex Card</button>
         <button type="button" id="dismiss-weekly-recap-btn" class="btn-primary-sm" style="padding:8px 18px;">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL A3B: SELECTIVE JSON IMPORT PREVIEW -->
+  <div id="import-preview-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:430px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">📦 Import Backup Preview</h2>
+          <p id="import-preview-meta" class="modal-sub">Inspect &amp; pick what to restore before overwriting</p>
+        </div>
+        <button type="button" id="close-import-preview-btn" class="icon-btn">×</button>
+      </div>
+      <div id="import-preview-summary" class="import-summary-bar">0 logs · 0 notes · 0 tasks · 0 custom presets</div>
+      <div class="import-cat-list">
+        <label class="import-cat-row">
+          <span><strong>Daily Logs, Caps &amp; Mood</strong><br><small id="imp-cat-logs-sub" style="color:var(--text-muted);">0 entries across 0 days</small></span>
+          <input type="checkbox" id="imp-chk-logs" checked />
+        </label>
+        <label class="import-cat-row">
+          <span><strong>Notes, Letters &amp; Late Thoughts</strong><br><small id="imp-cat-notes-sub" style="color:var(--text-muted);">0 saved items</small></span>
+          <input type="checkbox" id="imp-chk-notes" checked />
+        </label>
+        <label class="import-cat-row">
+          <span><strong>Planner Tasks &amp; Grocery List</strong><br><small id="imp-cat-tasks-sub" style="color:var(--text-muted);">0 tasks</small></span>
+          <input type="checkbox" id="imp-chk-tasks" checked />
+        </label>
+        <label class="import-cat-row">
+          <span><strong>Custom Presets, Timers &amp; Settings</strong><br><small id="imp-cat-presets-sub" style="color:var(--text-muted);">0 custom presets</small></span>
+          <input type="checkbox" id="imp-chk-presets" checked />
+        </label>
+        <label class="import-cat-row">
+          <span><strong>Rob&apos;s Learned Facts &amp; Arcade Saves</strong><br><small id="imp-cat-rob-sub" style="color:var(--text-muted);">0 learned facts</small></span>
+          <input type="checkbox" id="imp-chk-rob" checked />
+        </label>
+      </div>
+      <div class="modal-footer" style="margin-top:12px; justify-content:space-between;">
+        <button type="button" id="cancel-import-preview-btn" class="btn-secondary-sm" style="padding:8px 14px;">Cancel</button>
+        <button type="button" id="confirm-import-preview-btn" class="btn-primary-sm" style="padding:8px 16px;">Restore Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL A3C: INDEXEDDB 3-DAY ROLLING SNAPSHOTS -->
+  <div id="idb-snapshots-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:430px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">🛟 3-Day Local Snapshots</h2>
+          <p class="modal-sub">Automatic IndexedDB safety net (protects logs, notes &amp; Rob&apos;s memory)</p>
+        </div>
+        <button type="button" id="close-snapshots-modal-btn" class="icon-btn">×</button>
+      </div>
+      <div id="idb-snapshots-list" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+      <div class="modal-footer" style="margin-top:12px; justify-content:space-between;">
+        <button type="button" id="save-snapshot-now-btn" class="btn-secondary-sm" style="padding:8px 12px;">+ Snapshot Now</button>
+        <button type="button" id="dismiss-snapshots-modal-btn" class="btn-primary-sm" style="padding:8px 16px;">Done</button>
       </div>
     </div>
   </div>
@@ -6976,6 +7148,7 @@
               <button type="button" id="export-json-btn" class="btn-primary-sm" style="padding:6px 12px; font-size:11.5px;">⬇ Export JSON File</button>
               <label for="import-json-input" class="btn-secondary-sm" style="cursor:pointer;">⬆ Import JSON File</label>
               <input type="file" id="import-json-input" accept=".json,application/json,text/plain" class="hidden" />
+              <button type="button" id="open-snapshots-modal-btn" class="btn-secondary-sm">🛟 3-Day Snapshots</button>
               <button type="button" id="copy-json-btn" class="btn-secondary-sm">📋 Copy JSON</button>
               <button type="button" id="toggle-paste-json-btn" class="btn-secondary-sm">📥 Paste JSON</button>
             </div>
@@ -7128,6 +7301,80 @@
       <div class="modal-footer" style="justify-content:flex-end;">
         <button type="button" id="ics-export-done-btn" class="btn-secondary-sm">Done</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL B1e: ANTI-SCROLL CALLOUT TIMER (v0.0.3) -->
+  <div id="anti-scroll-callout-modal" class="modal-backdrop hidden" style="z-index:99997;" role="dialog" aria-modal="true" aria-labelledby="anti-scroll-title">
+    <div class="modal-card" style="max-width:410px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="anti-scroll-title" class="modal-title">⏱️ Quick Check-In</h2>
+          <p id="anti-scroll-sub" class="modal-sub">20+ minutes straight of tapping around</p>
+        </div>
+        <button type="button" id="close-anti-scroll-btn" class="icon-btn" aria-label="Close anti-scroll callout">×</button>
+      </div>
+      <div style="background:var(--card-sub); border:1px solid var(--border-strong); border-radius:11px; padding:14px 13px; font-size:14px; font-weight:700; line-height:1.45; color:var(--text-main);">
+        &ldquo;Hey, are you tracking your day or just hiding in here from your tasks?&rdquo;
+      </div>
+      <div id="anti-scroll-meta" style="font-size:11.5px; color:var(--text-muted); line-height:1.45;">
+        Focus Timers and Meditation don&apos;t trigger this—only continuous scrolling &amp; tapping around.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px; margin-top:2px;">
+        <button type="button" id="anti-scroll-focus-btn" class="btn-primary-sm" style="height:38px; justify-content:center;">▶ Start 25m Focus Block</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+          <button type="button" id="anti-scroll-tasks-btn" class="btn-secondary-sm" style="height:36px; justify-content:center;">📋 Jump to Tasks</button>
+          <button type="button" id="anti-scroll-snooze-btn" class="btn-secondary-sm" style="height:36px; justify-content:center;">I&apos;m tracking (20m)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL B1f: SIDE QUEST: 60 SECONDS IRL POPUP (v0.0.3) -->
+  <div id="side-quest-irl-modal" class="modal-backdrop hidden" style="z-index:99997;" role="dialog" aria-modal="true" aria-labelledby="side-quest-irl-title">
+    <div class="modal-card" style="max-width:410px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="side-quest-irl-title" class="modal-title">⚡ Side Quest: 60 Seconds IRL</h2>
+          <p id="side-quest-irl-sub" class="modal-sub">One tiny offline reset before you keep scrolling</p>
+        </div>
+        <button type="button" id="close-side-quest-btn" class="icon-btn" aria-label="Close side quest">×</button>
+      </div>
+      <div style="background:var(--card-sub); border:1px solid var(--border-strong); border-radius:12px; padding:15px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div id="side-quest-emoji" style="font-size:30px; line-height:1;">💧</div>
+        <div id="side-quest-prompt" style="font-size:15px; font-weight:800; line-height:1.38; color:var(--text-main);">Go drink half a glass of water right now.</div>
+        <div id="side-quest-hint" style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Step away from the screen for a minute—your eyes and brain will thank you.</div>
+        <div style="width:100%; margin-top:4px;">
+          <div id="side-quest-clock" class="mono tabular" style="font-size:26px; font-weight:800; color:var(--emerald-text); letter-spacing:0.04em;">01:00</div>
+          <div style="width:100%; height:6px; border-radius:999px; background:var(--border-main); overflow:hidden; margin-top:6px;">
+            <div id="side-quest-bar" style="width:100%; height:100%; background:var(--emerald-accent); transition:width 0.25s linear;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+          <button type="button" id="side-quest-timer-btn" class="btn-primary-sm" style="height:38px; justify-content:center;">▶ Start 60s</button>
+          <button type="button" id="side-quest-complete-btn" class="btn-secondary-sm" style="height:38px; justify-content:center; font-weight:700; color:var(--emerald-text);">✓ Done IRL</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <button type="button" id="side-quest-reroll-btn" class="btn-secondary-sm" style="height:32px; font-size:11px;">↻ Reroll Quest</button>
+          <button type="button" id="side-quest-skip-btn" class="btn-secondary-sm" style="height:32px; font-size:11px;">Skip for now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL B1g: SECRET 3-TAP LOGO MENU (HIDDEN ARCADE VAULT) -->
+  <div id="secret-logo-arcade-modal" class="modal-backdrop hidden" style="z-index:99998;" role="dialog" aria-modal="true" aria-labelledby="secret-logo-arcade-title">
+    <div class="modal-card" style="max-width:440px; max-height:86vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <div>
+          <h2 id="secret-logo-arcade-title" class="modal-title">🕹️ Secret Menu</h2>
+          <p class="modal-sub">Hidden 16-bit games vault • Unlocked via 3-tap logo</p>
+        </div>
+        <button type="button" id="close-secret-logo-arcade-btn" class="icon-btn" aria-label="Close secret menu">×</button>
+      </div>
+      <div id="secret-logo-arcade-list" class="games-emoji-list" style="overflow-y:auto; padding:2px 0 4px;"></div>
     </div>
   </div>
 
@@ -7629,6 +7876,7 @@
       <button type="button" class="rob-chip" data-rob-chip="log a pouch and check my cap">Log pouch + cap</button>
       <button type="button" class="rob-chip" data-rob-chip="start a 25m focus block">25m Focus</button>
       <button type="button" class="rob-chip" data-rob-chip="open Metro Streets">Metro Streets</button>
+      <button type="button" class="rob-chip" data-rob-chip="side quest">60s Side Quest</button>
       <button type="button" class="rob-chip" data-rob-chip="export my calendar">Export Cal</button>
       <button type="button" class="rob-chip" data-rob-chip="status">Status</button>
       <button type="button" class="rob-chip" data-rob-chip="what's left">What&apos;s left</button>
@@ -8040,7 +8288,9 @@
         { id: 'afterLife', label: 'Dawn FM After Life Ad (5 AM Dark)' },
         { id: 'sheepSleep', label: 'Late-Night Sheep Sleep' },
         { id: 'eveningEat', label: 'Evening Eat Reminder' },
-        { id: 'monkeyHeist', label: 'Monkey Song Swipe Heist' }
+        { id: 'monkeyHeist', label: 'Monkey Song Swipe Heist' },
+        { id: 'antiScrollCallout', label: 'Anti-Scroll Callout (20m+ Tapping)' },
+        { id: 'sideQuestIrl', label: 'Side Quest: 60 Seconds IRL' }
       ];
 
       var DR_BURGER_THREATS = [
@@ -9825,6 +10075,33 @@
             });
           });
         },
+        getSnapshots: function () {
+          return this.open().then(function (db) {
+            if (!db) return [];
+            return new Promise(function (resolve) {
+              try {
+                var tx = db.transaction(IDB_STORE_NAME, 'readonly');
+                var req = tx.objectStore(IDB_STORE_NAME).get('rollingSnapshots_v1');
+                req.onsuccess = function () { resolve(Array.isArray(req.result) ? req.result : []); };
+                req.onerror = function () { resolve([]); };
+              } catch (_) { resolve([]); }
+            });
+          });
+        },
+        putSnapshots: function (list) {
+          var clean = Array.isArray(list) ? list.slice(0, 3) : [];
+          return this.open().then(function (db) {
+            if (!db) return false;
+            return new Promise(function (resolve) {
+              try {
+                var tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+                tx.objectStore(IDB_STORE_NAME).put(clean, 'rollingSnapshots_v1');
+                tx.oncomplete = function () { resolve(true); };
+                tx.onerror = function () { resolve(false); };
+              } catch (_) { resolve(false); }
+            });
+          });
+        },
         clear: function () {
           idbRuntime.cachedBytes = 0;
           idbRuntime.voiceBytes = 0;
@@ -9928,6 +10205,9 @@
 
       function saveState(flushIdbNow) {
         persistStateHybrid(Boolean(flushIdbNow));
+        if (typeof scheduleIdbRollingSnapshot === 'function') {
+          scheduleIdbRollingSnapshot(Boolean(flushIdbNow));
+        }
       }
 
       function hydrateHeavyStateFromIdb() {
@@ -10019,7 +10299,11 @@
         return idbRuntime.hydratePromise;
       }
 
-      hydrateHeavyStateFromIdb();
+      hydrateHeavyStateFromIdb().then(function () {
+        if (typeof checkOfflineSafetyNetOnStartup === 'function') {
+          setTimeout(checkOfflineSafetyNetOnStartup, 450);
+        }
+      });
 
       // Web Audio Engine (Sequencer + Smooth Lead + 80s Trailer Dawn FM Ad)
       var audioCtx = null;
@@ -12502,9 +12786,7 @@
       resetWordGuess();
 
       var GAMES_LIST_CATALOG = [
-        { id: 'racer', emoji: '🏎️', name: "Neon Outrun '86", sub: '3rd-person 80s synthwave racer • Nitro boost & checkpoints' },
         { id: 'gta', emoji: '🌆', name: "Metro Streets '97", sub: 'Top-down open-world city • Missions, driving & turf wars' },
-        { id: 'kombat', emoji: '🥋', name: 'Shadow Kombat', sub: '16-bit retro arcade fighter • Tower ladder & special moves' },
         { id: 'pool', emoji: '🎱', name: '8-Ball Pool', sub: 'Solo or vs NPC • Fullscreen Billiards + Chill BGM' },
         { id: 'tetris', emoji: '🧱', name: "Neon Blocks '89", sub: 'Classic falling-block Tetris • Hold, ghost piece & chiptune BGM' },
         { id: 'stack', emoji: '🏗️', name: 'Stacking Tower', sub: 'Time the moving block • Build as high as you can' },
@@ -14630,6 +14912,7 @@
         renderStandalonePuzzle();
         renderNotesSection();
         renderQuotesShapeAndBomb();
+        if (typeof renderTrackerWeekSparklines === 'function') renderTrackerWeekSparklines();
         if (typeof renderRetroMp3Player === 'function') renderRetroMp3Player();
 
         var tp = getEl('trends-panel'), tc = getEl('toggle-trends-chevron');
@@ -14742,7 +15025,7 @@
           'onboarding-wizard-modal', 'album-cover-modal', 'fullscreen-game-modal',
           'business-card-modal', 'thought-badge-modal', 'dodge-popup-modal', 'alien-abduct-modal', 'late-thoughts-modal',
           'thought-recall-modal', 'unknown-btn-overlay', 'fake-bricked-overlay', 'fbi-chat-modal',
-          'run-it-up-modal', 'wed-backup-modal', 'planner-share-modal', 'ics-export-modal', 'tracker-setup-modal', 'urge-surf-modal', 'health-guardrail-modal'
+          'run-it-up-modal', 'wed-backup-modal', 'planner-share-modal', 'ics-export-modal', 'anti-scroll-callout-modal', 'side-quest-irl-modal', 'secret-logo-arcade-modal', 'tracker-setup-modal', 'urge-surf-modal', 'health-guardrail-modal', 'weekly-recap-modal', 'import-preview-modal', 'idb-snapshots-modal'
         ];
         var open = false;
         for (var i = 0; i < ids.length; i++) {
@@ -17630,7 +17913,7 @@
         var gId = launchBtn.getAttribute('data-launch-game');
         if (!gId) return;
         triggerHaptic('switch');
-        if (gId === 'racer' || gId === 'gta' || gId === 'kombat' || gId === 'pool' || gId === 'tetris') {
+        if (gId === 'racer' || gId === 'gta' || gId === 'kombat' || gId === 'pool' || gId === 'tetris' || gId === 'brawler' || gId === 'cctv' || gId === 'hockey' || gId === 'hoopsjam' || gId === 'rungun' || gId === 'shmup' || gId === 'lightgun' || gId === 'dungeon' || gId === 'boxing' || gId === 'runner') {
           try {
             window.parent.postMessage({ type: 'LAUNCH_SECRET_GAME', game: gId }, '*');
           } catch (err) {}
@@ -19102,7 +19385,12 @@
         'wellness_kombat_best_lvl',
         'wellness_kombat_hiscore',
         'wellness_kombat_save_v1',
-        'wellness_pool_stats_v1'
+        'wellness_pool_stats_v1',
+        'wellness_runner_save_v1',
+        'wellness_tetris_save_v1',
+        'wellness_cctv_save_v1',
+        'wellness_hockey_save_v1',
+        'wellness_hoopsjam_save_v1'
       ];
 
       function measureLocalStorageBytes() {
@@ -19356,50 +19644,205 @@
 
       onEl('prune-expired-media-btn', 'click', pruneExpiredLocalMedia);
 
-      function buildPortableBackupPayload() {
+      var LAST_JSON_EXPORT_KEY = 'wellness_last_json_export_at';
+      var EXPORT_REMIND_SNOOZE_KEY = 'wellness_export_remind_snooze_until';
+      var pendingImportPayload = null;
+      var idbSnapshotTimer = null;
+      var idbSnapshotLastSavedAt = 0;
+      var cachedRecoverySnapshots = [];
+
+      function markJsonBackupExported() {
+        try { safeStorage.setItem(LAST_JSON_EXPORT_KEY, String(Date.now())); } catch (_) {}
+        try { window.localStorage.setItem(LAST_JSON_EXPORT_KEY, String(Date.now())); } catch (_) {}
+        setHidden('export-reminder-banner', true);
+      }
+
+      function buildPortableBackupPayload(skipHeavyBlobs) {
         var secretSaves = {};
         for (var sk = 0; sk < SECRET_GAME_STORAGE_KEYS.length; sk++) {
           var k = SECRET_GAME_STORAGE_KEYS[sk];
           var val = safeStorage.getItem(k);
           if (val) secretSaves[k] = val;
         }
-        // Always export the complete merged appState (hot localStorage + IndexedDB voice/archive/history)
         var exportState = Object.assign({}, appState);
         delete exportState._idbOffloaded;
+        if (skipHeavyBlobs) {
+          exportState.retroMp3Blobs = {};
+          exportState.voiceNotes = [];
+        }
+        var robFacts = [];
+        try {
+          if (typeof loadRobUserFacts === 'function') robFacts = loadRobUserFacts();
+          else {
+            var rfRaw = safeStorage.getItem('rob_mini_lm_facts_v1');
+            if (rfRaw) robFacts = JSON.parse(rfRaw) || [];
+          }
+        } catch (_) {}
         return {
           backupFormat: 'my-wellness-app-backup-v2',
           appVersion: '0.0.3',
           storageArchitecture: idbRuntime.status === 'ready' ? 'hybrid-ls-idb' : 'localstorage-fallback',
           exportedAt: new Date().toISOString(),
           appState: exportState,
+          robUserFacts: Array.isArray(robFacts) ? robFacts : [],
           secretGameSaves: secretSaves
         };
       }
 
-      function restorePortableBackupText(rawText) {
-        try {
-          var parsed = JSON.parse(rawText);
-          if (!parsed || typeof parsed !== 'object') { showToast('Invalid JSON backup.'); return false; }
-          var nextState = parsed.appState && parsed.appState.days ? parsed.appState : (parsed.days ? parsed : null);
-          if (!nextState) { showToast('Unrecognized backup structure.'); return false; }
+      function countBackupPayloadStats(parsed) {
+        var st = (parsed && parsed.appState && parsed.appState.days) ? parsed.appState : (parsed && parsed.days ? parsed : null);
+        if (!st) return null;
+        var logs = 0, activeDays = 0;
+        var daysObj = st.days && typeof st.days === 'object' ? st.days : {};
+        var dKeys = Object.keys(daysObj);
+        for (var i = 0; i < dKeys.length; i++) {
+          var rec = daysObj[dKeys[i]];
+          if (!rec || isDayRecordEmptyShell(rec)) continue;
+          activeDays++;
+          if (Array.isArray(rec.entries) && rec.entries.length > 0) logs += rec.entries.length;
+          else logs += 1;
+        }
+        var notes = (Array.isArray(st.notes) ? st.notes.length : 0)
+          + (Array.isArray(st.secretNotes) ? st.secretNotes.length : 0)
+          + (Array.isArray(st.lateThoughts) ? st.lateThoughts.length : 0)
+          + (Array.isArray(st.futureLetters) ? st.futureLetters.length : 0);
+        var tasks = 0;
+        if (st.weeklyPlanner && st.weeklyPlanner.days && typeof st.weeklyPlanner.days === 'object') {
+          var pDays = Object.keys(st.weeklyPlanner.days);
+          for (var pi = 0; pi < pDays.length; pi++) {
+            var arr = st.weeklyPlanner.days[pDays[pi]];
+            if (Array.isArray(arr)) tasks += arr.length;
+          }
+        }
+        var groceries = Array.isArray(st.groceryList) ? st.groceryList.length : 0;
+        var customPresets = (Array.isArray(st.customFocusTimers) ? st.customFocusTimers.length : 0)
+          + (Array.isArray(st.customSongs) ? st.customSongs.length : 0)
+          + (Array.isArray(st.medSchedules) ? st.medSchedules.length : 0);
+        var robFacts = Array.isArray(parsed.robUserFacts) ? parsed.robUserFacts.length : 0;
+        var gameSaves = (parsed.secretGameSaves && typeof parsed.secretGameSaves === 'object') ? Object.keys(parsed.secretGameSaves).length : 0;
+        var summaryParts = [
+          logs + ' log' + (logs === 1 ? '' : 's'),
+          notes + ' note' + (notes === 1 ? '' : 's'),
+          (tasks + groceries) + ' task' + ((tasks + groceries) === 1 ? '' : 's'),
+          customPresets + ' custom preset' + (customPresets === 1 ? '' : 's')
+        ];
+        if (robFacts > 0) summaryParts.push(robFacts + ' Rob fact' + (robFacts === 1 ? '' : 's'));
+        return {
+          logs: logs,
+          activeDays: activeDays,
+          notes: notes,
+          tasks: tasks,
+          groceries: groceries,
+          customPresets: customPresets,
+          robFacts: robFacts,
+          gameSaves: gameSaves,
+          summaryText: summaryParts.join(' · ')
+        };
+      }
+
+      function applyBackupPayloadSelective(parsed, opts) {
+        var nextState = parsed.appState && parsed.appState.days ? parsed.appState : (parsed.days ? parsed : null);
+        if (!nextState) return false;
+        var cleanIncoming = loadState(nextState);
+        var useAll = !opts || (opts.logs && opts.notes && opts.tasks && opts.presets && opts.rob);
+
+        if (useAll) {
+          appState = cleanIncoming;
+        } else {
+          if (opts.logs) {
+            appState.days = cleanIncoming.days;
+            appState.goldStars = cleanIncoming.goldStars;
+            appState.hotDogs = cleanIncoming.hotDogs;
+            appState.cravingsSurvived = cleanIncoming.cravingsSurvived;
+            appState.startDate = cleanIncoming.startDate || appState.startDate;
+          }
+          if (opts.notes) {
+            appState.notes = cleanIncoming.notes;
+            appState.secretNotes = cleanIncoming.secretNotes;
+            appState.lateThoughts = cleanIncoming.lateThoughts;
+            appState.futureLetters = cleanIncoming.futureLetters;
+            appState.voiceNotes = cleanIncoming.voiceNotes;
+            appState.favoriteQuotes = cleanIncoming.favoriteQuotes;
+          }
+          if (opts.tasks) {
+            appState.weeklyPlanner = cleanIncoming.weeklyPlanner;
+            appState.groceryList = cleanIncoming.groceryList;
+          }
+          if (opts.presets) {
+            appState.customFocusTimers = cleanIncoming.customFocusTimers;
+            appState.focusDurations = cleanIncoming.focusDurations;
+            appState.focusCustomNames = cleanIncoming.focusCustomNames;
+            appState.focusExtensions = cleanIncoming.focusExtensions;
+            appState.focusTimers = cleanIncoming.focusTimers;
+            appState.customSongs = cleanIncoming.customSongs;
+            appState.medSchedules = cleanIncoming.medSchedules;
+            appState.calGoal = cleanIncoming.calGoal;
+            appState.nicStartLimit = cleanIncoming.nicStartLimit;
+            appState.nicTargetLimit = cleanIncoming.nicTargetLimit;
+            appState.nicWeeklyDrop = cleanIncoming.nicWeeklyDrop;
+            appState.caffeineLimitMg = cleanIncoming.caffeineLimitMg;
+            appState.visibleBlocks = cleanIncoming.visibleBlocks;
+            appState.blockOrder = cleanIncoming.blockOrder;
+            appState.userName = cleanIncoming.userName || appState.userName;
+            appState.businessCard = cleanIncoming.businessCard || appState.businessCard;
+          }
+        }
+
+        if (!opts || opts.rob) {
           if (parsed.secretGameSaves && typeof parsed.secretGameSaves === 'object') {
             var sKeys = Object.keys(parsed.secretGameSaves);
             for (var i = 0; i < sKeys.length; i++) {
               if (typeof parsed.secretGameSaves[sKeys[i]] === 'string') {
                 safeStorage.setItem(sKeys[i], parsed.secretGameSaves[sKeys[i]]);
+                try { window.localStorage.setItem(sKeys[i], parsed.secretGameSaves[sKeys[i]]); } catch (_) {}
               }
             }
           }
-          // Sanitize directly in-memory so large backups never hit localStorage 5MB quota on import
-          appState = loadState(nextState);
-          appState.hasCompletedOnboarding = true;
-          saveState(true);
-          setHidden('paste-json-restore-box', true);
-          setHidden('goals-modal', true);
+          if (Array.isArray(parsed.robUserFacts) && parsed.robUserFacts.length > 0) {
+            if (typeof saveRobUserFacts === 'function') saveRobUserFacts(parsed.robUserFacts);
+            else {
+              try { window.localStorage.setItem('rob_mini_lm_facts_v1', JSON.stringify(parsed.robUserFacts.slice(-30))); } catch (_) {}
+            }
+            if (typeof robMemory !== 'undefined' && robMemory) {
+              robMemory.userFacts = parsed.robUserFacts.slice(-30);
+            }
+          }
+        }
+
+        appState.hasCompletedOnboarding = true;
+        saveState(true);
+        setHidden('paste-json-restore-box', true);
+        setHidden('import-preview-modal', true);
+        setHidden('idb-snapshots-modal', true);
+        setHidden('idb-recovery-banner', true);
+        setHidden('goals-modal', true);
+        syncModalScrollLock();
+        renderAll();
+        renderStorageHealthPanel();
+        return true;
+      }
+
+      function openImportPreviewModal(rawText, sourceLabel) {
+        try {
+          var parsed = JSON.parse(rawText);
+          if (!parsed || typeof parsed !== 'object') { showToast('Invalid JSON backup.'); return false; }
+          var stats = countBackupPayloadStats(parsed);
+          if (!stats) { showToast('Unrecognized backup structure.'); return false; }
+          pendingImportPayload = parsed;
+          var stamp = parsed.exportedAt ? ('Exported ' + String(parsed.exportedAt).slice(0, 10)) : (sourceLabel || 'Local backup file');
+          setText('import-preview-meta', stamp + ' · Select sections to restore');
+          setText('import-preview-summary', stats.summaryText);
+          setText('imp-cat-logs-sub', stats.logs + ' entries across ' + stats.activeDays + ' logged day' + (stats.activeDays === 1 ? '' : 's'));
+          setText('imp-cat-notes-sub', stats.notes + ' note' + (stats.notes === 1 ? '' : 's') + ', letters & thoughts');
+          setText('imp-cat-tasks-sub', stats.tasks + ' planner task' + (stats.tasks === 1 ? '' : 's') + ' · ' + stats.groceries + ' grocery item' + (stats.groceries === 1 ? '' : 's'));
+          setText('imp-cat-presets-sub', stats.customPresets + ' custom preset' + (stats.customPresets === 1 ? '' : 's') + ' (timers, songs, meds) & caps');
+          setText('imp-cat-rob-sub', stats.robFacts + ' Rob fact' + (stats.robFacts === 1 ? '' : 's') + ' · ' + stats.gameSaves + ' arcade save' + (stats.gameSaves === 1 ? '' : 's'));
+          ['imp-chk-logs', 'imp-chk-notes', 'imp-chk-tasks', 'imp-chk-presets', 'imp-chk-rob'].forEach(function (cid) {
+            var cb = getEl(cid);
+            if (cb) cb.checked = true;
+          });
+          setHidden('import-preview-modal', false);
           syncModalScrollLock();
-          renderAll();
-          renderStorageHealthPanel();
-          showToast('Backup restored across hybrid storage!');
           return true;
         } catch (err) {
           showToast('Invalid JSON backup file.');
@@ -19407,7 +19850,175 @@
         }
       }
 
+      function restorePortableBackupText(rawText) {
+        return openImportPreviewModal(rawText, 'Backup file');
+      }
+
+      function closeImportPreviewModal() {
+        pendingImportPayload = null;
+        setHidden('import-preview-modal', true);
+        syncModalScrollLock();
+      }
+      onEl('close-import-preview-btn', 'click', closeImportPreviewModal);
+      onEl('cancel-import-preview-btn', 'click', closeImportPreviewModal);
+      onEl('confirm-import-preview-btn', 'click', function () {
+        if (!pendingImportPayload) return;
+        var opts = {
+          logs: Boolean(getEl('imp-chk-logs') && getEl('imp-chk-logs').checked),
+          notes: Boolean(getEl('imp-chk-notes') && getEl('imp-chk-notes').checked),
+          tasks: Boolean(getEl('imp-chk-tasks') && getEl('imp-chk-tasks').checked),
+          presets: Boolean(getEl('imp-chk-presets') && getEl('imp-chk-presets').checked),
+          rob: Boolean(getEl('imp-chk-rob') && getEl('imp-chk-rob').checked)
+        };
+        if (!opts.logs && !opts.notes && !opts.tasks && !opts.presets && !opts.rob) {
+          showToast('Select at least one category to restore.');
+          return;
+        }
+        var ok = applyBackupPayloadSelective(pendingImportPayload, opts);
+        pendingImportPayload = null;
+        if (ok) showToast('Selected backup sections restored!');
+      });
+
+      // Rolling 3-Day Automatic Local Backup Snapshot in IndexedDB
+      function saveIdbRollingSnapshot(forceNow) {
+        if (!idbRuntime.hydrated || idbRuntime.status === 'fallback') return Promise.resolve(false);
+        var now = Date.now();
+        if (!forceNow && (now - idbSnapshotLastSavedAt) < 18000) return Promise.resolve(false);
+        var payload = buildPortableBackupPayload(true);
+        var stats = countBackupPayloadStats(payload);
+        // Never overwrite valid snapshots with a brand-new completely empty shell
+        if (!forceNow && stats && stats.logs === 0 && stats.notes === 0 && stats.tasks === 0 && stats.robFacts === 0) {
+          return Promise.resolve(false);
+        }
+        idbSnapshotLastSavedAt = now;
+        var todayKey = getLocalDateStr();
+        var snap = {
+          date: todayKey,
+          savedAt: now,
+          summaryText: stats ? stats.summaryText : 'Local snapshot',
+          payload: payload
+        };
+        return wellnessIdb.getSnapshots().then(function (existing) {
+          var list = Array.isArray(existing) ? existing.filter(function (s) { return s && s.date && s.date !== todayKey; }) : [];
+          list.unshift(snap);
+          list.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+          list = list.slice(0, 3);
+          cachedRecoverySnapshots = list;
+          return wellnessIdb.putSnapshots(list);
+        }).catch(function () { return false; });
+      }
+
+      function scheduleIdbRollingSnapshot(immediate) {
+        if (!idbRuntime.hydrated) return;
+        if (idbSnapshotTimer) { clearTimeout(idbSnapshotTimer); idbSnapshotTimer = null; }
+        idbSnapshotTimer = setTimeout(function () {
+          idbSnapshotTimer = null;
+          saveIdbRollingSnapshot(Boolean(immediate));
+        }, immediate ? 250 : 2500);
+      }
+
+      function renderSnapshotsModalList() {
+        var box = getEl('idb-snapshots-list');
+        if (!box) return;
+        box.innerHTML = '<div style="font-size:11.5px; color:var(--text-muted); padding:6px 0;">Loading local snapshots...</div>';
+        wellnessIdb.getSnapshots().then(function (list) {
+          cachedRecoverySnapshots = Array.isArray(list) ? list : [];
+          if (!cachedRecoverySnapshots.length) {
+            box.innerHTML = '<div class="snapshot-row"><span style="font-size:11.5px; color:var(--text-muted);">No snapshots saved yet. Tap "+ Snapshot Now" to save today&apos;s recovery point.</span></div>';
+            return;
+          }
+          var html = '';
+          for (var i = 0; i < cachedRecoverySnapshots.length; i++) {
+            var s = cachedRecoverySnapshots[i];
+            var dtStr = s.savedAt ? new Date(s.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+            html += '<div class="snapshot-row">' +
+              '<div style="min-width:0; flex:1;">' +
+                '<div style="font-size:12px; font-weight:700; color:var(--text-main);">' + escapeHtml(s.date) + (dtStr ? (' · ' + escapeHtml(dtStr)) : '') + '</div>' +
+                '<div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">' + escapeHtml(s.summaryText || 'Saved snapshot') + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn-primary-sm" data-restore-snapshot-idx="' + i + '" style="padding:5px 10px; font-size:11px;">Preview &amp; Restore</button>' +
+            '</div>';
+          }
+          box.innerHTML = html;
+        });
+      }
+
+      function checkOfflineSafetyNetOnStartup() {
+        // 1. Check if localStorage looks freshly wiped while IndexedDB still has a rolling snapshot
+        var curStats = countBackupPayloadStats(buildPortableBackupPayload(true));
+        var looksEmpty = !appState.hasCompletedOnboarding && curStats && curStats.logs === 0 && curStats.notes === 0 && curStats.tasks === 0;
+        wellnessIdb.getSnapshots().then(function (list) {
+          cachedRecoverySnapshots = Array.isArray(list) ? list : [];
+          if (looksEmpty && cachedRecoverySnapshots.length > 0) {
+            var latest = cachedRecoverySnapshots[0];
+            if (latest && latest.payload) {
+              setText('idb-recovery-banner-text', 'Found ' + latest.date + ' snapshot (' + (latest.summaryText || 'saved data') + '). Restore it in one tap.');
+              setHidden('idb-recovery-banner', false);
+            }
+          } else {
+            // Save today's rolling snapshot cleanly once hydrated
+            saveIdbRollingSnapshot(false);
+          }
+        });
+
+        // 2. Subtle reminder banner if 7+ days since last JSON export
+        var snoozeUntil = safeNum(safeStorage.getItem(EXPORT_REMIND_SNOOZE_KEY), 0);
+        if (Date.now() < snoozeUntil) return;
+        var lastExp = safeNum(safeStorage.getItem(LAST_JSON_EXPORT_KEY), 0);
+        var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+        var daysLogged = curStats ? curStats.activeDays : 0;
+        var startMs = appState.startDate ? new Date(appState.startDate + 'T00:00:00').getTime() : Date.now();
+        var overdue = (lastExp > 0 && (Date.now() - lastExp) >= SEVEN_DAYS_MS)
+          || (lastExp === 0 && (daysLogged >= 3 || (Date.now() - startMs) >= SEVEN_DAYS_MS));
+        if (overdue) {
+          var daysAgo = lastExp > 0 ? Math.floor((Date.now() - lastExp) / (24 * 60 * 60 * 1000)) : 7;
+          setText('export-reminder-banner-text', lastExp > 0
+            ? ('It\u2019s been ' + daysAgo + ' days since your last JSON export—save a quick offline copy.')
+            : 'Keep your logs, notes & Rob\u2019s facts extra safe with a quick JSON export.');
+          setHidden('export-reminder-banner', false);
+        }
+      }
+
+      onEl('idb-recovery-restore-btn', 'click', function () {
+        if (cachedRecoverySnapshots.length > 0 && cachedRecoverySnapshots[0].payload) {
+          openImportPreviewModal(JSON.stringify(cachedRecoverySnapshots[0].payload), 'IndexedDB Snapshot (' + cachedRecoverySnapshots[0].date + ')');
+        }
+      });
+      onEl('idb-recovery-dismiss-btn', 'click', function () { setHidden('idb-recovery-banner', true); });
+      onEl('export-reminder-now-btn', 'click', function () {
+        var btn = getEl('export-json-btn');
+        if (btn) btn.click();
+      });
+      onEl('export-reminder-snooze-btn', 'click', function () {
+        var threeDays = Date.now() + 3 * 24 * 60 * 60 * 1000;
+        safeStorage.setItem(EXPORT_REMIND_SNOOZE_KEY, String(threeDays));
+        setHidden('export-reminder-banner', true);
+      });
+      onEl('open-snapshots-modal-btn', 'click', function () {
+        setHidden('idb-snapshots-modal', false);
+        syncModalScrollLock();
+        renderSnapshotsModalList();
+      });
+      onEl('close-snapshots-modal-btn', 'click', function () { setHidden('idb-snapshots-modal', true); syncModalScrollLock(); });
+      onEl('dismiss-snapshots-modal-btn', 'click', function () { setHidden('idb-snapshots-modal', true); syncModalScrollLock(); });
+      onEl('save-snapshot-now-btn', 'click', function () {
+        saveIdbRollingSnapshot(true).then(function (ok) {
+          showToast(ok ? '🛟 Saved today\u2019s IndexedDB recovery snapshot!' : 'IndexedDB snapshot ready.');
+          renderSnapshotsModalList();
+        });
+      });
+      onEl('idb-snapshots-list', 'click', function (e) {
+        var btn = e.target.closest('[data-restore-snapshot-idx]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-restore-snapshot-idx'), 10);
+        if (!isNaN(idx) && cachedRecoverySnapshots[idx] && cachedRecoverySnapshots[idx].payload) {
+          setHidden('idb-snapshots-modal', true);
+          openImportPreviewModal(JSON.stringify(cachedRecoverySnapshots[idx].payload), 'Snapshot ' + cachedRecoverySnapshots[idx].date);
+        }
+      });
+
       onEl('export-json-btn', 'click', function () {
+        markJsonBackupExported();
         var payloadStr = JSON.stringify(buildPortableBackupPayload(), null, 2);
         var filename = 'my-wellness-app-backup-' + getLocalDateStr() + '.json';
         if (window.WellnessBackupBridge && typeof window.WellnessBackupBridge.exportJson === 'function') {
@@ -19440,6 +20051,7 @@
       });
 
       onEl('copy-json-btn', 'click', function () {
+        markJsonBackupExported();
         var payloadStr = JSON.stringify(buildPortableBackupPayload(), null, 2);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(payloadStr).then(function () {
@@ -19466,7 +20078,7 @@
       onEl('apply-paste-json-btn', 'click', function () {
         var ta = getEl('paste-json-textarea');
         if (!ta || !ta.value.trim()) { showToast('Paste your JSON backup first.'); return; }
-        restorePortableBackupText(ta.value.trim());
+        openImportPreviewModal(ta.value.trim(), 'Pasted JSON');
       });
 
       onEl('import-json-input', 'change', function (e) {
@@ -19474,7 +20086,7 @@
         if (!file) return;
         var reader = new FileReader();
         reader.onload = function (ev) {
-          restorePortableBackupText(ev.target.result);
+          openImportPreviewModal(ev.target.result, file.name || 'Imported JSON');
         };
         reader.readAsText(file);
         e.target.value = '';
@@ -20799,6 +21411,7 @@
         try {
           localStorage.setItem(ROB_FACTS_STORAGE_KEY, JSON.stringify((list || []).slice(-30)));
         } catch (e) {}
+        if (typeof scheduleIdbRollingSnapshot === 'function') scheduleIdbRollingSnapshot(true);
       }
       var robMemory = {
         lastTopic: '',
@@ -21589,18 +22202,32 @@
         // 1. Direct Standalone / Arcade Games
         var secretGameMap = [
           { re: /\b(gta|metro streets|metro|streets 97)\b/, id: 'gta', name: "Metro Streets '97" },
+          { re: /\b(hockey|ice rage|nhl|halifax fog|puck)\b/, id: 'hockey', name: "Ice Rage '94" },
+          { re: /\b(street jam|nba jam|street hoops|arcade hoops|hoops jam|dunk)\b/, id: 'hoopsjam', name: "Street Jam '95" },
+          { re: /\b(run and gun|run-and-gun|metal mayhem|metal slug|contra|rungun)\b/, id: 'rungun', name: "Metal Mayhem '94" },
+          { re: /\b(shmup|bullet hell|sky viper|1942|raiden|vertical shooter)\b/, id: 'shmup', name: "Sky Viper '92" },
+          { re: /\b(light gun|lightgun|gallery shooter|alley crisis|time crisis|duck hunt)\b/, id: 'lightgun', name: "Alley Crisis '96" },
+          { re: /\b(dungeon|pixel quest|zelda|golem|action dungeon)\b/, id: 'dungeon', name: "Pixel Quest '91" },
+          { re: /\b(boxing|punch out|punch-out|super knockout|knockout|wrestling)\b/, id: 'boxing', name: "Super Knockout '94" },
+          { re: /\b(brawler|beat em up|beat-em-up|neon alley|street brawl|alley brawl)\b/, id: 'brawler', name: "Neon Alley Brawl '93" },
+          { re: /\b(cctv|camera 04|camera 4|cam 04|cam 4|room watcher|surveillance|anomaly)\b/, id: 'cctv', name: 'Camera 04 · CCTV Watcher' },
           { re: /\b(tetris|neon blocks)\b/, id: 'tetris', name: "Neon Blocks '89" },
           { re: /\b(pool|8 ball|8-ball|billiards)\b/, id: 'pool', name: '8-Ball Pool' },
           { re: /\b(racer|neon outrun|outrun|racing)\b/, id: 'racer', name: "Neon Outrun '86" },
-          { re: /\b(kombat|shadow kombat|fighting)\b/, id: 'kombat', name: 'Shadow Kombat' }
+          { re: /\b(kombat|shadow kombat|fighting)\b/, id: 'kombat', name: 'Shadow Kombat' },
+          { re: /\b(metro dash|subway|subway surfers|endless runner|runner|dash)\b/, id: 'runner', name: "Metro Dash '96" }
         ];
         for (var si = 0; si < secretGameMap.length; si++) {
           if (secretGameMap[si].re.test(t)) {
             if (typeof closeRobDrawer === 'function') closeRobDrawer();
             try { window.parent.postMessage({ type: 'LAUNCH_SECRET_GAME', game: secretGameMap[si].id }, '*'); } catch (err) {}
-            try { if (window.self === window.top) window.postMessage({ type: 'LAUNCH_SECRET_GAME', game: secretGameMap[si].id }, '*'); } catch (err2) {}
             return "Launching " + secretGameMap[si].name + "!";
           }
+        }
+        if (/\b(side quest|60 seconds|60s irl|irl quest|micro challenge)\b/.test(t) && typeof openSideQuestIrlModal === 'function') {
+          if (typeof closeRobDrawer === 'function') closeRobDrawer();
+          openSideQuestIrlModal(true);
+          return "Popped up a 60-Second IRL Side Quest—go knock it out!";
         }
         if (/\b(slots|slot machine|lucky slots)\b/.test(t) && typeof openFullscreenGame === 'function') {
           if (typeof closeRobDrawer === 'function') closeRobDrawer();
@@ -21937,7 +22564,12 @@
         var lim = getLimitsForDate(today);
         var uName = (appState.userName || '').trim();
 
-        // 0A. Navigate Tabs / Modals / Games / Sections ("open games", "open music", "open planner", "play tetris", "go to goals")
+        // 0A. Navigate Tabs / Modals / Games / Sections ("open games", "open music", "open planner", "play tetris", "side quest")
+        if (/^(?:side\s*quest|60\s*s(?:ec|econds?)?\s*irl|irl\s*quest|give me a side quest)$/i.test(cleanRaw) && typeof openSideQuestIrlModal === 'function') {
+          if (typeof closeRobDrawer === 'function') closeRobDrawer();
+          openSideQuestIrlModal(true);
+          return "Dropped a 60-Second IRL Side Quest on your screen—step away and knock it out!";
+        }
         var navM = cleanRaw.match(/^(?:open|go\s+to|show|launch|play|switch\s+to|jump\s+to|take\s+me\s+to|view)\s+(.{2,42})$/i);
         if (navM && !/\b(log|logs|history|stats|status)\b/i.test(navM[1])) {
           var navRes = robNavigateTo(navM[1]);
@@ -24894,8 +25526,293 @@
           summaryMsg = 'Solid consistency showing up ' + activeDays + ' days this week. Keep protecting your pace.';
         }
         setText('recap-summary-banner', summaryMsg);
+        renderWeeklyRecapPatterns(today);
         setHidden('weekly-recap-modal', false);
         syncModalScrollLock();
+      }
+
+      // === SMARTER ADAPTIVE INSIGHTS (100% Local Timestamp Pattern Cards + Compare Last Week Sparklines) ===
+      function renderWeeklyRecapPatterns(todayStr) {
+        var listEl = getEl('recap-patterns-list');
+        if (!listEl) return;
+        var cards = [];
+
+        // 1. Highest-Craving / Habit Intake 3-Hour Window over past 7 days
+        var windowBuckets = [
+          { label: '12 AM–3 AM', count: 0 },
+          { label: '3 AM–6 AM', count: 0 },
+          { label: '6 AM–9 AM', count: 0 },
+          { label: '9 AM–12 PM', count: 0 },
+          { label: '12 PM–3 PM', count: 0 },
+          { label: '3 PM–6 PM', count: 0 },
+          { label: '6 PM–9 PM', count: 0 },
+          { label: '9 PM–12 AM', count: 0 }
+        ];
+        var cravingCats = { POUCH: 1, SMOKE: 1, VAPE: 1, DRINK: 1, WEED: 1, CAFFEINE: 1 };
+        var totalCravingLogs = 0;
+        var allEntryWindows = [0, 0, 0, 0, 0, 0, 0, 0];
+        var totalAnyLogs = 0;
+
+        // 2. Focus Timer vs. Daily Action / Planner Productivity
+        var focusDayScore = 0, focusDays = 0;
+        var nonFocusDayScore = 0, nonFocusDays = 0;
+        var totalFocusDone = 0;
+
+        // 3. Mood on Days Under vs. Over Caffeine Limit (scan 14d for stronger signal if 7d is sparse)
+        var underCafMoodSum = 0, underCafMoodN = 0;
+        var overCafMoodSum = 0, overCafMoodN = 0;
+
+        for (var d = 0; d < 14; d++) {
+          var ds = addDaysStr(todayStr, -d);
+          var rawR = appState.days && appState.days[ds];
+          if (!rawR) continue;
+          var r = sanitizeDayRecord(rawR);
+          var limD = getLimitsForDate(ds);
+          var entries = Array.isArray(r.entries) ? r.entries : [];
+
+          if (d < 7) {
+            for (var ei = 0; ei < entries.length; ei++) {
+              var ent = entries[ei];
+              if (!ent || !ent.ts) continue;
+              var hr = new Date(ent.ts).getHours();
+              var bIdx = Math.min(7, Math.max(0, Math.floor(hr / 3)));
+              allEntryWindows[bIdx]++;
+              totalAnyLogs++;
+              var catU = String(ent.category || '').toUpperCase();
+              if (cravingCats[catU]) {
+                windowBuckets[bIdx].count++;
+                totalCravingLogs++;
+              }
+            }
+
+            // Focus timer vs tasks/planner completed on that day-of-week
+            var fcObj = r.focusCompleted || {};
+            var fcCount = 0;
+            Object.keys(fcObj).forEach(function (fk) { if (fcObj[fk]) fcCount++; });
+            totalFocusDone += fcCount;
+            var dtObj = new Date(ds + 'T12:00:00');
+            var dow = dtObj.getDay();
+            var plannerList = (appState.weeklyPlanner && appState.weeklyPlanner.days && Array.isArray(appState.weeklyPlanner.days[dow]))
+              ? appState.weeklyPlanner.days[dow] : [];
+            var doneTasksToday = 0;
+            for (var pt = 0; pt < plannerList.length; pt++) {
+              if (plannerList[pt] && plannerList[pt].done) doneTasksToday++;
+            }
+            var hasDayLogs = !isDayRecordEmptyShell(r);
+            if (hasDayLogs || doneTasksToday > 0) {
+              var dayOutput = doneTasksToday + (r.wellnessChecks ? r.wellnessChecks.length : 0);
+              if (fcCount > 0) { focusDays++; focusDayScore += dayOutput; }
+              else { nonFocusDays++; nonFocusDayScore += dayOutput; }
+            }
+          }
+
+          // Caffeine vs Mood
+          if (Array.isArray(r.wellnessChecks) && r.wellnessChecks.length > 0) {
+            var dayMoodSum = 0;
+            for (var ci = 0; ci < r.wellnessChecks.length; ci++) dayMoodSum += safeNum(r.wellnessChecks[ci].score, 3);
+            var dayMoodAvg = dayMoodSum / r.wellnessChecks.length;
+            if (r.caffeineMg > limD.cafCap) { overCafMoodSum += dayMoodAvg; overCafMoodN++; }
+            else { underCafMoodSum += dayMoodAvg; underCafMoodN++; }
+          }
+        }
+
+        // Card 1: Peak Craving / Activity Window
+        if (totalCravingLogs >= 2) {
+          var bestW = windowBuckets[0];
+          for (var wi = 1; wi < windowBuckets.length; wi++) {
+            if (windowBuckets[wi].count > bestW.count) bestW = windowBuckets[wi];
+          }
+          cards.push({
+            icon: '⏰',
+            title: 'Peak Craving Window',
+            text: 'Your highest-craving window this week was <strong>' + bestW.label + '</strong> (' + bestW.count + ' of ' + totalCravingLogs + ' intake logs).'
+          });
+        } else if (totalAnyLogs >= 2) {
+          var bestA = 0;
+          for (var ai = 1; ai < allEntryWindows.length; ai++) {
+            if (allEntryWindows[ai] > allEntryWindows[bestA]) bestA = ai;
+          }
+          cards.push({
+            icon: '⏰',
+            title: 'Most Active Window',
+            text: 'Most of your check-ins and logs landed between <strong>' + windowBuckets[bestA].label + '</strong> (' + allEntryWindows[bestA] + ' entries).'
+          });
+        } else {
+          cards.push({
+            icon: '⏰',
+            title: 'Peak Window',
+            text: 'Log a few cravings or meals with timestamps this week to uncover your highest-craving 3-hour window.'
+          });
+        }
+
+        // Card 2: Focus Timer vs Planner Lift
+        if (focusDays > 0 && nonFocusDays > 0) {
+          var avgF = focusDayScore / focusDays;
+          var avgN = nonFocusDayScore / nonFocusDays;
+          if (avgF > avgN && avgN > 0) {
+            var pctLift = Math.round(((avgF - avgN) / avgN) * 100);
+            cards.push({
+              icon: '🎯',
+              title: 'Focus Timer Lift',
+              text: 'You logged <strong>' + pctLift + '% more</strong> completed tasks &amp; check-ins on days you ran a Focus Timer.'
+            });
+          } else {
+            cards.push({
+              icon: '🎯',
+              title: 'Focus Rhythm',
+              text: 'You completed <strong>' + totalFocusDone + ' Focus session' + (totalFocusDone === 1 ? '' : 's') + '</strong> across ' + focusDays + ' day' + (focusDays === 1 ? '' : 's') + ' this week.'
+            });
+          }
+        } else if (totalFocusDone > 0) {
+          cards.push({
+            icon: '🎯',
+            title: 'Focus Consistency',
+            text: 'You knocked out <strong>' + totalFocusDone + ' Focus Timer' + (totalFocusDone === 1 ? '' : 's') + '</strong> this week—solid momentum.'
+          });
+        } else {
+          cards.push({
+            icon: '🎯',
+            title: 'Focus & Planner',
+            text: 'Try pairing one 25-minute Focus Timer with your top planner task to track your completion boost.'
+          });
+        }
+
+        // Card 3: Caffeine Cap vs Mood
+        if (underCafMoodN > 0 && overCafMoodN > 0) {
+          var uAvg = (underCafMoodSum / underCafMoodN).toFixed(1);
+          var oAvg = (overCafMoodSum / overCafMoodN).toFixed(1);
+          cards.push({
+            icon: '☕',
+            title: 'Caffeine Limit vs. Mood',
+            text: 'Average mood was <strong>' + uAvg + '/5</strong> on days under your caffeine cap vs. <strong>' + oAvg + '/5</strong> on days over.'
+          });
+        } else if (underCafMoodN > 0) {
+          var uOnly = (underCafMoodSum / underCafMoodN).toFixed(1);
+          cards.push({
+            icon: '☕',
+            title: 'Caffeine Limit vs. Mood',
+            text: 'You stayed under your caffeine cap on all ' + underCafMoodN + ' mood-tracked day' + (underCafMoodN === 1 ? '' : 's') + ' with an average mood of <strong>' + uOnly + '/5</strong>.'
+          });
+        } else {
+          cards.push({
+            icon: '☕',
+            title: 'Caffeine Limit vs. Mood',
+            text: 'Log a quick 1–5 Wellness Check-In alongside caffeine intake to compare how your mood tracks against your daily limit.'
+          });
+        }
+
+        var html = '';
+        for (var c = 0; c < cards.length; c++) {
+          html += '<div class="recap-pattern-card">' +
+            '<span class="recap-pattern-icon">' + cards[c].icon + '</span>' +
+            '<div><div class="recap-pattern-title">' + cards[c].title + '</div><div>' + cards[c].text + '</div></div>' +
+          '</div>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      function renderTrackerWeekSparklines() {
+        var today = getLocalDateStr();
+        var specs = [
+          { id: 'spark-calories', unit: 'kcal', lowerBetter: true, get: function (r) { return safeNum(r.calories, 0); } },
+          { id: 'spark-nicotine', unit: 'pouches', lowerBetter: true, get: function (r) { return safeNum(r.pouches, 0); } },
+          { id: 'spark-smokeVape', unit: 'puffs', lowerBetter: true, get: function (r) { return safeNum(r.smokeVapeCount, 0); } },
+          { id: 'spark-drinking', unit: 'drinks', lowerBetter: true, get: function (r) { return safeNum(r.drinkCount, 0); } },
+          { id: 'spark-weed', unit: 'sesh', lowerBetter: true, get: function (r) { return safeNum(r.weedCount, 0); } },
+          { id: 'spark-caffeine', unit: 'mg', lowerBetter: true, get: function (r) { return safeNum(r.caffeineMg, 0); } },
+          {
+            id: 'spark-wellness', unit: '/5', lowerBetter: false, isAvg: true,
+            get: function (r) {
+              if (!Array.isArray(r.wellnessChecks) || !r.wellnessChecks.length) return 0;
+              var s = 0;
+              for (var i = 0; i < r.wellnessChecks.length; i++) s += safeNum(r.wellnessChecks[i].score, 0);
+              return Math.round((s / r.wellnessChecks.length) * 10) / 10;
+            }
+          }
+        ];
+
+        for (var si = 0; si < specs.length; si++) {
+          var sp = specs[si];
+          var el = getEl(sp.id);
+          if (!el) continue;
+
+          var cur7 = [], prev7 = [];
+          var curSum = 0, prevSum = 0, curNonZero = 0, prevNonZero = 0;
+          for (var d = 6; d >= 0; d--) {
+            var dsCur = addDaysStr(today, -d);
+            var dsPrev = addDaysStr(today, -(d + 7));
+            var rCur = appState.days && appState.days[dsCur] ? sanitizeDayRecord(appState.days[dsCur]) : null;
+            var rPrev = appState.days && appState.days[dsPrev] ? sanitizeDayRecord(appState.days[dsPrev]) : null;
+            var vC = rCur ? sp.get(rCur) : 0;
+            var vP = rPrev ? sp.get(rPrev) : 0;
+            cur7.push(vC);
+            prev7.push(vP);
+            curSum += vC;
+            prevSum += vP;
+            if (vC > 0) curNonZero++;
+            if (vP > 0) prevNonZero++;
+          }
+
+          var maxV = sp.isAvg ? 5 : 1;
+          for (var m = 0; m < 7; m++) {
+            if (cur7[m] > maxV) maxV = cur7[m];
+            if (prev7[m] > maxV) maxV = prev7[m];
+          }
+
+          var curMetric = sp.isAvg ? (curNonZero ? curSum / curNonZero : 0) : curSum;
+          var prevMetric = sp.isAvg ? (prevNonZero ? prevSum / prevNonZero : 0) : prevSum;
+          var deltaLabel = 'Baseline week';
+          var deltaCls = '';
+          if (prevMetric > 0) {
+            var pct = Math.round(((curMetric - prevMetric) / prevMetric) * 100);
+            if (Math.abs(pct) < 4) {
+              deltaLabel = 'Steady vs last wk';
+            } else if (pct < 0) {
+              deltaLabel = '↓ ' + Math.abs(pct) + '% vs last wk';
+              deltaCls = sp.lowerBetter ? ' good' : ' warn';
+            } else {
+              deltaLabel = '↑ ' + pct + '% vs last wk';
+              deltaCls = sp.lowerBetter ? ' warn' : ' good';
+            }
+          } else if (curMetric > 0) {
+            deltaLabel = 'First active week';
+          }
+
+          // Build clean 7-day SVG (ghost bars for last week + solid emerald/accent bars & line for this week)
+          var svgW = 210, svgH = 34, slotW = svgW / 7;
+          var barsHtml = '';
+          var linePts = [];
+          for (var k = 0; k < 7; k++) {
+            var xBase = k * slotW;
+            var hPrev = Math.max(2, Math.round((prev7[k] / maxV) * (svgH - 6)));
+            var hCur = Math.max(cur7[k] > 0 ? 3 : 1.5, Math.round((cur7[k] / maxV) * (svgH - 6)));
+            // Last week ghost bar
+            barsHtml += '<rect x="' + (xBase + 4).toFixed(1) + '" y="' + (svgH - hPrev).toFixed(1) + '" width="8" height="' + hPrev + '" rx="2" fill="currentColor" opacity="0.16" />';
+            // This week bar
+            barsHtml += '<rect x="' + (xBase + 13).toFixed(1) + '" y="' + (svgH - hCur).toFixed(1) + '" width="10" height="' + hCur + '" rx="2.5" fill="var(--emerald-accent)" opacity="' + (cur7[k] > 0 ? '0.88' : '0.22') + '" />';
+            linePts.push((xBase + 18).toFixed(1) + ',' + (svgH - hCur).toFixed(1));
+          }
+          var curSummary = sp.isAvg
+            ? ('This wk avg: ' + (curNonZero ? curMetric.toFixed(1) : '—') + sp.unit)
+            : ('This wk: ' + Math.round(curSum) + ' ' + sp.unit);
+          var prevSummary = sp.isAvg
+            ? ('Last wk: ' + (prevNonZero ? prevMetric.toFixed(1) : '—'))
+            : ('Last wk: ' + Math.round(prevSum));
+
+          el.innerHTML =
+            '<div class="tracker-spark-head">' +
+              '<span class="tracker-spark-title">Compare Last Week (7d)</span>' +
+              '<span class="tracker-spark-delta' + deltaCls + '">' + deltaLabel + '</span>' +
+            '</div>' +
+            '<svg class="tracker-spark-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" preserveAspectRatio="none" aria-hidden="true">' +
+              barsHtml +
+              '<polyline points="' + linePts.join(' ') + '" fill="none" stroke="var(--emerald-accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />' +
+            '</svg>' +
+            '<div class="tracker-spark-foot">' +
+              '<span>' + curSummary + '</span>' +
+              '<span>' + prevSummary + ' (faint)</span>' +
+            '</div>';
+        }
       }
 
       function closeWeeklyRecapModal() {
@@ -32683,6 +33600,306 @@
         setTimeout(hideSplash, 620);
       })();
 
+      // ============================================================
+      // v0.0.3: ANTI-SCROLL CALLOUT TIMER (20m+ active tapping) &
+      //         "SIDE QUEST: 60 SECONDS IRL" MICRO-CHALLENGE POPUP
+      // ============================================================
+      var SIDE_QUEST_IRL_POOL = [
+        { emoji: '💧', prompt: 'Go drink half a glass of water right now.', hint: 'Real hydration beats staring at the screen for another minute.' },
+        { emoji: '🪟', prompt: 'Look out a window for 20 seconds.', hint: 'Focus on something far away to let your eye muscles unclamp.' },
+        { emoji: '🧍', prompt: 'Stand up and roll your shoulders back 5 slow times.', hint: 'Shake out your arms and reset your posture.' },
+        { emoji: '😮‍💨', prompt: 'Unclench your jaw, drop your shoulders, and take 3 slow exhales.', hint: 'Make each exhale a couple seconds longer than your inhale.' },
+        { emoji: '🚶', prompt: 'Walk to another room, touch the wall, and walk back.', hint: 'A 30-second change of scenery snaps your brain out of autopilot.' },
+        { emoji: '🙌', prompt: 'Stretch your wrists and spread your fingers wide for 15 seconds.', hint: 'Undo the phone-grip tension in both hands.' },
+        { emoji: '🧹', prompt: 'Clear 3 loose items off the surface closest to you.', hint: 'Tiny physical reset—zero overthinking.' },
+        { emoji: '👀', prompt: 'Look at something 20+ feet away for 20 seconds (20-20-20 rule).', hint: 'Gives your close-focus vision a quick breather.' },
+        { emoji: '🌬️', prompt: 'Open a window or step outside for 30 seconds of fresh air.', hint: 'Notice the temperature and take two deep breaths.' },
+        { emoji: '📵', prompt: 'Put your phone face-down for 45 seconds and just listen to the room.', hint: 'No tabs, no notifications—just 45 quiet seconds.' },
+        { emoji: '🦵', prompt: 'Do 10 slow calf raises right where you are standing.', hint: 'Gets blood moving back up from your legs fast.' },
+        { emoji: '🧼', prompt: 'Wash your hands or splash cool water on your face.', hint: 'Instant nervous-system refresh.' }
+      ];
+
+      var sideQuestState = {
+        idx: 0,
+        remainingSec: 60,
+        running: false,
+        intervalId: null,
+        nextAutoAt: Date.now() + (14 + Math.floor(Math.random() * 14)) * 60000
+      };
+
+      function renderSideQuestIrlUi() {
+        var q = SIDE_QUEST_IRL_POOL[sideQuestState.idx % SIDE_QUEST_IRL_POOL.length];
+        setText('side-quest-emoji', q.emoji);
+        setText('side-quest-prompt', q.prompt);
+        setText('side-quest-hint', q.hint);
+        var rem = Math.max(0, sideQuestState.remainingSec);
+        var mm = String(Math.floor(rem / 60)).padStart(2, '0');
+        var ss = String(rem % 60).padStart(2, '0');
+        setText('side-quest-clock', mm + ':' + ss);
+        var bar = getEl('side-quest-bar');
+        if (bar) bar.style.width = Math.round((rem / 60) * 100) + '%';
+        var tBtn = getEl('side-quest-timer-btn');
+        if (tBtn) {
+          tBtn.textContent = sideQuestState.running ? '⏸ Pause' : (rem < 60 && rem > 0 ? '▶ Resume' : '▶ Start 60s');
+        }
+      }
+
+      function stopSideQuestTimer() {
+        if (sideQuestState.intervalId) { clearInterval(sideQuestState.intervalId); sideQuestState.intervalId = null; }
+        sideQuestState.running = false;
+      }
+
+      function pickNewSideQuest(avoidIdx) {
+        var next = Math.floor(Math.random() * SIDE_QUEST_IRL_POOL.length);
+        if (SIDE_QUEST_IRL_POOL.length > 1 && next === avoidIdx) {
+          next = (next + 1) % SIDE_QUEST_IRL_POOL.length;
+        }
+        sideQuestState.idx = next;
+        sideQuestState.remainingSec = 60;
+        stopSideQuestTimer();
+        renderSideQuestIrlUi();
+      }
+
+      function closeSideQuestIrlModal() {
+        stopSideQuestTimer();
+        setHidden('side-quest-irl-modal', true);
+        syncModalScrollLock();
+        sideQuestState.nextAutoAt = Date.now() + (16 + Math.floor(Math.random() * 16)) * 60000;
+      }
+
+      function openSideQuestIrlModal(manualTrigger) {
+        if (!manualTrigger && !isPopupEnabled('sideQuestIrl')) return;
+        pickNewSideQuest(sideQuestState.idx);
+        markPopupExperienced('sideQuestIrl');
+        setHidden('side-quest-irl-modal', false);
+        syncModalScrollLock();
+      }
+
+      onEl('launch-side-quest-irl-btn', 'click', function () {
+        triggerHaptic('switch');
+        openSideQuestIrlModal(true);
+      });
+      onEl('close-side-quest-btn', 'click', closeSideQuestIrlModal);
+      onEl('side-quest-skip-btn', 'click', closeSideQuestIrlModal);
+      onEl('side-quest-irl-modal', 'click', function (e) {
+        if (e.target && e.target.id === 'side-quest-irl-modal') closeSideQuestIrlModal();
+      });
+
+      // ── SECRET 3-TAP LOGO MENU (Hidden Arcade Vault) ──
+      var SECRET_LOGO_GAMES = [
+        { id: 'runner', emoji: '🏃', name: "Metro Dash '96", sub: 'WIP • Subway Surfers endless runner • Dodge trains, hoverboard & jetpack' },
+        { id: 'hockey', emoji: '🏒', name: "Ice Rage '94", sub: 'WIP • 2v2 16-bit arcade hockey • Halifax Fog, brawls & organ riffs' },
+        { id: 'hoopsjam', emoji: '🔥', name: "Street Jam '95", sub: 'WIP • 2v2 NBA Jam hoops • Catch ON FIRE & shatter the glass' },
+        { id: 'cctv', emoji: '📹', name: 'Camera 04 · CCTV Watcher', sub: 'WIP • 12 AM–6 AM dark surveillance • Spot subtle anomalies' },
+        { id: 'kombat', emoji: '🥋', name: 'Shadow Kombat', sub: '16-bit retro arcade fighter • Tower ladder & special moves' },
+        { id: 'racer', emoji: '🏎️', name: "Neon Outrun '86", sub: '3rd-person 80s synthwave racer • Nitro boost & checkpoints' },
+        { id: 'rungun', emoji: '🔫', name: "Metal Mayhem '94", sub: 'Side-scrolling run-and-gun • Spread/Laser/MG drops & Iron Crab Boss' },
+        { id: 'shmup', emoji: '✈️', name: "Sky Viper '92", sub: 'Portrait bullet-hell shmup • Thumb-drag auto-fire & Screen-Clear Bomb' },
+        { id: 'lightgun', emoji: '🎯', name: "Alley Crisis '96", sub: 'Tap-to-shoot gallery shooter • Dumpster pop-outs & edge tap reload' },
+        { id: 'dungeon', emoji: '⚔️', name: "Pixel Quest '91", sub: '7-room top-down dungeon crawl • Sword, dash, smash pots & Golem Boss' },
+        { id: 'boxing', emoji: '🥊', name: "Super Knockout '94", sub: 'Behind-the-back 16-bit boxing • Read telegraphs, dodge & Star KO' },
+        { id: 'brawler', emoji: '👊', name: "Neon Alley Brawl '93", sub: '3-stage pixel beat-em-up • Rogue mascots, street goons & boss fight' }
+      ];
+      function renderSecretLogoArcadeMenu() {
+        var listEl = getEl('secret-logo-arcade-list');
+        if (!listEl) return;
+        var html = '';
+        for (var i = 0; i < SECRET_LOGO_GAMES.length; i++) {
+          var g = SECRET_LOGO_GAMES[i];
+          html +=
+            '<button type="button" class="game-list-row" data-secret-launch="' + g.id + '">' +
+              '<span class="game-list-emoji">' + g.emoji + '</span>' +
+              '<span class="game-list-text">' +
+                '<span class="game-list-title">' + escapeHtml(g.name) + '</span>' +
+                '<span class="game-list-sub">' + escapeHtml(g.sub) + '</span>' +
+              '</span>' +
+              '<span class="game-list-play">Play →</span>' +
+            '</button>';
+        }
+        listEl.innerHTML = html;
+      }
+      function openSecretLogoArcadeModal() {
+        renderSecretLogoArcadeMenu();
+        setHidden('secret-logo-arcade-modal', false);
+        syncModalScrollLock();
+      }
+      function closeSecretLogoArcadeModal() {
+        setHidden('secret-logo-arcade-modal', true);
+        syncModalScrollLock();
+      }
+      var logoTapCount = 0;
+      var logoTapTimer = null;
+      onEl('header-brand-logo-trigger', 'click', function () {
+        logoTapCount += 1;
+        if (logoTapTimer) clearTimeout(logoTapTimer);
+        if (logoTapCount >= 3) {
+          logoTapCount = 0;
+          logoTapTimer = null;
+          triggerHaptic('switch');
+          openSecretLogoArcadeModal();
+          return;
+        }
+        logoTapTimer = setTimeout(function () {
+          logoTapCount = 0;
+          logoTapTimer = null;
+        }, 1200);
+      });
+      onEl('close-secret-logo-arcade-btn', 'click', closeSecretLogoArcadeModal);
+      onEl('secret-logo-arcade-modal', 'click', function (e) {
+        if (e.target && e.target.id === 'secret-logo-arcade-modal') closeSecretLogoArcadeModal();
+      });
+      onEl('secret-logo-arcade-list', 'click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-secret-launch]') : null;
+        if (!btn) return;
+        var gId = btn.getAttribute('data-secret-launch');
+        if (!gId) return;
+        triggerHaptic('switch');
+        closeSecretLogoArcadeModal();
+        try { window.parent.postMessage({ type: 'LAUNCH_SECRET_GAME', game: gId }, '*'); } catch (err) {}
+      });
+      onEl('side-quest-reroll-btn', 'click', function () {
+        triggerHaptic('switch');
+        pickNewSideQuest(sideQuestState.idx);
+      });
+      onEl('side-quest-timer-btn', 'click', function () {
+        triggerHaptic('switch');
+        if (sideQuestState.running) {
+          stopSideQuestTimer();
+          renderSideQuestIrlUi();
+          return;
+        }
+        if (sideQuestState.remainingSec <= 0) sideQuestState.remainingSec = 60;
+        sideQuestState.running = true;
+        renderSideQuestIrlUi();
+        sideQuestState.intervalId = setInterval(function () {
+          sideQuestState.remainingSec = Math.max(0, sideQuestState.remainingSec - 1);
+          renderSideQuestIrlUi();
+          if (sideQuestState.remainingSec <= 0) {
+            stopSideQuestTimer();
+            try { if (typeof playMeditationBell === 'function') playMeditationBell(true); } catch (e) {}
+            showToast('⚡ 60s Side Quest timer done! Tap "✓ Done IRL" to log it.');
+          }
+        }, 1000);
+      });
+      onEl('side-quest-complete-btn', 'click', function () {
+        var q = SIDE_QUEST_IRL_POOL[sideQuestState.idx % SIDE_QUEST_IRL_POOL.length];
+        var today = getLocalDateStr();
+        var rec = ensureDayRecord(appState, appState.selectedDate || today);
+        rec.entries.unshift({
+          id: 'sq_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          ts: Date.now(),
+          category: 'wellness',
+          label: '⚡ Side Quest IRL: ' + q.prompt,
+          valueText: '60s IRL'
+        });
+        saveState();
+        renderAll();
+        triggerHaptic('success');
+        closeSideQuestIrlModal();
+        showToast('⚡ Side Quest complete! Nice IRL reset.');
+      });
+
+      // Anti-Scroll Callout Timer: tracks 20+ continuous minutes of active tapping
+      // (ignores active Focus Timers, Guided Meditation, and fullscreen Arcade Games)
+      var ANTI_SCROLL_THRESHOLD_SEC = 20 * 60;
+      var antiScrollActiveSec = 0;
+      var antiScrollLastTapTs = Date.now();
+      var antiScrollCooldownUntil = 0;
+
+      function recordAntiScrollTap() {
+        if (document.visibilityState === 'hidden') return;
+        antiScrollLastTapTs = Date.now();
+      }
+      document.addEventListener('pointerdown', recordAntiScrollTap, { passive: true });
+      document.addEventListener('keydown', recordAntiScrollTap, { passive: true });
+      document.addEventListener('scroll', recordAntiScrollTap, { passive: true });
+
+      function closeAntiScrollModal() {
+        setHidden('anti-scroll-callout-modal', true);
+        syncModalScrollLock();
+        antiScrollActiveSec = 0;
+        antiScrollCooldownUntil = Date.now() + 20 * 60000;
+      }
+
+      function openAntiScrollModal() {
+        var mins = Math.max(20, Math.round(antiScrollActiveSec / 60));
+        setText('anti-scroll-sub', mins + ' minutes straight of tapping around');
+        markPopupExperienced('antiScrollCallout');
+        setHidden('anti-scroll-callout-modal', false);
+        syncModalScrollLock();
+      }
+
+      onEl('close-anti-scroll-btn', 'click', closeAntiScrollModal);
+      onEl('anti-scroll-snooze-btn', 'click', function () {
+        closeAntiScrollModal();
+        showToast('Got it—anti-scroll check snoozed for 20 minutes.');
+      });
+      onEl('anti-scroll-callout-modal', 'click', function (e) {
+        if (e.target && e.target.id === 'anti-scroll-callout-modal') closeAntiScrollModal();
+      });
+      onEl('anti-scroll-tasks-btn', 'click', function () {
+        closeAntiScrollModal();
+        if (appState.visibleBlocks && appState.visibleBlocks.weeklyPlanner === false) {
+          appState.visibleBlocks.weeklyPlanner = true;
+          saveState();
+          renderAll();
+        }
+        var plannerEl = document.querySelector('[data-block-id="weeklyPlanner"]');
+        if (plannerEl && plannerEl.scrollIntoView) plannerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      onEl('anti-scroll-focus-btn', 'click', function () {
+        closeAntiScrollModal();
+        if (typeof tryRobSingleAction === 'function') {
+          tryRobSingleAction('start a 25m focus block', false);
+        }
+        var focusEl = document.querySelector('[data-block-id="routineTimers"]');
+        if (focusEl && focusEl.scrollIntoView) focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      setInterval(function () {
+        var now = Date.now();
+        if (document.visibilityState === 'hidden') return;
+        var focusActive = typeof hasRunningFocusTimer === 'function' && hasRunningFocusTimer();
+        var medActive = typeof medRunning !== 'undefined' && Boolean(medRunning);
+        var gameActive = typeof isSecretGameOpen !== 'undefined' && Boolean(isSecretGameOpen);
+        var modalOpen = document.body.classList.contains('modal-open');
+
+        // Pause counting during real Focus Timer, Meditation, or Arcade Game
+        if (focusActive || medActive || gameActive) return;
+
+        var idleMs = now - antiScrollLastTapTs;
+        if (idleMs > 180000) {
+          // Away/idle 3+ minutes resets the continuous tapping streak
+          antiScrollActiveSec = 0;
+          return;
+        }
+        if (idleMs <= 90000) {
+          antiScrollActiveSec += 5;
+        }
+
+        if (goalsOnboardingMode || appState.sensoryDimmer || modalOpen) return;
+
+        if (
+          antiScrollActiveSec >= ANTI_SCROLL_THRESHOLD_SEC &&
+          now >= antiScrollCooldownUntil &&
+          isPopupEnabled('antiScrollCallout')
+        ) {
+          openAntiScrollModal();
+          return;
+        }
+
+        // Random "Side Quest: 60 Seconds IRL" trigger during active usage (never on initial arrival)
+        if (
+          now >= sideQuestState.nextAutoAt &&
+          antiScrollActiveSec >= 180 &&
+          idleMs <= 60000 &&
+          isPopupEnabled('sideQuestIrl')
+        ) {
+          sideQuestState.nextAutoAt = now + (18 + Math.floor(Math.random() * 16)) * 60000;
+          openSideQuestIrlModal(false);
+        }
+      }, 5000);
+
       // GitHub Pages PWA Service Worker registration with instant cache-busting updates
       try {
         if (
@@ -32755,7 +33972,23 @@
             if (!ev || !ev.data || !ev.data.type) return;
             var t = ev.data.type;
             if (t === 'LAUNCH_SECRET_GAME') {
-              var map = { racer: 'neon-racer.html', gta: 'secret-gta.html', kombat: 'secret-kombat.html', pool: 'secret-pool.html', tetris: 'secret-tetris.html' };
+              var map = {
+                racer: 'neon-racer.html',
+                gta: 'secret-gta.html',
+                kombat: 'secret-kombat.html',
+                pool: 'secret-pool.html',
+                tetris: 'secret-tetris.html',
+                brawler: 'secret-brawler.html',
+                cctv: 'secret-cctv.html',
+                hockey: 'secret-hockey.html',
+                hoopsjam: 'secret-hoopsjam.html',
+                rungun: 'secret-rungun.html',
+                shmup: 'secret-shmup.html',
+                lightgun: 'secret-lightgun.html',
+                dungeon: 'secret-dungeon.html',
+                boxing: 'secret-boxing.html',
+                runner: 'secret-runner.html'
+              };
               if (map[ev.data.game]) openPwaSecretPage(map[ev.data.game]);
             } else if (t === 'BACK_TO_SECRET_CONSOLE' || t === 'CLOSE_SECRET_CONSOLE' || t === 'CLOSE_SECRET_GTA' || t === 'CLOSE_SECRET_KOMBAT' || t === 'CLOSE_SECRET_GAME') {
               closePwaSecretArcade();
