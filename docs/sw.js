@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'my-wellness-pages-';
-const CACHE_NAME = CACHE_PREFIX + 'v0.0.3';
+const CACHE_NAME = CACHE_PREFIX + 'v0.0.4';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   './secret-gta.html',
   './secret-kombat.html',
   './secret-pool.html',
+  './secret-deadnet.html',
   './secret-tetris.html',
   './secret-brawler.html',
   './secret-cctv.html',
@@ -60,6 +61,26 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
+  // Cache-first for local AI background-removal model chunks (~40MB isnet_quint8) so they download once and work offline
+  if (
+    reqUrl.hostname === 'staticimgly.com' ||
+    (reqUrl.hostname === 'cdn.jsdelivr.net' && reqUrl.pathname.indexOf('background-removal') !== -1)
+  ) {
+    event.respondWith(
+      caches.open('imgly-bg-removal-model-v1').then((cache) =>
+        cache.match(event.request).then((hit) => {
+          if (hit) return hit;
+          return fetch(event.request).then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              cache.put(event.request, res.clone());
+            }
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
   if (reqUrl.origin !== self.location.origin) return;
 
   // Network-first with HTTP cache bypass for HTML, games & manifest so every GitHub Pages push updates globally on first open

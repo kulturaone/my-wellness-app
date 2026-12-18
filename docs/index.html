@@ -109,7 +109,7 @@
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
-    .app-shell { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .app-shell { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
     .card {
       background-color: var(--card-bg);
       background-image: var(--card-gloss, none);
@@ -4253,6 +4253,487 @@
       background-image: none !important;
     }
 
+    /* =========================================================================
+       v0.0.4 RESPONSIVE SCREEN FIT & COMPACT SCALING (Zero Horizontal Overflow)
+       ========================================================================= */
+    html {
+      font-size: 13.5px;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      font-size: 13px;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 660px;
+      min-width: 0;
+      gap: 11px;
+    }
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+    }
+    .card-pad { padding: 13px 14px; }
+    .two-col-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 11px;
+      width: 100%;
+      min-width: 0;
+    }
+    @media (min-width: 640px) {
+      .two-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .two-col-grid > *, .focus-grid > *, .selfcare-grid > *, .med-form-grid > *, .med-form-grid-3 > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .quick-cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .pouch-btn-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6px; }
+    .wellness-scores-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .focus-btn-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .drum-presets-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .drum-track-row { grid-template-columns: 34px repeat(8, minmax(0, 1fr)); gap: 3px; }
+    .chord-pill-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .puzzle-mode-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .med-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .med-form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    canvas, img, video, audio { max-width: 100%; }
+
+    .header-top-compact { padding: 11px 13px 7px; gap: 6px; }
+    .brand-icon { width: 25px; height: 25px; border-radius: 7px; }
+    .brand-title { font-size: 16.5px; }
+    .header-icon-pill { height: 29px; padding: 0 9px; font-size: 10.5px; }
+    .header-calm-strip { padding: 0 13px 9px; gap: 5px 8px; }
+    .header-row-3 { padding: 8px 13px; gap: 8px; }
+    .pill { padding: 4px 8px; font-size: 10.5px; gap: 5px; }
+    .metric-big { font-size: 19px; }
+    .metric-sub { font-size: 11px; }
+    .tracker-card { gap: 11px; }
+    .tracker-top { gap: 8px; }
+    .tracker-actions { gap: 8px; }
+    .action-btn, .primary-action-btn, .score-btn { height: 37px; font-size: 11.5px; border-radius: 8px; }
+    .text-input, .log-submit-btn { height: 35px; font-size: 11.5px; }
+    .submenu-header { padding: 11px 14px; }
+    .submenu-body { padding: 11px 14px 14px; gap: 10px; }
+    .fun-collapse-header { min-height: 40px; padding: 9px 13px; }
+    .fun-collapse-body { padding: 10px 13px 12px; }
+    .modal-card {
+      width: min(480px, calc(100vw - 20px));
+      max-height: calc(100dvh - 24px);
+      padding: 15px 16px;
+      gap: 11px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+        font-size: 12.5px;
+      }
+      .app-shell { gap: 9px; }
+      .card { border-radius: 11px; }
+      .card-pad { padding: 11px 12px; }
+      .header-top-compact { padding: 9px 11px 6px; gap: 5px; }
+      .brand-title { font-size: 14.5px; }
+      .header-icon-pill { height: 27px; padding: 0 7px; font-size: 10px; }
+      .header-calm-strip { padding: 0 11px 8px; }
+      .header-calm-meta { font-size: 10.5px; }
+      .header-row-3 { padding: 7px 11px; gap: 6px; }
+      .date-readout { font-size: 11px; gap: 5px; }
+      .stepper-btn { padding: 4px 8px; font-size: 10.5px; }
+      .metric-big { font-size: 17.5px; }
+      .metric-label { font-size: 10px; }
+      .action-btn, .primary-action-btn { height: 34px; font-size: 11px; padding: 0 8px; }
+      .score-btn { height: 34px; font-size: 10px; padding: 0 2px; }
+      .kcal-input { width: 70px; }
+      .log-submit-btn { padding: 0 10px; font-size: 11px; }
+      .other-cal-form { gap: 5px; }
+      .submenu-header { padding: 10px 12px; }
+      .submenu-body { padding: 10px 12px 12px; }
+      .fun-collapse-header { min-height: 38px; padding: 8px 12px; }
+      .fun-collapse-body { padding: 9px 12px 11px; }
+      .song-bar { padding: 10px 12px; gap: 8px; }
+      .checkout-banner { padding: 10px 12px; gap: 8px; }
+      .modal-card {
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 20px);
+        padding: 13px 13px;
+        gap: 10px;
+      }
+      .games-list-grid, .games-emoji-list { gap: 7px; }
+      .game-list-item, .game-list-row { padding: 8px 8px; gap: 7px; border-radius: 10px; }
+      .game-list-emoji { width: 28px; height: 28px; font-size: 16px; border-radius: 8px; }
+      .game-list-title { font-size: 11.5px; }
+      .game-list-sub { font-size: 9.5px; }
+      .rmp3-eq-canvas { width: 102px; }
+      .rmp3-hw-btn { min-height: 38px; font-size: 12px; }
+      .rmp3-hw-btn.primary { min-height: 42px; font-size: 14px; }
+    }
+
+    /* === DIGITAL CLOSET & OUTFIT STUDIO (v0.0.4 — Clean Local-First Studio & AI Cutout) === */
+    #dc-body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+    .dc-tabs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+      background: var(--bg-soft); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .dc-tab-btn {
+      height: 36px; border: none; border-radius: 9px; background: transparent;
+      color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dc-tab-btn.active {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .dc-closet-topbar {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dc-cat-strip {
+      display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0;
+      overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+      padding: 2px 0;
+    }
+    .dc-cat-strip::-webkit-scrollbar { display: none; }
+    .dc-cat-tab {
+      flex: 0 0 auto; height: 32px; padding: 0 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .dc-cat-tab.active {
+      background: var(--text); border-color: var(--text); color: var(--card-bg);
+    }
+    .dc-filter-toggle-btn {
+      flex: 0 0 auto; height: 32px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card-bg);
+      color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .dc-filter-toggle-btn.has-active {
+      border-color: var(--accent); color: var(--accent);
+    }
+    .dc-filter-drawer {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 11px; border-radius: 12px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .dc-filter-drawer-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dc-filter-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .dc-chip-label {
+      font-size: 10px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em; min-width: 50px;
+    }
+    .dc-chip {
+      height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text-muted);
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .dc-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .dc-cat-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--text-muted); padding: 8px 2px 2px;
+      border-top: 1px solid var(--border);
+    }
+    .dc-cat-head:first-child { border-top: none; padding-top: 2px; }
+    .dc-item-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .dc-item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .dc-item-card {
+      position: relative; display: flex; flex-direction: column; gap: 7px;
+      padding: 8px; border-radius: 14px; background: var(--bg-soft);
+      border: 1px solid var(--border); min-width: 0;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .dc-item-card.in-fit {
+      border-color: var(--accent);
+    }
+    .dc-item-thumb-wrap {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      padding: 10px;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.08) 100%), var(--card-bg);
+    }
+    .dc-item-thumb {
+      width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 6px;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
+    }
+    .dc-item-info {
+      display: flex; flex-direction: column; gap: 2px; padding: 0 2px; min-width: 0;
+    }
+    .dc-item-title-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0;
+    }
+    .dc-item-name {
+      font-size: 12px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dc-item-wears {
+      flex: 0 0 auto; font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .dc-item-meta {
+      font-size: 10.5px; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dc-item-actions {
+      display: flex; gap: 5px; margin-top: auto; padding-top: 2px;
+    }
+    .dc-mini-btn {
+      flex: 1; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text); font-size: 11px; font-weight: 700;
+      cursor: pointer; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .dc-mini-btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .dc-mini-btn.icon-only { flex: 0 0 30px; padding: 0; font-size: 12px; color: var(--text-muted); }
+    .dc-mini-btn.icon-only:hover { color: var(--text); }
+    .dc-empty-state {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      padding: 26px 16px; text-align: center; border-radius: 14px;
+      background: var(--bg-soft); border: 1.5px dashed var(--border);
+    }
+
+    /* Cutout & Touch-Up Workspace */
+    .dc-stage-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dc-mode-badge {
+      font-size: 11px; font-weight: 600; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dc-cutout-stage {
+      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      min-height: 224px; max-height: 320px; padding: 12px;
+      background: var(--bg-soft);
+      transition: max-height 0.18s ease, min-height 0.18s ease;
+    }
+    .dc-cutout-stage.expanded {
+      min-height: 320px; max-height: 440px;
+    }
+    .dc-cutout-stage.ai-preview {
+      background-image: linear-gradient(45deg, rgba(128,128,128,0.14) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(128,128,128,0.14) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.14) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.14) 75%);
+      background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: var(--card-bg);
+    }
+    .dc-cutout-stage.bg-dark {
+      background-image: none;
+      background-color: #090b10;
+    }
+    .dc-cutout-stage.bg-light {
+      background-image: none;
+      background-color: #f4f6fa;
+    }
+    .dc-cutout-stage.touchup-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+      touch-action: none;
+      user-select: none; -webkit-user-select: none;
+      cursor: crosshair;
+    }
+    .dc-empty-upload-btn {
+      width: 100%; min-height: 196px; border: 1.5px dashed var(--border); border-radius: 12px;
+      background: var(--card-bg); color: var(--text); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      padding: 20px 14px; text-align: center;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .dc-empty-upload-btn:hover { border-color: var(--accent); }
+    #dc-cutout-canvas {
+      display: block; max-width: 100%; max-height: 294px; width: auto; height: auto;
+      object-fit: contain; border-radius: 8px;
+    }
+    .dc-cutout-stage.expanded #dc-cutout-canvas {
+      max-height: 414px;
+    }
+    .dc-cutout-stage.touchup-active #dc-cutout-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      pointer-events: none;
+    }
+    .dc-brush-cursor {
+      position: absolute; pointer-events: none; border-radius: 50%;
+      border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.72);
+      transform: translate(-50%, -50%); z-index: 6;
+    }
+    .dc-brush-cursor.restore {
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.14);
+    }
+    .dc-brush-cursor.erase {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.14);
+    }
+    .dc-mode-actions {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    }
+    .dc-ai-refine-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding: 7px 9px; border-radius: 10px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .dc-ai-error-box {
+      display: flex; flex-direction: column; gap: 7px;
+      padding: 10px 11px; border-radius: 11px;
+      background: rgba(239, 68, 68, 0.09); border: 1px solid rgba(239, 68, 68, 0.42);
+      color: var(--text); font-size: 11px; line-height: 1.4;
+    }
+    .dc-touchup-panel {
+      display: flex; flex-direction: column; gap: 9px;
+      padding: 10px 11px; border-radius: 12px;
+      background: var(--bg-soft); border: 1px solid var(--accent);
+    }
+    .dc-touchup-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .dc-seg-mini {
+      display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px;
+      background: var(--card-bg); border: 1px solid var(--border);
+    }
+    .dc-seg-mini .dc-tool-btn {
+      height: 28px; border: none; border-radius: 7px; background: transparent;
+      padding: 0 10px;
+    }
+    .dc-seg-mini .dc-tool-btn.active {
+      background: var(--accent); color: #fff;
+    }
+    .dc-ai-progress-wrap {
+      display: flex; flex-direction: column; gap: 7px;
+      padding: 10px 12px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--accent);
+    }
+    .dc-ai-progress-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dc-ai-progress-track {
+      width: 100%; height: 6px; border-radius: 999px; overflow: hidden;
+      background: rgba(128, 128, 128, 0.22);
+    }
+    .dc-ai-progress-fill {
+      height: 100%; width: 0%; border-radius: 999px; background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .dc-ai-progress-text {
+      font-size: 11px; font-weight: 700; color: var(--text);
+    }
+    .dc-tool-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .dc-tool-btn {
+      height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text); font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .dc-tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .dc-tool-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .dc-slider-row {
+      display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--text-muted);
+    }
+    .dc-slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .dc-form-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      padding: 10px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .dc-field { display: flex; flex-direction: column; gap: 4px; }
+    .dc-field.full { grid-column: span 2; }
+    .dc-field-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); padding-left: 2px;
+    }
+
+    /* Outfit Studio */
+    .dc-studio-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .dc-flatlay-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+      padding: 10px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .dc-flatlay-slot {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; min-height: 122px; padding: 10px 8px; border-radius: 11px;
+      background: var(--card-bg); border: 1.5px dashed var(--border); cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+    .dc-flatlay-slot.filled { border-style: solid; border-color: rgba(16, 185, 129, 0.42); }
+    .dc-flatlay-slot.wide { grid-column: span 2; min-height: 98px; }
+    .dc-flatlay-slot img {
+      max-width: 96px; max-height: 86px; object-fit: contain; border-radius: 7px;
+      pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+    }
+    .dc-flatlay-slot-name {
+      font-size: 11px; font-weight: 700; text-align: center; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text);
+    }
+    .dc-flatlay-slot-label {
+      font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .dc-flatlay-slot-clear {
+      position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-muted);
+      font-size: 13px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .dc-slot-picker {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--accent);
+    }
+    .dc-slot-picker-grid {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .dc-picker-card {
+      flex: 0 0 88px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text); cursor: pointer; text-align: center;
+    }
+    .dc-picker-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .dc-picker-card img { width: 58px; height: 58px; object-fit: contain; border-radius: 6px; }
+    .dc-picker-card span {
+      font-size: 10px; font-weight: 700; width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dc-free-board {
+      position: relative; width: 100%; height: 340px; border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.2) 100%), var(--bg-soft);
+      border: 1px solid var(--border); touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    .dc-free-piece {
+      position: absolute; left: 0; top: 0; touch-action: none; cursor: grab;
+      padding: 4px; border-radius: 10px; border: 1.5px solid transparent;
+      transform-origin: center center;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .dc-free-piece.selected { border-color: var(--accent); background: rgba(16, 185, 129, 0.1); cursor: grabbing; }
+    .dc-free-piece img {
+      display: block; width: 112px; height: 112px; object-fit: contain; border-radius: 8px;
+      pointer-events: none; -webkit-user-drag: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
+    }
+    .dc-saved-outfit-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; background: var(--bg-soft); border: 1px solid var(--border);
+    }
+
   </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -5895,6 +6376,238 @@
       </div>
     </section>
 
+    <!-- 8A-5. DIGITAL CLOSET & OUTFIT STUDIO (LOCAL-FIRST FLAT-LAY + AI CUTOUT & TOUCH-UP) -->
+    <section id="digital-closet-section" class="card" style="overflow:hidden;" data-block-id="digitalCloset">
+      <button type="button" id="toggle-closet-btn" class="submenu-header" aria-expanded="false">
+        <div class="submenu-left">
+          <span class="submenu-title">🧥 Digital Closet</span>
+          <span id="dc-count-pill" class="muted tabular" style="font-size:11px; font-weight:600;">0 items</span>
+        </div>
+        <div class="submenu-right">
+          <span class="chevron-box">
+            <svg id="dc-chevron" class="chevron-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 9l-7 7-7-7" /></svg>
+          </span>
+        </div>
+      </button>
+      <div id="dc-body" class="submenu-body hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="dc-tabs" role="tablist">
+          <button type="button" id="dc-tab-closet" class="dc-tab-btn active" data-dc-tab="closet">Closet</button>
+          <button type="button" id="dc-tab-studio" class="dc-tab-btn" data-dc-tab="studio">Outfit Studio</button>
+          <button type="button" id="dc-tab-cutout" class="dc-tab-btn" data-dc-tab="cutout">+ Add Item</button>
+        </div>
+
+        <!-- TAB 1: ORGANIZED CLOSET -->
+        <div id="dc-panel-closet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="dc-closet-topbar">
+            <div class="dc-cat-strip" id="dc-filter-cat"></div>
+            <button type="button" id="dc-toggle-filters-btn" class="dc-filter-toggle-btn" aria-expanded="false">Filters</button>
+            <button type="button" id="dc-open-add-btn" class="btn-primary-sm" style="height:32px; padding:0 11px; flex:0 0 auto;">+ Add</button>
+          </div>
+
+          <div id="dc-filter-drawer" class="dc-filter-drawer hidden">
+            <div class="dc-filter-drawer-head">
+              <span class="muted" style="font-size:10.5px; font-weight:700;">Filter Wardrobe</span>
+              <button type="button" id="dc-clear-filters-btn" class="dc-tool-btn hidden" style="height:24px; padding:0 8px; font-size:10.5px;">Reset</button>
+            </div>
+            <div class="dc-filter-row" id="dc-filter-color"></div>
+            <div class="dc-filter-row" id="dc-filter-warmth"></div>
+            <div class="dc-filter-row" id="dc-filter-vibe"></div>
+          </div>
+
+          <div id="dc-closet-groups" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- TAB 2: FLAT-LAY OUTFIT BUILDER & SHUFFLE -->
+        <div id="dc-panel-studio" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="dc-studio-bar">
+            <div class="dc-seg-mini">
+              <button type="button" id="dc-layout-grid-btn" class="dc-tool-btn active">Grid</button>
+              <button type="button" id="dc-layout-free-btn" class="dc-tool-btn">Free</button>
+            </div>
+            <div class="dc-tool-row">
+              <button type="button" id="dc-shuffle-btn" class="btn-primary-sm" style="height:34px; padding:0 12px;">Shuffle</button>
+              <button type="button" id="dc-clear-outfit-btn" class="dc-tool-btn">Clear</button>
+            </div>
+          </div>
+
+          <div id="dc-flatlay-grid" class="dc-flatlay-grid"></div>
+
+          <div id="dc-free-wrap" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+            <div id="dc-free-board" class="dc-free-board"></div>
+            <div id="dc-free-controls" style="display:flex; flex-direction:column; gap:7px; padding:10px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border);">
+              <div class="dc-slider-row">
+                <span id="dc-free-selected-label" style="min-width:84px; color:var(--text);">Tap an item</span>
+                <span>Scale</span>
+                <input type="range" id="dc-free-scale" min="35" max="220" value="100" />
+                <span id="dc-free-scale-val" class="tabular" style="min-width:36px; text-align:right;">100%</span>
+              </div>
+              <div class="dc-tool-row">
+                <button type="button" id="dc-free-fwd-btn" class="dc-tool-btn">Bring Forward</button>
+                <button type="button" id="dc-free-back-btn" class="dc-tool-btn">Send Back</button>
+                <button type="button" id="dc-free-reset-btn" class="dc-tool-btn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dc-slot-picker" class="dc-slot-picker hidden">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span id="dc-slot-picker-title" style="font-size:11.5px; font-weight:800;">Select Item</span>
+              <button type="button" id="dc-slot-picker-close" class="dc-tool-btn" style="height:26px; padding:0 9px;">Done</button>
+            </div>
+            <div id="dc-slot-picker-list" class="dc-slot-picker-grid"></div>
+          </div>
+
+          <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="dc-outfit-name-input" class="text-input" placeholder="Name this outfit..." maxlength="50" style="flex:1; min-width:140px; height:38px;" />
+            <button type="button" id="dc-save-outfit-btn" class="btn-secondary-sm" style="height:38px; padding:0 13px;">Save</button>
+            <button type="button" id="dc-wore-today-btn" class="btn-primary-sm" style="height:38px; padding:0 14px;">Wore Today</button>
+          </div>
+          <div id="dc-studio-status" class="muted" style="font-size:11px; min-height:14px;"></div>
+
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <div class="dc-cat-head">
+              <span>Saved Outfits</span>
+              <span id="dc-saved-outfits-count">0</span>
+            </div>
+            <div id="dc-saved-outfits-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CLEAN PHOTO UPLOAD, LOCAL AI CUTOUT & TOUCH-UP EDITOR -->
+        <div id="dc-panel-cutout" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="file" id="dc-file-input" accept="image/*" style="position:fixed; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0;" />
+
+          <div id="dc-stage-head" class="dc-stage-head hidden">
+            <span id="dc-mode-badge" class="dc-mode-badge">Original photo</span>
+            <button type="button" id="dc-upload-photo-btn" class="dc-tool-btn" style="height:30px; padding:0 11px;">Change Photo</button>
+          </div>
+
+          <div id="dc-cutout-stage" class="dc-cutout-stage">
+            <button type="button" id="dc-cutout-empty" class="dc-empty-upload-btn">
+              <span style="font-size:24px; line-height:1;">📷</span>
+              <span style="font-size:13px; font-weight:700;">Upload Garment Photo</span>
+              <span class="muted" style="font-size:11px; max-width:260px; line-height:1.4;">Resized to ≤500px on-device. Use free local AI cutout or upload a transparent PNG from your Photos app.</span>
+            </button>
+            <canvas id="dc-cutout-canvas" class="hidden"></canvas>
+            <div id="dc-brush-cursor" class="dc-brush-cursor erase hidden"></div>
+          </div>
+
+          <div id="dc-cutout-mode-bar" class="dc-mode-actions hidden">
+            <button type="button" id="dc-mode-keep-orig-btn" class="dc-tool-btn active">Keep Original</button>
+            <button type="button" id="dc-mode-ai-cutout-btn" class="dc-tool-btn">AI Cutout</button>
+            <button type="button" id="dc-mode-edit-btn" class="dc-tool-btn">Edit Cutout</button>
+          </div>
+
+          <div id="dc-ai-refine-row" class="dc-ai-refine-row hidden">
+            <div class="dc-tool-row">
+              <button type="button" id="dc-ai-retry-btn" class="dc-tool-btn" style="height:30px; padding:0 10px;">Try Again</button>
+              <button type="button" id="dc-ai-hd-btn" class="dc-tool-btn" style="height:30px; padding:0 10px;">Try HD AI</button>
+            </div>
+            <button type="button" id="dc-stage-expand-btn" class="dc-tool-btn" style="height:30px; padding:0 9px;">Large View</button>
+          </div>
+
+          <div id="dc-ai-progress-wrap" class="dc-ai-progress-wrap hidden">
+            <div class="dc-ai-progress-head">
+              <div id="dc-ai-progress-text" class="dc-ai-progress-text">Preparing local AI cutout...</div>
+              <button type="button" id="dc-ai-cancel-btn" class="dc-tool-btn" style="height:26px; padding:0 9px;">Cancel</button>
+            </div>
+            <div class="dc-ai-progress-track">
+              <div id="dc-ai-progress-fill" class="dc-ai-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="dc-ai-error-box" class="dc-ai-error-box hidden">
+            <div id="dc-ai-error-text">Local AI cutout could not finish.</div>
+            <div class="dc-tool-row">
+              <button type="button" id="dc-ai-error-retry-btn" class="btn-primary-sm" style="height:30px; padding:0 11px;">Try Again</button>
+              <button type="button" id="dc-ai-error-hd-btn" class="dc-tool-btn" style="height:30px; padding:0 10px;">Try HD AI</button>
+              <button type="button" id="dc-ai-error-edit-btn" class="dc-tool-btn" style="height:30px; padding:0 10px;">Edit Manually</button>
+            </div>
+          </div>
+
+          <div id="dc-touchup-panel" class="dc-touchup-panel hidden">
+            <div class="dc-touchup-top">
+              <div class="dc-seg-mini">
+                <button type="button" id="dc-brush-erase-btn" class="dc-tool-btn active">Erase</button>
+                <button type="button" id="dc-brush-restore-btn" class="dc-tool-btn">Restore</button>
+              </div>
+              <div class="dc-tool-row">
+                <button type="button" id="dc-brush-undo-btn" class="dc-tool-btn" style="height:30px;" disabled>Undo</button>
+                <button type="button" id="dc-brush-reset-btn" class="dc-tool-btn" style="height:30px;">Reset</button>
+                <button type="button" id="dc-brush-done-btn" class="btn-primary-sm" style="height:30px; padding:0 11px;">Done</button>
+              </div>
+            </div>
+            <div class="dc-slider-row">
+              <span>Brush</span>
+              <input type="range" id="dc-brush-size" min="6" max="56" value="22" />
+              <span id="dc-brush-size-val" class="tabular" style="min-width:34px; text-align:right;">22px</span>
+            </div>
+            <div class="dc-touchup-top">
+              <div class="dc-seg-mini" aria-label="Preview backdrop">
+                <button type="button" id="dc-bg-checker-btn" class="dc-tool-btn active">Grid</button>
+                <button type="button" id="dc-bg-dark-btn" class="dc-tool-btn">Dark</button>
+                <button type="button" id="dc-bg-light-btn" class="dc-tool-btn">Light</button>
+              </div>
+              <button type="button" id="dc-touchup-expand-btn" class="dc-tool-btn" style="height:30px; padding:0 10px;">Large View</button>
+            </div>
+            <div class="muted" style="font-size:10.5px; line-height:1.35;">Drag anywhere over the preview to erase missed background spots or restore garment parts. Switch backdrop to Dark/Light to spot leftover edges.</div>
+          </div>
+
+          <div class="dc-form-grid">
+            <div class="dc-field full">
+              <label for="dc-item-name-input" class="dc-field-label">Item Name</label>
+              <input type="text" id="dc-item-name-input" class="text-input" placeholder="e.g. Black Heavyweight Hoodie" maxlength="50" style="height:36px;" />
+            </div>
+            <div class="dc-field">
+              <label for="dc-item-cat-select" class="dc-field-label">Category</label>
+              <select id="dc-item-cat-select" class="text-input" style="height:36px;">
+                <option value="Tops">Tops</option>
+                <option value="Bottoms">Bottoms</option>
+                <option value="Outerwear">Outerwear</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="dc-field">
+              <label for="dc-item-color-select" class="dc-field-label">Color</label>
+              <select id="dc-item-color-select" class="text-input" style="height:36px;">
+                <option value="Black">Black</option>
+                <option value="White/Grey">White/Grey</option>
+                <option value="Navy">Navy</option>
+                <option value="Earth">Earth</option>
+                <option value="Color">Color</option>
+              </select>
+            </div>
+            <div class="dc-field">
+              <label for="dc-item-warmth-select" class="dc-field-label">Warmth</label>
+              <select id="dc-item-warmth-select" class="text-input" style="height:36px;">
+                <option value="Light">Light</option>
+                <option value="Mid" selected>Mid</option>
+                <option value="Warm">Warm</option>
+              </select>
+            </div>
+            <div class="dc-field">
+              <label for="dc-item-vibe-select" class="dc-field-label">Vibe</label>
+              <select id="dc-item-vibe-select" class="text-input" style="height:36px;">
+                <option value="Casual">Casual</option>
+                <option value="Street">Street</option>
+                <option value="Clean">Clean</option>
+                <option value="Cozy">Cozy</option>
+                <option value="Sport">Sport</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="dc-color-suggest-note" class="muted" style="font-size:11px; min-height:14px;"></div>
+
+          <div style="display:flex; gap:8px; justify-content:flex-end; padding-top:2px; padding-bottom:14px;">
+            <button type="button" id="dc-cancel-edit-btn" class="btn-secondary-sm" style="height:40px; padding:0 16px;">Cancel</button>
+            <button type="button" id="dc-save-item-btn" class="btn-primary-sm" style="height:40px; padding:0 18px;">Save to Closet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 8B. MINIMIZABLE COMPLAINT DEPARTMENT (WRITE & BURN NOTE) -->
     <section class="card" style="overflow:hidden;" data-block-id="complaintDept">
       <button type="button" id="toggle-complaint-submenu-btn" class="submenu-header" aria-expanded="false">
@@ -6368,7 +7081,7 @@
     </div>
 
     <footer class="app-version-footer" aria-label="App version and copyright">
-      <div><strong>My Wellness App</strong> • Version <span id="app-version-label">v.0.0.3</span></div>
+      <div><strong>My Wellness App</strong> • Version <span id="app-version-label">v.0.0.4</span></div>
       <div>&copy; 2026 SYK MUSIC • All rights reserved</div>
     </footer>
 
@@ -7084,28 +7797,29 @@
           <summary class="goals-acc-summary">
             <span>About My Wellness App</span>
             <span class="goals-acc-right">
-              <span class="goals-acc-meta">100% Free • Offline</span>
+              <span class="goals-acc-meta">100% Free • Local-First</span>
               <span class="goals-acc-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 9l-7 7-7-7" /></svg></span>
             </span>
           </summary>
           <div class="goals-acc-body">
             <p style="font-size:11.5px; line-height:1.5; color:var(--text-soft);">
-              My Wellness App is a personal, customizable wellness dashboard built around what wellness means to you—tracking calories, nicotine/smoking/drinking tapers, caffeine, mood check-ins, meditation, focus timers, self-care routines, daily ideas, notes, hourly quotes &amp; assurances, and playful mini-tools.
+              My Wellness App is a personal, customizable wellness dashboard built around what wellness means to you—tracking calories, nicotine/smoking/drinking tapers, caffeine, mood check-ins, meditation, focus timers, self-care routines, your Digital Closet &amp; Outfit Studio, daily ideas, notes, hourly quotes &amp; assurances, and playful mini-tools.
             </p>
             <p style="font-size:11.5px; line-height:1.5; color:var(--text-main); font-weight:600;">
-              100% Free &amp; Strictly Offline-First: There is no cloud, no data center, no remote server, no account, and no online data collection whatsoever. Every entry, goal, note, and custom setting is self-hosted locally right on your own device and stays completely private in your hands.
+              100% Free &amp; Strictly Local-First: There is no cloud account, no data center, no paid API key, and no online data collection whatsoever. Every log, garment photo, outfit, goal, note, and custom setting stays stored privately right on your own device.
             </p>
             <div class="about-perm-list">
-              <div style="font-size:11.5px; font-weight:800; color:var(--text-main);">🔐 Device Permissions &amp; Why We Ask</div>
+              <div style="font-size:11.5px; font-weight:800; color:var(--text-main);">🔐 Device Permissions, Local AI &amp; Privacy</div>
+              <div>🧥 <strong>Digital Closet Local AI Cutout:</strong> 100% free with zero API keys and zero cloud uploads. The first time you tap <em>AI Cutout (Local)</em>, your browser downloads a compact ~40MB quantized AI model (<code>isnet_quint8</code>) directly into your browser cache. After that one-time download, background removal runs completely locally and offline right on your device—your photos never leave your device and are saved in on-device IndexedDB (<code>heavy_vault</code>).</div>
               <div>🎙️ <strong>Microphone:</strong> Only requested when you press Record in <em>Notes → Voice Notes</em>. Audio clips are saved strictly on your own device (IndexedDB) and are never sent anywhere.</div>
               <div>🔔 <strong>Notifications:</strong> Optional local alerts for your custom <em>Dr. Burger</em> timers, active <em>Focus Timers</em>, daily check-ins, and your <em>Companion</em>. You can turn them off anytime in device settings.</div>
-              <div>🖼️ <strong>Audio, Photos &amp; Files:</strong> Only used when you load a local song into the <em>Retro MP3 Player</em>, convert an image in the <em>ASCII Banner Converter</em>, or import/export local <em>.json</em> backups &amp; <em>.ics</em> calendar files.</div>
+              <div>🖼️ <strong>Audio, Photos &amp; Files:</strong> Only used when you upload garments to your <em>Digital Closet</em>, load a local song into the <em>Retro MP3 Player</em>, convert an image in the <em>ASCII Banner Converter</em>, or import/export local <em>.json</em> backups &amp; <em>.ics</em> calendar files.</div>
               <div>📱 <strong>Motion Sensors &amp; Vibration:</strong> Optional shake-to-unscramble for <em>Future Letters</em> and light tap feedback on supported Android devices. Zero background tracking.</div>
             </div>
             <div class="about-privacy-badges">
               <span class="about-badge">✓ 100% Free Forever</span>
-              <span class="about-badge">✓ Zero Cloud</span>
-              <span class="about-badge">✓ No Data Centers</span>
+              <span class="about-badge">✓ Zero Cloud Uploads</span>
+              <span class="about-badge">✓ On-Device Local AI</span>
               <span class="about-badge">✓ Self-Hosted On Device</span>
             </div>
           </div>
@@ -7916,8 +8630,8 @@
       function setText(id, val) { var el = getEl(id); if (el) el.textContent = val; }
       function setHtml(id, val) { var el = getEl(id); if (el) el.innerHTML = val; }
       function setHidden(id, hide) {
-        var el = getEl(id);
-        if (!el) return;
+        var el = typeof id === 'string' ? getEl(id) : id;
+        if (!el || !el.classList) return;
         if (hide) el.classList.add('hidden');
         else el.classList.remove('hidden');
       }
@@ -8206,6 +8920,7 @@
         { id: 'weeklyPlanner', label: 'Weekly Planner', cat: 'tools' },
         { id: 'notes', label: 'Notes, Vault & Voice Notes', cat: 'tools' },
         { id: 'groceryList', label: 'Grocery List', cat: 'tools' },
+        { id: 'digitalCloset', label: 'Digital Closet & Outfit Studio', cat: 'tools' },
         { id: 'activityLog', label: '7-Day Trend & Activity Log', cat: 'wellness' },
         // 4. Mindfulness & Grounding (Grouped Together)
         { id: 'meditation', label: 'Guided Meditation', cat: 'wellness' },
@@ -8234,9 +8949,9 @@
       var DAILY_VIEW_GROUPS = {
         daily: { medTaper: true, wellnessCheckIn: true, selfCare: true, caloriesBlock: true, caffeineTracker: true, nicotineBlock: true, smokeVapeTaper: true, drinkingTaper: true, weedBlock: true, routineTimers: true, activityLog: true },
         trackers: { medTaper: true, caloriesBlock: true, caffeineTracker: true, nicotineBlock: true, smokeVapeTaper: true, drinkingTaper: true, weedBlock: true, activityLog: true },
-        planning: { routineTimers: true, weeklyPlanner: true, notes: true, groceryList: true, selfCare: true, futureLetter: true },
+        planning: { routineTimers: true, weeklyPlanner: true, notes: true, groceryList: true, digitalCloset: true, selfCare: true, futureLetter: true },
         mind: { wellnessCheckIn: true, meditation: true, ambientMixer: true, quotesHub: true, themeSong: true, retroMp3: true, futureLetter: true },
-        studio: { themeSong: true, retroMp3: true, sequencer: true, asciiBanner: true, puzzle: true, dailyIdea: true, quotesHub: true, wordOfDay: true, petCompanion: true, ambientEcosystem: true, fidgetTools: true, robAssistant: true, complaintDept: true, madLibs: true, shapeOfDay: true }
+        studio: { digitalCloset: true, themeSong: true, retroMp3: true, sequencer: true, asciiBanner: true, puzzle: true, dailyIdea: true, quotesHub: true, wordOfDay: true, petCompanion: true, ambientEcosystem: true, fidgetTools: true, robAssistant: true, complaintDept: true, madLibs: true, shapeOfDay: true }
       };
       var activeDailyViewFilter = 'daily';
       var FOCUS_RESET_48H_MS = 48 * 60 * 60 * 1000;
@@ -8254,7 +8969,7 @@
         caloriesBlock: true, nicotineBlock: true, smokeVapeTaper: true, drinkingTaper: true,
         weedBlock: true, medTaper: true, caffeineTracker: true, wellnessCheckIn: true,
         meditation: true, ambientMixer: true, routineTimers: true,
-        selfCare: true, notes: true, weeklyPlanner: true, groceryList: true,
+        selfCare: true, notes: true, weeklyPlanner: true, groceryList: true, digitalCloset: true,
         quotesHub: true, activityLog: true
       };
 
@@ -9207,6 +9922,9 @@
           chordDrumSync: true,
           weeklyPlanner: { days: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, weeklyGoal: '', weeklyGoalDoneWeek: '', last730AlertDate: '' },
           groceryList: [],
+          closetItems: [],
+          closetOutfits: [],
+          closetWearLog: [],
           secretPin: '',
           secretNotes: [],
           voiceNotes: [],
@@ -9746,6 +10464,32 @@
             };
           }
           m.groceryList = Array.isArray(p.groceryList) ? p.groceryList : [];
+          m.closetItems = Array.isArray(p.closetItems)
+            ? p.closetItems.filter(function (it) { return it && it.id && it.name; }).map(function (it) {
+                return {
+                  id: String(it.id),
+                  name: String(it.name).slice(0, 60),
+                  category: ['Tops', 'Bottoms', 'Outerwear', 'Shoes', 'Accessories'].indexOf(it.category) !== -1 ? it.category : 'Tops',
+                  color: ['Black', 'White/Grey', 'Navy', 'Earth', 'Color'].indexOf(it.color) !== -1 ? it.color : 'Black',
+                  warmth: ['Light', 'Mid', 'Warm'].indexOf(it.warmth) !== -1 ? it.warmth : 'Mid',
+                  vibe: ['Casual', 'Street', 'Clean', 'Cozy', 'Sport'].indexOf(it.vibe) !== -1 ? it.vibe : 'Casual',
+                  wearCount: Math.max(0, parseInt(it.wearCount, 10) || 0),
+                  lastWorn: typeof it.lastWorn === 'string' ? it.lastWorn : '',
+                  createdAt: safeNum(it.createdAt, Date.now())
+                };
+              }).slice(0, 180)
+            : [];
+          m.closetOutfits = Array.isArray(p.closetOutfits) ? p.closetOutfits.filter(function (o) { return o && o.id; }).slice(0, 80) : [];
+          m.closetWearLog = Array.isArray(p.closetWearLog) ? p.closetWearLog.slice(0, 90) : [];
+          if (!p.digitalClosetAddedV004) {
+            var ordDc = m.blockOrder.filter(function (id) { return id !== 'digitalCloset'; });
+            var groIdxDc = ordDc.indexOf('groceryList');
+            if (groIdxDc !== -1) ordDc.splice(groIdxDc + 1, 0, 'digitalCloset');
+            else ordDc.push('digitalCloset');
+            m.blockOrder = sanitizeBlockOrder(ordDc);
+            if (m.visibleBlocks && typeof m.visibleBlocks === 'object') m.visibleBlocks.digitalCloset = true;
+          }
+          m.digitalClosetAddedV004 = true;
           if (p.retroMp3 && typeof p.retroMp3 === 'object') {
             var validShells = ['silver', 'stealth', 'frost'];
             var validEqs = ['flat', 'bass', 'buds', 'lofi'];
@@ -10009,6 +10753,48 @@
             });
           });
         },
+        putClosetImage: function (itemId, payload) {
+          if (!itemId || !payload) return Promise.resolve(false);
+          return this.open().then(function (db) {
+            if (!db) return false;
+            return new Promise(function (resolve) {
+              try {
+                var tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+                tx.objectStore(IDB_STORE_NAME).put(payload, 'closet_img_' + itemId);
+                tx.oncomplete = function () { resolve(true); };
+                tx.onerror = function () { resolve(false); };
+              } catch (_) { resolve(false); }
+            });
+          });
+        },
+        getClosetImage: function (itemId) {
+          if (!itemId) return Promise.resolve(null);
+          return this.open().then(function (db) {
+            if (!db) return null;
+            return new Promise(function (resolve) {
+              try {
+                var tx = db.transaction(IDB_STORE_NAME, 'readonly');
+                var req = tx.objectStore(IDB_STORE_NAME).get('closet_img_' + itemId);
+                req.onsuccess = function () { resolve(req.result || null); };
+                req.onerror = function () { resolve(null); };
+              } catch (_) { resolve(null); }
+            });
+          });
+        },
+        deleteClosetImage: function (itemId) {
+          if (!itemId) return Promise.resolve(false);
+          return this.open().then(function (db) {
+            if (!db) return false;
+            return new Promise(function (resolve) {
+              try {
+                var tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+                tx.objectStore(IDB_STORE_NAME).delete('closet_img_' + itemId);
+                tx.oncomplete = function () { resolve(true); };
+                tx.onerror = function () { resolve(false); };
+              } catch (_) { resolve(false); }
+            });
+          });
+        },
         getAllVault: function () {
           return this.open().then(function (db) {
             if (!db) return null;
@@ -10056,7 +10842,6 @@
                 store.put(heavy.voiceNotes || [], 'voiceNotes');
                 store.put(heavy.archivedNotes || [], 'archivedNotes');
                 store.put(heavy.historicalDays || {}, 'historicalDays');
-                try { store.delete('closetImages'); } catch (_) {}
                 var cleanBlobs = {};
                 var srcBlobs = (heavy.retroMp3Blobs && typeof heavy.retroMp3Blobs === 'object') ? heavy.retroMp3Blobs : {};
                 var bKeys = Object.keys(srcBlobs);
@@ -12787,7 +13572,7 @@
 
       var GAMES_LIST_CATALOG = [
         { id: 'gta', emoji: '🌆', name: "Metro Streets '97", sub: 'Top-down open-world city • Missions, driving & turf wars' },
-        { id: 'pool', emoji: '🎱', name: '8-Ball Pool', sub: 'Solo or vs NPC • Fullscreen Billiards + Chill BGM' },
+        { id: 'pool', emoji: '🎱', name: '8-Ball Pool', sub: 'Solo, 2-Player or vs NPC • Fullscreen Billiards + Chill BGM' },
         { id: 'tetris', emoji: '🧱', name: "Neon Blocks '89", sub: 'Classic falling-block Tetris • Hold, ghost piece & chiptune BGM' },
         { id: 'stack', emoji: '🏗️', name: 'Stacking Tower', sub: 'Time the moving block • Build as high as you can' },
         { id: 'hoops', emoji: '🏀', name: 'Basketball Hoops', sub: 'Swipe or drag to shoot • Sink swishes & streaks' },
@@ -15606,8 +16391,8 @@
         pop.classList.remove('todd-hit-shake', 'todd-splatted', 'hidden');
         updateToddAcceptUi();
 
-        // Random wait anywhere from 30,000 ms (30s) to 600,000 ms (10m)
-        var waitMs = 30000 + Math.floor(Math.random() * (600000 - 30000 + 1));
+        // Random wait anywhere from 30,000 ms (30s) to 300,000 ms (5m)
+        var waitMs = 30000 + Math.floor(Math.random() * (300000 - 30000 + 1));
 
         toddWaitTimer = setTimeout(function () {
           if (!toddVisible) return;
@@ -17913,7 +18698,7 @@
         var gId = launchBtn.getAttribute('data-launch-game');
         if (!gId) return;
         triggerHaptic('switch');
-        if (gId === 'racer' || gId === 'gta' || gId === 'kombat' || gId === 'pool' || gId === 'tetris' || gId === 'brawler' || gId === 'cctv' || gId === 'hockey' || gId === 'hoopsjam' || gId === 'rungun' || gId === 'shmup' || gId === 'lightgun' || gId === 'dungeon' || gId === 'boxing' || gId === 'runner') {
+        if (gId === 'racer' || gId === 'gta' || gId === 'kombat' || gId === 'pool' || gId === 'deadnet' || gId === 'tetris' || gId === 'brawler' || gId === 'cctv' || gId === 'hockey' || gId === 'hoopsjam' || gId === 'rungun' || gId === 'shmup' || gId === 'lightgun' || gId === 'dungeon' || gId === 'boxing' || gId === 'runner') {
           try {
             window.parent.postMessage({ type: 'LAUNCH_SECRET_GAME', game: gId }, '*');
           } catch (err) {}
@@ -19680,7 +20465,7 @@
         } catch (_) {}
         return {
           backupFormat: 'my-wellness-app-backup-v2',
-          appVersion: '0.0.3',
+          appVersion: '0.0.4',
           storageArchitecture: idbRuntime.status === 'ready' ? 'hybrid-ls-idb' : 'localstorage-fallback',
           exportedAt: new Date().toISOString(),
           appState: exportState,
@@ -19785,6 +20570,9 @@
             appState.blockOrder = cleanIncoming.blockOrder;
             appState.userName = cleanIncoming.userName || appState.userName;
             appState.businessCard = cleanIncoming.businessCard || appState.businessCard;
+            appState.closetItems = Array.isArray(cleanIncoming.closetItems) ? cleanIncoming.closetItems : appState.closetItems;
+            appState.closetOutfits = Array.isArray(cleanIncoming.closetOutfits) ? cleanIncoming.closetOutfits : appState.closetOutfits;
+            appState.closetWearLog = Array.isArray(cleanIncoming.closetWearLog) ? cleanIncoming.closetWearLog : appState.closetWearLog;
           }
         }
 
@@ -19819,6 +20607,7 @@
         syncModalScrollLock();
         renderAll();
         renderStorageHealthPanel();
+        if (typeof window.refreshDigitalClosetUi === 'function') window.refreshDigitalClosetUi();
         return true;
       }
 
@@ -22215,7 +23004,8 @@
           { re: /\b(pool|8 ball|8-ball|billiards)\b/, id: 'pool', name: '8-Ball Pool' },
           { re: /\b(racer|neon outrun|outrun|racing)\b/, id: 'racer', name: "Neon Outrun '86" },
           { re: /\b(kombat|shadow kombat|fighting)\b/, id: 'kombat', name: 'Shadow Kombat' },
-          { re: /\b(metro dash|subway|subway surfers|endless runner|runner|dash)\b/, id: 'runner', name: "Metro Dash '96" }
+          { re: /\b(metro dash|subway|subway surfers|endless runner|runner|dash)\b/, id: 'runner', name: "Metro Dash '96" },
+          { re: /\b(dead internet|deadnet|doomscroll|fake feed)\b/, id: 'deadnet', name: 'Dead Internet' }
         ];
         for (var si = 0; si < secretGameMap.length; si++) {
           if (secretGameMap[si].re.test(t)) {
@@ -22307,6 +23097,7 @@
           { re: /\b(theme song)\b/, id: 'themeSong', label: "Today's Theme Song" },
           { re: /\b(planner|weekly planner|schedule|tasks?|calendar|to ?do)\b/, id: 'weeklyPlanner', label: 'Weekly Planner', openFn: function () { plannerOpen = true; setHidden('weekly-planner-body', false); var ch = getEl('weekly-planner-chevron'); if (ch) ch.classList.add('open'); renderWeeklyPlanner(); } },
           { re: /\b(grocer(?:y|ies)|shopping)\b/, id: 'groceryList', label: 'Grocery List', openFn: function () { groceryOpen = true; setHidden('grocery-body', false); var ch = getEl('grocery-chevron'); if (ch) ch.classList.add('open'); renderGroceryList(); } },
+          { re: /\b(closet|wardrobe|outfit|flat ?lay|clothes|cutout)\b/, id: 'digitalCloset', label: 'Digital Closet & Outfit Studio', openFn: function () { if (typeof window.openDigitalClosetBlock === 'function') window.openDigitalClosetBlock(); } },
           { re: /\b(notes?|gilbert|memo|journal)\b/, id: 'notes', label: 'Notes (Gilbert)' },
           { re: /\b(self ?care|routines?)\b/, id: 'selfCare', label: 'Self-Care Routines' },
           { re: /\b(timers?|focus|pomodoro|routine timers?)\b/, id: 'routineTimers', label: 'Routine Timers', openFn: function () { appState.focusSubmenuOpen = true; saveState(); renderAll(); } },
@@ -22488,41 +23279,113 @@
           more: "It counts how many complaints you've burned too, just for the satisfaction. Zero logs kept."
         },
         games: {
-          keys: ['metro streets', 'neon outrun', 'shadow kombat', '8-ball', '8 ball', 'lucky slots', 'tower stack', 'tetris', 'dr burger', 'dr. burger', 'big tony', 'lil cousin', 'marioa', 'safehouse', 'trophy shelf', 'games block', 'arcade'],
+          keys: ['metro streets', 'gta', 'third person', '3rd person', 'bank robbery', 'heist', '8-ball', '8 ball', 'pool', '2 player', '2-player', 'two player', 'pass and play', 'corner assist', 'tetris', 'neon blocks', 'lucky slots', 'slots', 'blackjack', 'tower stack', 'stacking tower', 'basketball', 'hoops', 'simon says', 'dr burger', 'dr. burger', 'big tony', 'lil cousin', 'marioa', 'safehouse', 'trophy shelf', 'games block', 'arcade', 'mini games', 'minigames'],
           reply: [
-            "Open the GAMES block—you've got Metro Streets '97 (expanded map, character voices, Big Tony & Lil Cousin, Dr. Burger's cult, Marioa who definitely isn't Mario, and Vance's Safehouse Trophy Shelf), Tetris, Neon Outrun '86, Shadow Kombat, 8-Ball Pool, Slots, Hoops, and Tower Stack.",
-            "Everything's right inside the Games block: Metro Streets '97, Tetris, Neon Outrun '86, Shadow Kombat, 8-Ball Pool, Slots, Hoops, and Stack—100% offline."
+            "Yo the Games block is lowkey stacked—you got Metro Streets '97 (open-world GTA vibe with 3D / 2D camera toggle or V key and 5-second bank heists), 8-Ball Pool (1v1 vs NPC, 2-Player Pass & Play, and Solo + auto Corner Assist), Neon Blocks '89, plus Stack, Hoops, Slots, Blackjack, and Simon Says.",
+            "Open the Games block for Metro Streets '97, 8-Ball Pool (now with 2-Player Pass & Play), Neon Blocks '89, and quick puzzle/arcade games—all 100% offline. Oh and uh... don't tap the app logo 3 times unless you want the Secret Menu."
           ],
-          more: "In Metro Streets '97, finish story milestones to fill up Vance's Safehouse Trophy Shelf with trophies like the Golden Pizza Box, Emerald Ledgers, and Tetris cabinet."
+          more: "Everything in the Games block works 100% offline—and if you triple-tap the My Wellness App logo at the top-left, there's a whole Secret Menu full of hidden games (including Dead Internet)."
+        },
+        closet: {
+          keys: ['closet', 'digital closet', 'outfit', 'outfit studio', 'flat lay', 'flat-lay', 'cutout', 'wardrobe', 'wore today', 'shuffle outfit', 'clothes', 'wear count'],
+          reply: [
+            "The Digital Closet & Outfit Studio is 100% offline—upload any clothing photo (auto-resized to 500px and saved in IndexedDB so localStorage stays tiny), tap the background or 4 Corners to remove it with a live Tolerance slider + Erase/Restore brush + Undo + Keep Original toggle, and auto-detect its dominant color tag!",
+            "Open Digital Closet & Outfit Studio to organize Tops, Bottoms, Outerwear, Shoes, and Accessories with Color/Warmth/Vibe filters and wear-count badges, then build looks on the Flat-Lay Outfit Grid (or Free-Arrange canvas with drag, Scale, and Bring Forward/Back), hit Shuffle Outfit for color-matched combos, and tap Wore Today to log wear counts."
+          ],
+          more: "No mannequin—just a clean flat-lay board and free-arrange canvas. All cutout PNGs stay locally inside IndexedDB heavy_vault while only lightweight metadata lives in localStorage."
+        },
+        secretMenu: {
+          keys: ['secret menu', 'secret games', 'hidden games', '3 tap', 'three tap', 'triple tap', 'tap logo', 'dead internet', 'deadnet', 'doomscroll', 'fake feed', 'metro dash', 'ice rage', 'street jam', 'camera 04', 'camera 4', 'cctv', 'shadow kombat', 'neon outrun', 'metal mayhem', 'sky viper', 'alley crisis', 'pixel quest', 'super knockout', 'neon alley brawl', 'brawler', 'hockey', 'boxing', 'dungeon'],
+          reply: [
+            "Shhh dude keep your voice down—tap the 'My Wellness App' logo at the top-left 3 times fast and it unlocks the Secret Menu! Inside you've got Dead Internet (a 25-swipe decaying fake doomscroll feed with Todd/Judge Pigeon/Dr. Burger cameos and VHS static frames), Shadow Kombat, Neon Outrun '86, Metal Mayhem '94, Sky Viper '92, Alley Crisis '96, Pixel Quest '91, Super Knockout '94, Neon Alley Brawl '93, plus WIP games like Metro Dash '96, Ice Rage '94, Street Jam '95, and Camera 04 CCTV.",
+            "Oh you found out about the 3-tap logo thing! Tap the My Wellness App title/logo 3 times in a row to pop open the Secret Menu with 13 extra hidden games—including Dead Internet (our 25-swipe offline anti-doomscroll satire feed), fighters, synthwave racers, bullet-hell, hockey, street hoops, CCTV anomaly watcher, and an endless runner."
+          ],
+          more: "In Dead Internet, swipe through 4 decaying stages (25 cards max), hold your thumb on VHS static frames to briefly clear the noise, and hit the hard stop at swipe 25 for a live nudge about your unfinished tasks today. Everything in the Secret Menu runs completely offline!"
+        },
+        todd: {
+          keys: ['todd', 'hot dog', 'hotdog', 'hot dog of forgiveness', 'tomato', 'jeremy'],
+          reply: [
+            "Haha Todd! When Todd pops up saying 'Hello!', wait anywhere from 30 seconds to 5 minutes and his Hot Dog button lights up for 5 seconds—grab it to earn a Hot Dog of Forgiveness (-200 kcal button on your Calories card!). Or just chuck a tomato at his face if you're impatient.",
+            "Todd is the mysterious hot dog guy—he waits 30 seconds to 5 minutes before offering a Hot Dog of Forgiveness (takes 200 kcal off your day when you use it on the Calories card), and you've got 5 seconds to accept once it's ready. Jeremy is the other hot dog guy who flips your screen if you don't feed him."
+          ],
+          more: "If you catch Todd's hot dog in that 5-second window, a golden 'Use Hot Dog of Forgiveness (-200 kcal)' button shows up right inside your Calories card!"
+        },
+        urgeSurf: {
+          keys: ['urge surf', 'urge surfing', 'riding out an urge', 'craving timer', 'craving rescue', 'box breathing', 'cravings survived', 'money saved'],
+          reply: [
+            "Urge Surfing is the 3-minute craving rescue button on your nicotine, vaping, drinking, and weed cards. It runs a 3-minute countdown with a 4-4-4-4 box breathing halo (inhale 4s, hold 4s, exhale 4s, rest 4s) so you ride out the spike—and every one you survive adds to your Cravings Survived count and estimated money saved!",
+            "Yeah so cravings usually peak and fade in like 3 minutes—that's why the Urge Surfing modal gives you a 3-minute timer, box breathing cues, and a quick tip. Survive it and it tallies the craving plus roughly how much cash you kept in your pocket."
+          ],
+          more: "Even if a craving feels brutal, hitting 'Ride Out Urge' gives your brain a 3-minute finish line instead of trying to white-knuckle forever."
+        },
+        sideQuest: {
+          keys: ['side quest', 'sidequest', '60 seconds irl', '60s irl', 'micro challenge', 'irl quest'],
+          reply: [
+            "Side Quest: 60 Seconds IRL drops tiny real-world micro-challenges—like drinking half a glass of water or staring out a window for 20 seconds—with a quick 60-second timer so you reset your brain without overthinking it. You can literally tell me 'side quest' anytime to pop one up!",
+            "That's the 60-second IRL micro-challenge popup! It gives you one super easy offline task (hydrate, stretch, look away from screens) to snap out of autopilot. Just type 'side quest' here if you want one right now."
+          ],
+          more: "It's designed to take under a minute so your brain can't talk you out of doing it."
+        },
+        antiScroll: {
+          keys: ['anti scroll', 'anti-scroll', 'callout timer', 'hiding in here', '20 minutes', 'scrolling too long'],
+          reply: [
+            "Ohhh the Anti-Scroll Callout Timer! If you've been actively tapping around inside the app for 20+ minutes straight (not counting active Focus Timers or Meditation), it politely pops up like 'hey, are you tracking your day or hiding in here from your tasks?' Honestly fair callout.",
+            "That's the 20-minute app-tapping check-in—it watches if you've been fiddling inside the app nonstop for 20 minutes without running a Focus Timer or Meditation, then nudges you gently back to real life."
+          ],
+          more: "Active Focus Timers and Meditation automatically pause the Anti-Scroll timer so it never interrupts real deep work or breathing."
+        },
+        insights: {
+          keys: ['pattern', 'pattern cards', 'sparkline', 'sparklines', 'compare last week', 'insights', 'weekly patterns', 'analytics'],
+          reply: [
+            "Every tracker's Details (•••) dropdown now has a tiny 7-day 'Compare Last Week' sparkline so you can spot whether this week is trending up or down at a glance. And inside Weekly Recap, the app crunches your real local timestamps into Pattern Cards—like your peak craving window, Focus Timer productivity boost, and caffeine vs. mood!",
+            "All your insights are calculated 100% locally from your own timestamps—open any tracker's Details (•••) for the 7-day Compare Last Week sparkline, or open Weekly Recap for automatic Pattern Cards. Zero cloud AI needed."
+          ],
+          more: "You can also ask me directly like 'when do I usually get cravings?' or 'how am I doing?' and I'll read those live logs for you."
+        },
+        audioTools: {
+          keys: ['retro mp3', 'mp3 player', 'pocket mp3', 'ambient mixer', 'sound mixer', 'white noise', 'rain sound', 'wav export', 'fidget', 'bubble wrap', 'mechanical keyboard', 'mad libs'],
+          reply: [
+            "Dude the audio & fidget side of this app is stacked: you've got Pocket MP3 '04 (load local audio files with an LCD equalizer + floating mini-bar), the Ambient Sound Mixer (offline procedural rain/noise/drones), Beat Lab Sequencer (can export real .wav files!), plus Fidget Tools like poppable Bubble Wrap, a clicky Mechanical Keyboard, and Mad Libs.",
+            "All of those are toggleable blocks in Goals! Retro MP3 plays your own local tracks offline, Ambient Mixer builds chill background soundscapes with Web Audio, Beat Lab exports real WAV beats, and Fidget Tools gives you Bubble Wrap, a Mechanical Keyboard, and Mad Libs."
+          ],
+          more: "If you don't see one of those blocks on your dashboard, open Goals -> Customize Dashboard Blocks and flip its switch on!"
+        },
+        overview: {
+          keys: ['what can this app do', 'what does this app do', 'app features', 'all features', 'how does this app work', 'what is this app', 'help me use', 'tour', 'overview'],
+          reply: [
+            "Okay lemme lock in for 5 seconds—My Wellness App is a 100% offline personal dashboard. You get customizable habit/taper trackers (calories, nicotine, vaping, drinking, weed, caffeine, meds, mood) with 7-day sparklines and Urge Surfing, Focus Timers + Weekly Planner with .ics calendar export, Weekly Recap pattern cards, automatic 3-day IndexedDB safety backups, Beat Lab/Ambient Mixer/Retro MP3, Fidgets, 16 built-in Games (including Metro Streets '97 with 3D mode & 8-Ball Pool), a secret 3-tap logo menu, and me—Rob!",
+            "Basically it's your all-in-one zero-cloud wellness + focus + arcade hub: track habits & tapers, surf cravings, run timers/planners with calendar export, journal with Gilbert, make beats or fidget, play Metro Streets '97 / 8-Ball Pool / Tetris (plus 12 secret games if you triple-tap the logo), and boss me around for quick logs or status checks."
+          ],
+          more: "Ask me 'how does [feature] work?' about anything specific—like Goals, Urge Surfing, Metro Streets, Pool, Secret Menu, Todd, Sparklines, Calendar Export, or Backups—and I'll actually explain it!"
         },
         popups: {
-          keys: ['popup', 'popups', 'pop-up', 'walrus', 'horse ad', 'run it up', 'annoying popup', 'judge pigeon'],
+          keys: ['popup', 'popups', 'pop-up', 'walrus', 'horse ad', 'run it up', 'annoying popup', 'judge pigeon', 'bear ponders', 'frog', 'fbi', 'alien', 'pelican', 'sloth', 'clown', 'chill pill', 'dodge'],
           reply: [
-            "Haha yeah the app has weird random popups—creepy walrus facts, horse ads, alien pet abductions, Run It Up song promos, pondering bears. If they're too much, flip on Sensory Dimmer or toggle specific ones off inside Goals.",
-            "Those random popups are part of the chaos! You can turn individual ones off in Goals, or hit Sensory Dimmer to pause all of 'em temporarily."
+            "Haha yeah the app has a whole spaced random-chaos engine—The Bear Ponders after 30s idle, Judge Pigeon, creepy walrus facts, horse ads, alien pet abductions, fake FBI texts, Run It Up promos, and Todd's hot dog. They automatically shut up while you're playing games, or you can mute 'em with Sensory Dimmer or toggle individual ones off in Goals.",
+            "Those random popups are part of the weird charm—and they're spaced out so they don't spam you. Flip on Sensory Dimmer (under ••• up top) or turn individual ones off in Goals whenever you want total calm."
           ],
-          more: "Even the creepy invisible walrus voice fact respects Sensory Dimmer and popup toggles if you ever want peace and quiet."
+          more: "Fun fact: if you ever want to test every single popup back-to-back like a maniac, type 'dev:allpopups' to me (there's a Stop button at the bottom!)."
         },
         backup: {
-          keys: ['backup', 'export json', 'import json', 'restore backup', 'wipe data'],
+          keys: ['backup', 'export json', 'import json', 'restore backup', 'wipe data', 'snapshot', 'snapshots', 'indexeddb', 'recovery', 'import preview'],
           reply: [
-            "Everything stays 100% offline right on your device (localStorage + IndexedDB for voice notes, Retro MP3 audio & archives)—no cloud servers. Open Goals and hit Export JSON Backup to bundle everything cleanly.",
-            "Your data lives locally on your phone/browser. Use Export JSON in Goals to save a backup file whenever you want."
+            "Everything stays 100% offline on your device—and now the app automatically saves rolling 'last 3 days' recovery snapshots in IndexedDB (check '3-Day Local Snapshots' in Goals) so a cleared cache doesn't wipe your logs, notes, or facts you taught me. Plus importing a JSON backup now shows a Selective Import Preview before overwriting anything!",
+            "Your data never touches a cloud server. Inside Goals you've got Export JSON Backup, Selective Import Preview (shows exact log/note/task counts before importing), and automatic 3-Day Local Snapshots in IndexedDB—plus a gentle reminder if it's been 7+ days since your last export."
           ],
-          more: "There's also a Wednesday Backup nudge and a Reset button in Goals if you ever wanna start fresh with the onboarding setup."
+          more: "If you're switching phones or clearing browser storage, hit Export JSON Backup in Goals first—you can preview and pick exactly what to restore later."
         },
         themes: {
-          keys: ['app theme', 'themes', 'dark mode', 'light mode', 'color theme'],
+          keys: ['app theme', 'themes', 'dark mode', 'light mode', 'color theme', 'minimalist', 'skin'],
           reply: [
-            "You can swap dark/light mode right up top or pick different themes inside Goals. Whatever you pick also carries over to the Shareable Calendar and Flex Card.",
-            "Themes live in Goals! Pick your vibe there and the whole app flips over instantly."
+            "You can flip Dark/Light mode right at the top-right, or open Goals to pick different skins (including Minimalist) and accent themes. Whatever vibe you pick carries over into Shareable Calendar and Flex Card too.",
+            "Themes & skins live inside Goals, and the quick Dark/Light toggle sits right in the top header. Easy on the eyes."
           ],
-          more: "If your eyes ever feel fried at night, pairing Dark Mode with the Sensory Dimmer makes everything way softer."
+          more: "If your eyes ever feel fried at night, pairing Dark Mode with Sensory Dimmer (under •••) makes the whole app super soft and quiet."
         },
         selfcare: {
           keys: ['self care', 'self-care', 'selfcare', 'self-care checklist', 'hygiene routine'],
           reply: [
-            "The Self-Care block tracks your repeating habits, nudges you when something's due, and exports recurring schedules to your calendar too!",
+            "The Self-Care block tracks your repeating habits, nudges you when something's due, and exports recurring schedules to your calendar via .ics too!",
             "That's your daily self-care checklist—add routines with how often you wanna do 'em, check them off, or export them to Apple/Google/Outlook Calendar."
           ],
           more: "Due self-care items also pop a gentle reminder banner right after you finish your daily check-in."
@@ -22530,10 +23393,10 @@
         rob: {
           keys: ['who are you', 'what are you', 'your name', 'what can you do', 'how do you work', 'are you ai', 'are you real', 'offline ai', 'commands', 'shortcuts', 'mini-lm', 'language model'],
           reply: [
-            "I'm Rob—running a real 100% offline mini language model right inside your browser (TF-IDF semantic vectors, multi-turn thread memory, a bigram Markov stoner-riff generator, and personal fact recall). So yeah, I'm still a half-baked couch philosopher, EXCEPT now you can actually talk to me about space, life, music, food, decisions, or venting—AND I still run app commands like 'log 200mg caffeine', 'start a 25m timer', and 7-day cap math.",
-            "Yo I'm Rob! Upgraded from 2 brain cells to a whole tiny offline language model—zero cloud, zero API, just local vector matching, Markov word chains, and memory. Tell me random facts about yourself ('my favorite band is ...'), ask real questions ('why is the sky blue?', 'tacos or ramen?'), ask me to write a haiku, or tell me to log habits and check your caps."
+            "I'm Rob—your 100% offline buddy running a tiny local language model right in your browser (zero cloud, zero API). Ask me HOW, WHAT, or WHY about any feature in the app and I'll actually lock in and explain it, tell me commands like 'log a pouch and check my cap', 'start a 25m focus block', 'open Metro Streets', 'side quest', or 'export my calendar'—and if you ask me random cosmic stuff outside the app, I go right back to half-baked couch philosopher mode.",
+            "Yo I'm Rob! I read your live local timestamps, caps, and tasks offline, know how every feature in My Wellness App works, and can run real actions in one go ('start a 25m focus block', 'open Metro Streets', 'log a pouch and check my cap', 'export my calendar'). Outside app stuff? Pure clueless stoner vibes."
           ],
-          more: "Try chatting naturally: 'why do people procrastinate?', 'tell me more', 'should I get tacos or ramen?', 'write a haiku about rain', 'remember that my dog is named Biscuit', 'what do you remember about me?', or app commands like 'had a double espresso and start a 20m study timer'."
+          more: "Try asking me 'how does urge surfing work?', 'what is the secret menu?', 'why does Todd pop up?', or run commands like 'log a pouch and check my cap', 'start a 25m focus block', 'open Metro Streets', or 'export my calendar'."
         }
       };
 
@@ -24875,7 +25738,7 @@
           return mathRes;
         }
 
-        // 5. Weighted App Feature Knowledge Base match (only fires for explicit app-feature queries!)
+        // 5. Weighted App Feature Knowledge Base match (aware of how/what/why questions about any app feature!)
         var bestTopic = '';
         var bestScore = 0;
         var topicNames = Object.keys(ROB_APP_TOPICS);
@@ -24894,12 +25757,17 @@
           }
           if (score > bestScore) { bestScore = score; bestTopic = tName; }
         }
-        var hasAppIntent = /\b(app|block|card|button|tab|menu|goals|settings|dashboard|toggle|open|find|where is|how do i use|export|backup)\b/.test(q);
-        if (bestTopic && (bestScore >= 4 || (bestScore >= 2 && (hasAppIntent || bestTopic === 'rob')))) {
-          // Let explicit "how do you work" / "language model" / "mini-lm" stay rich while keeping ROB_APP_TOPICS crisp
+        var hasAppIntent = /\b(app|block|card|button|tab|menu|goals|settings|dashboard|toggle|open|find|where|how|what|whats|what's|why|explain|work|works|use|used for|feature|features|help|does|do i|can i|export|backup|unlock)\b/.test(q);
+        if (bestTopic && (bestScore >= 4 || (bestScore >= 2 && (hasAppIntent || bestTopic === 'rob' || bestTopic === 'overview')))) {
           robMemory.lastTopic = bestTopic;
           robMemory.activeDomain = bestTopic === 'rob' ? 'rob_self' : '';
-          return pickRobFromList(ROB_APP_TOPICS[bestTopic].reply);
+          var baseReply = pickRobFromList(ROB_APP_TOPICS[bestTopic].reply);
+          var isHowQ = /\b(how do|how does|how to|how can|where do|where is)\b/.test(q);
+          var isWhyQ = /\b(why is|why does|why do|why did|whats the point|what is the point)\b/.test(q);
+          if ((isHowQ || isWhyQ) && ROB_APP_TOPICS[bestTopic].more && baseReply.length < 260) {
+            return baseReply + ' ' + ROB_APP_TOPICS[bestTopic].more;
+          }
+          return baseReply;
         }
 
         // 6. Full Offline Mini Language Model (28-domain TF-IDF + Markov Voice + Memory + Multi-Turn Threading)
@@ -26368,7 +27236,7 @@
         ctx.fillStyle = pal.muted;
         ctx.font = '700 24px ' + pal.font;
         ctx.textAlign = 'right';
-        ctx.fillText('v.0.0.3', W - 96, 125);
+        ctx.fillText('v.0.0.4', W - 96, 125);
 
         ctx.fillStyle = pal.text;
         ctx.font = '900 62px ' + pal.font;
@@ -30650,7 +31518,7 @@
             '<div style="text-align:center; padding:8px 0;">' +
               '<div style="font-size:44px; line-height:1;">🌿</div>' +
               '<h2 class="modal-title" style="font-size:21px; margin-top:10px;">Welcome to My Wellness App</h2>' +
-              '<p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Version 0.0.3 • Private, offline wellness &amp; creative companion</p>' +
+              '<p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Version 0.0.4 • Private, offline wellness &amp; creative companion</p>' +
             '</div>' +
             '<div class="settings-box" style="gap:9px;">' +
               '<button type="button" id="wiz-start-fresh-btn" class="btn-primary-sm" style="width:100%; justify-content:center; padding:11px; font-size:13px;">✨ Start Fresh Setup</button>' +
@@ -32024,7 +32892,7 @@
         var lines = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//My Wellness App//Zero-Cloud v0.0.3//EN',
+          'PRODID:-//My Wellness App//Zero-Cloud v0.0.4//EN',
           'CALSCALE:GREGORIAN',
           'METHOD:PUBLISH',
           'X-WR-CALNAME:' + icsEscapeText(calName || 'My Wellness App')
@@ -32414,7 +33282,1958 @@
         }
       })();
 
-      /* Digital Closet & Outfit Studio removed in v0.0.2 */
+      /* =========================================================================
+         DIGITAL CLOSET & OUTFIT STUDIO (v0.0.4 — 100% OFFLINE, FLAT-LAY + CUTOUT)
+         ========================================================================= */
+      (function initDigitalClosetStudio() {
+        var DC_CATS = ['Tops', 'Bottoms', 'Outerwear', 'Shoes', 'Accessories'];
+        var DC_COLORS = ['Black', 'White/Grey', 'Navy', 'Earth', 'Color'];
+        var DC_WARMTHS = ['Light', 'Mid', 'Warm'];
+        var DC_VIBES = ['Casual', 'Street', 'Clean', 'Cozy', 'Sport'];
+        var DC_SLOT_ORDER = ['Outerwear', 'Tops', 'Bottoms', 'Shoes', 'Accessories'];
+        var DC_DEFAULT_FREE_POS = {
+          Outerwear: { x: 22, y: 18, scale: 1.0, z: 2 },
+          Tops: { x: 120, y: 26, scale: 1.0, z: 3 },
+          Bottoms: { x: 112, y: 146, scale: 1.0, z: 2 },
+          Shoes: { x: 124, y: 230, scale: 0.85, z: 1 },
+          Accessories: { x: 225, y: 78, scale: 0.78, z: 4 }
+        };
+
+        var dcOpen = false;
+        var dcTab = 'closet'; // 'closet' | 'studio' | 'cutout'
+        var dcLayoutMode = 'grid'; // 'grid' | 'free'
+        var dcFilters = { cat: 'All', color: 'All', warmth: 'All', vibe: 'All' };
+        var dcFiltersOpen = false;
+        var dcActiveSlots = { Outerwear: '', Tops: '', Bottoms: '', Shoes: '', Accessories: '' };
+        var dcFreeLayout = {}; // slot -> { x, y, scale, z }
+        var dcSelectedFreeSlot = '';
+        var dcPickerSlot = '';
+        var dcShuffleCounter = 0;
+        var DC_BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+        var dcActiveOutfitId = '';
+        var dcImgUrlCache = {}; // itemId -> objectURL / dataURL
+        var dcImgPending = {};
+        var dcSaving = false;
+
+        // Upload, Local AI Cutout & Touch-Up Brush State (Default: Keep Original)
+        var dcEditingItemId = '';
+        var dcUseAiCutout = false;
+        var dcSourceHasAlpha = false;
+        var dcImgW = 0;
+        var dcImgH = 0;
+        var dcOrigRgba = null; // Uint8ClampedArray (<=500px original)
+        var dcOrigBaseAlpha = null; // Uint8Array (dcImgW * dcImgH)
+        var dcSourceBlob = null; // Original uploaded file/blob for AI input
+        var dcAiRgba = null; // Uint8ClampedArray aligned 1:1 to dcImgW x dcImgH
+        var dcAiBaseAlpha = null; // Uint8Array (dcImgW * dcImgH)
+        var dcEditAlpha = null; // Uint8Array (dcImgW * dcImgH) when user touches up
+        var dcEditUndoStack = []; // Array of Uint8Array snapshots (max 15)
+        var dcTouchUpOpen = false;
+        var dcBrushMode = 'erase'; // 'erase' | 'restore'
+        var dcBrushSize = 22;
+        var dcBrushPointerId = null;
+        var dcBrushLastPt = null;
+        var dcHasManualEdits = false;
+        var dcAiBusy = false;
+        var dcActiveAiReqId = '';
+        var dcHostAiAvailable = false;
+        var dcAiModelUsed = 'isnet_quint8';
+        var dcAiErrorMsg = '';
+        var dcStageBg = 'checker'; // 'checker' | 'dark' | 'light'
+        var dcStageExpanded = false;
+
+        function ensureClosetArrays() {
+          if (!Array.isArray(appState.closetItems)) appState.closetItems = [];
+          if (!Array.isArray(appState.closetOutfits)) appState.closetOutfits = [];
+          if (!Array.isArray(appState.closetWearLog)) appState.closetWearLog = [];
+        }
+
+        function updateClosetCountPill() {
+          ensureClosetArrays();
+          var pill = getEl('dc-count-pill');
+          if (pill) {
+            var n = appState.closetItems.length;
+            pill.textContent = n + ' item' + (n === 1 ? '' : 's');
+          }
+        }
+
+        function setStudioStatus(msg) {
+          var el = getEl('dc-studio-status');
+          if (el) el.textContent = msg || '';
+        }
+
+        function getClosetItemById(id) {
+          ensureClosetArrays();
+          for (var i = 0; i < appState.closetItems.length; i++) {
+            if (appState.closetItems[i] && appState.closetItems[i].id === id) return appState.closetItems[i];
+          }
+          return null;
+        }
+
+        function closetPayloadToUrl(payload) {
+          if (!payload) return '';
+          try {
+            if (typeof payload === 'string' && payload.indexOf('data:image') === 0) return payload;
+            if (payload instanceof Blob) return URL.createObjectURL(payload);
+            if (payload instanceof ArrayBuffer) return URL.createObjectURL(new Blob([payload], { type: 'image/png' }));
+            if (payload instanceof Uint8Array) return URL.createObjectURL(new Blob([payload], { type: 'image/png' }));
+            if (typeof payload === 'object' && payload.bytes) {
+              var b = payload.bytes instanceof Blob ? payload.bytes : new Blob([payload.bytes], { type: payload.mime || 'image/png' });
+              return URL.createObjectURL(b);
+            }
+          } catch (_) {}
+          return '';
+        }
+
+        function ensureClosetImageUrl(itemId, onReady) {
+          if (!itemId) return;
+          if (dcImgUrlCache[itemId]) {
+            if (onReady) onReady(dcImgUrlCache[itemId]);
+            return;
+          }
+          if (dcImgPending[itemId]) {
+            if (onReady) dcImgPending[itemId].push(onReady);
+            return;
+          }
+          dcImgPending[itemId] = onReady ? [onReady] : [];
+          wellnessIdb.getClosetImage(itemId).then(function (payload) {
+            var url = closetPayloadToUrl(payload);
+            if (url) dcImgUrlCache[itemId] = url;
+            var cbs = dcImgPending[itemId] || [];
+            delete dcImgPending[itemId];
+            for (var i = 0; i < cbs.length; i++) {
+              try { cbs[i](url); } catch (_) {}
+            }
+            if (url) {
+              var imgs = document.querySelectorAll('img[data-dc-img-id="' + itemId + '"]');
+              for (var j = 0; j < imgs.length; j++) {
+                if (imgs[j].src !== url) imgs[j].src = url;
+              }
+            }
+          }).catch(function () {
+            var cbs = dcImgPending[itemId] || [];
+            delete dcImgPending[itemId];
+            for (var i = 0; i < cbs.length; i++) {
+              try { cbs[i](''); } catch (_) {}
+            }
+          });
+        }
+
+        function setDcTab(nextTab) {
+          dcTab = nextTab;
+          var tabs = ['closet', 'studio', 'cutout'];
+          for (var i = 0; i < tabs.length; i++) {
+            var tb = getEl('dc-tab-' + tabs[i]);
+            if (tb) tb.classList.toggle('active', tabs[i] === nextTab);
+            setHidden('dc-panel-' + tabs[i], tabs[i] !== nextTab);
+          }
+          if (nextTab === 'closet') renderClosetCatalog();
+          else if (nextTab === 'studio') renderOutfitStudio();
+        }
+
+        window.openDigitalClosetBlock = function () {
+          dcOpen = true;
+          setHidden('dc-body', false);
+          var ch = getEl('dc-chevron');
+          if (ch) ch.classList.add('open');
+          var tBtn = getEl('toggle-closet-btn');
+          if (tBtn) tBtn.setAttribute('aria-expanded', 'true');
+          renderClosetCatalog();
+          renderOutfitStudio();
+        };
+
+        window.refreshDigitalClosetUi = function () {
+          updateClosetCountPill();
+          if (dcOpen) {
+            renderClosetCatalog();
+            renderOutfitStudio();
+          }
+        };
+
+        // --- CLEAN PHOTO, FREE LOCAL AI CUTOUT & EDIT CUTOUT ENGINE ---
+        function setAiProgressUi(show, percent, label) {
+          setHidden('dc-ai-progress-wrap', !show);
+          var fill = getEl('dc-ai-progress-fill');
+          var txt = getEl('dc-ai-progress-text');
+          if (fill) fill.style.width = Math.max(0, Math.min(100, Math.round(percent || 0))) + '%';
+          if (txt && label) txt.textContent = label;
+        }
+
+        function setAiErrorUi(msg) {
+          dcAiErrorMsg = msg || '';
+          setHidden('dc-ai-error-box', !dcAiErrorMsg);
+          var txt = getEl('dc-ai-error-text');
+          if (txt && dcAiErrorMsg) txt.textContent = dcAiErrorMsg;
+        }
+
+        function getActiveBaseAlpha() {
+          if (dcUseAiCutout && dcAiBaseAlpha) return dcAiBaseAlpha;
+          return dcOrigBaseAlpha;
+        }
+
+        function ensureEditAlphaBuffer() {
+          if (!dcEditAlpha) {
+            var base = getActiveBaseAlpha();
+            if (base) dcEditAlpha = new Uint8Array(base);
+          }
+          return dcEditAlpha;
+        }
+
+        function syncTouchUpUi() {
+          var hasImg = !!(dcOrigRgba && dcImgW > 0);
+          var showTouchUp = hasImg && dcTouchUpOpen && !dcAiBusy;
+          setHidden('dc-touchup-panel', !showTouchUp);
+          var stage = getEl('dc-cutout-stage');
+          if (stage) {
+            stage.classList.toggle('touchup-active', showTouchUp);
+            stage.classList.toggle('expanded', hasImg && dcStageExpanded);
+            stage.classList.toggle('bg-dark', hasImg && dcStageBg === 'dark');
+            stage.classList.toggle('bg-light', hasImg && dcStageBg === 'light');
+          }
+          var eraseBtn = getEl('dc-brush-erase-btn');
+          var restoreBtn = getEl('dc-brush-restore-btn');
+          var undoBtn = getEl('dc-brush-undo-btn');
+          var resetBtn = getEl('dc-brush-reset-btn');
+          var editBtn = getEl('dc-mode-edit-btn');
+          if (eraseBtn) eraseBtn.classList.toggle('active', dcBrushMode === 'erase');
+          if (restoreBtn) restoreBtn.classList.toggle('active', dcBrushMode === 'restore');
+          if (undoBtn) undoBtn.disabled = dcEditUndoStack.length === 0;
+          if (resetBtn) resetBtn.disabled = !dcHasManualEdits;
+          if (editBtn) {
+            editBtn.classList.toggle('active', showTouchUp);
+            editBtn.disabled = dcAiBusy;
+            editBtn.textContent = dcHasManualEdits && !showTouchUp ? 'Edit Cutout •' : 'Edit Cutout';
+          }
+          var bgC = getEl('dc-bg-checker-btn');
+          var bgD = getEl('dc-bg-dark-btn');
+          var bgL = getEl('dc-bg-light-btn');
+          if (bgC) bgC.classList.toggle('active', dcStageBg === 'checker');
+          if (bgD) bgD.classList.toggle('active', dcStageBg === 'dark');
+          if (bgL) bgL.classList.toggle('active', dcStageBg === 'light');
+          var exp1 = getEl('dc-stage-expand-btn');
+          var exp2 = getEl('dc-touchup-expand-btn');
+          var expLabel = dcStageExpanded ? 'Normal View' : 'Large View';
+          if (exp1) { exp1.textContent = expLabel; exp1.classList.toggle('active', dcStageExpanded); }
+          if (exp2) { exp2.textContent = expLabel; exp2.classList.toggle('active', dcStageExpanded); }
+          var cursorEl = getEl('dc-brush-cursor');
+          if (cursorEl && !showTouchUp) cursorEl.classList.add('hidden');
+        }
+
+        function syncCutoutModeUi() {
+          var hasImg = !!(dcOrigRgba && dcImgW > 0);
+          var showingAi = hasImg && dcUseAiCutout && !!dcAiRgba;
+          var keepBtn = getEl('dc-mode-keep-orig-btn');
+          var aiBtn = getEl('dc-mode-ai-cutout-btn');
+          var hdBtn = getEl('dc-ai-hd-btn');
+          var retryBtn = getEl('dc-ai-retry-btn');
+          var badge = getEl('dc-mode-badge');
+          var stage = getEl('dc-cutout-stage');
+          var saveBtn = getEl('dc-save-item-btn');
+          var upBtn = getEl('dc-upload-photo-btn');
+
+          setHidden('dc-stage-head', !hasImg);
+          setHidden('dc-cutout-mode-bar', !hasImg);
+          setHidden('dc-ai-refine-row', !(hasImg && showingAi && !dcAiBusy));
+          if (stage) stage.classList.toggle('ai-preview', showingAi || dcHasManualEdits || (hasImg && dcSourceHasAlpha));
+
+          if (keepBtn) {
+            keepBtn.classList.toggle('active', !showingAi && !dcTouchUpOpen);
+            keepBtn.disabled = dcAiBusy;
+          }
+          if (aiBtn) {
+            aiBtn.classList.toggle('active', showingAi && !dcTouchUpOpen);
+            aiBtn.disabled = dcAiBusy;
+            aiBtn.textContent = dcAiBusy
+              ? 'Running AI...'
+              : (showingAi ? (dcAiModelUsed === 'isnet_fp16' ? 'HD AI ✓' : 'AI Cutout ✓') : 'AI Cutout');
+          }
+          if (retryBtn) retryBtn.disabled = dcAiBusy;
+          if (hdBtn) {
+            hdBtn.disabled = dcAiBusy;
+            hdBtn.textContent = dcAiModelUsed === 'isnet_fp16' ? 'Try Fast AI' : 'Try HD AI';
+          }
+          if (saveBtn && !dcSaving) saveBtn.disabled = dcAiBusy;
+          if (upBtn) upBtn.disabled = dcAiBusy;
+          syncTouchUpUi();
+
+          if (badge) {
+            if (dcAiBusy) {
+              badge.textContent = 'Running local AI in browser...';
+            } else if (dcTouchUpOpen) {
+              badge.textContent = 'Edit Cutout · ' + (dcBrushMode === 'erase' ? 'Erase' : 'Restore') + ' (' + dcBrushSize + 'px)';
+            } else if (showingAi && dcHasManualEdits) {
+              badge.textContent = (dcAiModelUsed === 'isnet_fp16' ? 'HD AI' : 'AI Cutout') + ' + Edited · ' + dcImgW + '×' + dcImgH;
+            } else if (showingAi) {
+              badge.textContent = (dcAiModelUsed === 'isnet_fp16' ? 'HD AI Cutout' : 'AI Cutout') + ' · Transparent PNG (' + dcImgW + '×' + dcImgH + ')';
+            } else if (dcHasManualEdits) {
+              badge.textContent = 'Edited Cutout · ' + dcImgW + '×' + dcImgH;
+            } else if (dcSourceHasAlpha) {
+              badge.textContent = 'Transparent PNG · ' + dcImgW + '×' + dcImgH;
+            } else {
+              badge.textContent = 'Original Photo · ' + dcImgW + '×' + dcImgH;
+            }
+          }
+        }
+
+        function renderCutoutCanvas() {
+          var cvs = getEl('dc-cutout-canvas');
+          if (!cvs || !dcOrigRgba || dcImgW <= 0 || dcImgH <= 0) return;
+          if (cvs.width !== dcImgW) cvs.width = dcImgW;
+          if (cvs.height !== dcImgH) cvs.height = dcImgH;
+          var c2d = cvs.getContext('2d');
+          var imgData = c2d.createImageData(dcImgW, dcImgH);
+          var out = imgData.data;
+          var useAi = dcUseAiCutout && !!dcAiRgba && !!dcAiBaseAlpha;
+
+          if (dcEditAlpha) {
+            var total = dcImgW * dcImgH;
+            for (var p = 0; p < total; p++) {
+              var idx = p * 4;
+              var a = dcEditAlpha[p];
+              if (useAi && dcAiBaseAlpha[p] > 20 && a <= dcAiBaseAlpha[p]) {
+                out[idx] = dcAiRgba[idx];
+                out[idx + 1] = dcAiRgba[idx + 1];
+                out[idx + 2] = dcAiRgba[idx + 2];
+              } else {
+                out[idx] = dcOrigRgba[idx];
+                out[idx + 1] = dcOrigRgba[idx + 1];
+                out[idx + 2] = dcOrigRgba[idx + 2];
+              }
+              out[idx + 3] = a;
+            }
+          } else if (useAi) {
+            out.set(dcAiRgba);
+          } else {
+            out.set(dcOrigRgba);
+          }
+          c2d.putImageData(imgData, 0, 0);
+        }
+
+        function detectDominantColorTag() {
+          if (!dcOrigRgba || dcImgW <= 0 || dcImgH <= 0) return 'Black';
+          var useAi = dcUseAiCutout && !!dcAiRgba && !!dcAiBaseAlpha;
+          var alphaArr = dcEditAlpha || (useAi ? dcAiBaseAlpha : dcOrigBaseAlpha);
+          var counts = { 'Black': 0, 'White/Grey': 0, 'Navy': 0, 'Earth': 0, 'Color': 0 };
+          var totalPx = dcImgW * dcImgH;
+          var stride = Math.max(1, Math.floor(totalPx / 9000));
+          for (var p = 0; p < totalPx; p += stride) {
+            var a = alphaArr ? alphaArr[p] : dcOrigRgba[p * 4 + 3];
+            if (a < 140) continue;
+            var r = dcOrigRgba[p * 4] / 255;
+            var g = dcOrigRgba[p * 4 + 1] / 255;
+            var b = dcOrigRgba[p * 4 + 2] / 255;
+            var max = Math.max(r, g, b), min = Math.min(r, g, b);
+            var l = (max + min) / 2;
+            var d = max - min;
+            var s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+            var hue = 0;
+            if (d !== 0) {
+              if (max === r) hue = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+              else if (max === g) hue = ((b - r) / d + 2) * 60;
+              else hue = ((r - g) / d + 4) * 60;
+            }
+            if (l < 0.21) {
+              counts['Black']++;
+            } else if (s < 0.14) {
+              counts['White/Grey']++;
+            } else if (hue >= 198 && hue <= 258 && l < 0.44) {
+              counts['Navy']++;
+            } else if ((hue >= 15 && hue <= 88 && (l < 0.68 || s < 0.48)) || (hue >= 0 && hue < 15 && s < 0.42 && l < 0.52)) {
+              counts['Earth']++;
+            } else {
+              counts['Color']++;
+            }
+          }
+          var best = 'Black', bestCnt = -1;
+          for (var i = 0; i < DC_COLORS.length; i++) {
+            var c = DC_COLORS[i];
+            if (counts[c] > bestCnt) { bestCnt = counts[c]; best = c; }
+          }
+          var sel = getEl('dc-item-color-select');
+          if (sel && bestCnt > 0) sel.value = best;
+          var note = getEl('dc-color-suggest-note');
+          if (note && bestCnt > 0) note.textContent = 'Suggested color: ' + best;
+          return best;
+        }
+
+        function loadImageIntoCutoutEditor(srcUrl, revokeAfterLoad, sourceBlob, preserveColorTag) {
+          var img = new Image();
+          img.onload = function () {
+            var nw = img.naturalWidth || img.width || 1;
+            var nh = img.naturalHeight || img.height || 1;
+            var scale = Math.min(1, 500 / Math.max(nw, nh));
+            dcImgW = Math.max(1, Math.round(nw * scale));
+            dcImgH = Math.max(1, Math.round(nh * scale));
+            var off = document.createElement('canvas');
+            off.width = dcImgW;
+            off.height = dcImgH;
+            var octx = off.getContext('2d');
+            octx.clearRect(0, 0, dcImgW, dcImgH);
+            octx.drawImage(img, 0, 0, dcImgW, dcImgH);
+            if (revokeAfterLoad && typeof srcUrl === 'string' && srcUrl.indexOf('blob:') === 0) {
+              try { URL.revokeObjectURL(srcUrl); } catch (_) {}
+            }
+            var data = octx.getImageData(0, 0, dcImgW, dcImgH).data;
+            dcOrigRgba = new Uint8ClampedArray(data);
+            var totalPx = dcImgW * dcImgH;
+            dcOrigBaseAlpha = new Uint8Array(totalPx);
+            var transparentCount = 0;
+            for (var i = 0; i < totalPx; i++) {
+              var a = dcOrigRgba[i * 4 + 3];
+              dcOrigBaseAlpha[i] = a;
+              if (a < 240) transparentCount++;
+            }
+            dcSourceHasAlpha = transparentCount > Math.max(12, Math.floor(totalPx * 0.01));
+            dcSourceBlob = sourceBlob || null;
+            dcAiRgba = null;
+            dcAiBaseAlpha = null;
+            dcEditAlpha = null;
+            dcEditUndoStack = [];
+            dcTouchUpOpen = false;
+            dcHasManualEdits = false;
+            dcUseAiCutout = false;
+            dcAiBusy = false;
+            dcActiveAiReqId = '';
+            dcAiModelUsed = 'isnet_quint8';
+            setAiErrorUi('');
+
+            setHidden('dc-cutout-empty', true);
+            setHidden('dc-cutout-canvas', false);
+            setAiProgressUi(false, 0, '');
+            renderCutoutCanvas();
+            if (!preserveColorTag) detectDominantColorTag();
+            syncCutoutModeUi();
+          };
+          img.onerror = function () {
+            if (revokeAfterLoad && typeof srcUrl === 'string' && srcUrl.indexOf('blob:') === 0) {
+              try { URL.revokeObjectURL(srcUrl); } catch (_) {}
+            }
+            setAiErrorUi('Could not decode that image. Try a standard JPG, PNG, or WebP photo.');
+          };
+          img.src = srcUrl;
+        }
+
+        // Decode AI transparent PNG aligned 1:1 to dcImgW x dcImgH so Restore recovers original garment pixels cleanly
+        function decodeAiResultPng(pngBytes, onDone, onErr) {
+          try {
+            var blob = new Blob([pngBytes], { type: 'image/png' });
+            var url = URL.createObjectURL(blob);
+            var img = new Image();
+            img.onload = function () {
+              var targetW = dcImgW > 0 ? dcImgW : Math.min(500, img.naturalWidth || img.width || 1);
+              var targetH = dcImgH > 0 ? dcImgH : Math.min(500, img.naturalHeight || img.height || 1);
+              var off = document.createElement('canvas');
+              off.width = targetW;
+              off.height = targetH;
+              var octx = off.getContext('2d');
+              octx.clearRect(0, 0, targetW, targetH);
+              octx.drawImage(img, 0, 0, targetW, targetH);
+              try { URL.revokeObjectURL(url); } catch (_) {}
+              var rgba = new Uint8ClampedArray(octx.getImageData(0, 0, targetW, targetH).data);
+              var totalPx = targetW * targetH;
+              var alpha = new Uint8Array(totalPx);
+              for (var i = 0; i < totalPx; i++) alpha[i] = rgba[i * 4 + 3];
+              onDone({ rgba: rgba, alpha: alpha });
+            };
+            img.onerror = function () {
+              try { URL.revokeObjectURL(url); } catch (_) {}
+              if (onErr) onErr('Could not decode AI cutout PNG.');
+            };
+            img.src = url;
+          } catch (err) {
+            if (onErr) onErr(err && err.message ? err.message : 'Failed to process AI cutout PNG.');
+          }
+        }
+
+        function applyDecodedAiCutout(decoded, modelTier) {
+          dcAiRgba = decoded.rgba;
+          dcAiBaseAlpha = decoded.alpha;
+          dcEditAlpha = null;
+          dcEditUndoStack = [];
+          dcHasManualEdits = false;
+          dcUseAiCutout = true;
+          dcAiBusy = false;
+          if (modelTier === 'isnet_fp16' || modelTier === 'isnet_quint8') dcAiModelUsed = modelTier;
+          setAiErrorUi('');
+          setAiProgressUi(false, 100, '');
+          renderCutoutCanvas();
+          detectDominantColorTag();
+          syncCutoutModeUi();
+          triggerHaptic('log');
+        }
+
+        // Always send the EXIF-normalized editor canvas PNG so mobile camera orientation matches dcOrigRgba 1:1
+        function getCurrentInputBytesForAi(cb) {
+          getCanvasPngBytesForAi(cb);
+        }
+
+        function getCanvasPngBytesForAi(cb) {
+          if (!dcOrigRgba || dcImgW <= 0 || dcImgH <= 0) { cb(null, 'image/png'); return; }
+          var off = document.createElement('canvas');
+          off.width = dcImgW;
+          off.height = dcImgH;
+          var ctx = off.getContext('2d');
+          var idata = ctx.createImageData(dcImgW, dcImgH);
+          idata.data.set(dcOrigRgba);
+          ctx.putImageData(idata, 0, 0);
+          if (off.toBlob) {
+            off.toBlob(function (b) {
+              if (b && typeof b.arrayBuffer === 'function') {
+                b.arrayBuffer().then(function (buf) { cb(buf, 'image/png'); }).catch(function () { cb(null, 'image/png'); });
+              } else {
+                cb(null, 'image/png');
+              }
+            }, 'image/png');
+          } else {
+            cb(null, 'image/png');
+          }
+        }
+
+        function runStandaloneAiCutoutFallback(bytes, mime, reqId, modelTier) {
+          var chosenModel = modelTier === 'isnet_fp16' ? 'isnet_fp16' : 'isnet_quint8';
+          var sizeHint = chosenModel === 'isnet_fp16' ? '~80MB HD' : '~40MB';
+          setAiProgressUi(true, 6, chosenModel === 'isnet_fp16' ? 'Loading HD local AI engine...' : 'Loading local AI engine...');
+          var dynImport = null;
+          try { dynImport = new Function('u', 'return import(u)'); } catch (_) {}
+          if (!dynImport) {
+            dcAiBusy = false;
+            setAiProgressUi(false, 0, '');
+            setAiErrorUi('Local AI cutout requires a modern browser or the Wellness host app. You can still use Edit Cutout manually.');
+            syncCutoutModeUi();
+            return;
+          }
+          dynImport('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm').then(function (mod) {
+            if (dcActiveAiReqId !== reqId) return;
+            var removeBackground = mod.removeBackground || mod.default;
+            var blob = new Blob([bytes], { type: mime || 'image/png' });
+            var runStandalonePass = function (cacheMode) {
+              var fetchMap = {};
+              var lastPct = 6;
+              return removeBackground(blob, {
+                model: chosenModel,
+                device: 'cpu',
+                proxyToWorker: false,
+                fetchArgs: { cache: cacheMode },
+                output: { format: 'image/png', quality: 1 },
+                progress: function (key, current, total) {
+                  if (dcActiveAiReqId !== reqId) return;
+                  if (typeof key === 'string' && key.indexOf('fetch:') === 0) {
+                    if (total > 0) fetchMap[key] = { c: Math.min(current, total), t: total };
+                    var sc = 0, st = 0;
+                    var ks = Object.keys(fetchMap);
+                    for (var k = 0; k < ks.length; k++) { sc += fetchMap[ks[k]].c; st += fetchMap[ks[k]].t; }
+                    var dl = st > 0 ? Math.round((sc / st) * 76) : 12;
+                    lastPct = Math.max(lastPct, Math.min(80, 6 + dl));
+                    setAiProgressUi(true, lastPct, 'Downloading local AI model (' + sizeHint + ', cached offline)... ' + Math.min(99, Math.round((lastPct / 80) * 100)) + '%');
+                  } else if (typeof key === 'string' && key.indexOf('compute:') === 0) {
+                    var cp = total > 0 ? Math.round((current / total) * 14) : 8;
+                    lastPct = Math.max(lastPct, Math.min(95, 80 + cp));
+                    setAiProgressUi(true, lastPct, chosenModel === 'isnet_fp16' ? 'Removing background (HD local AI)...' : 'Removing background locally...');
+                  }
+                }
+              });
+            };
+            return runStandalonePass('force-cache').catch(function () {
+              if (dcActiveAiReqId !== reqId) return;
+              setAiProgressUi(true, 8, 'Retrying local AI model fetch...');
+              return runStandalonePass('default');
+            });
+          }).then(function (outBlob) {
+            if (!outBlob || dcActiveAiReqId !== reqId) return;
+            return outBlob.arrayBuffer();
+          }).then(function (outBuf) {
+            if (!outBuf || dcActiveAiReqId !== reqId) return;
+            decodeAiResultPng(outBuf, function (decoded) {
+              if (dcActiveAiReqId !== reqId) return;
+              applyDecodedAiCutout(decoded, chosenModel);
+            }, function (errMsg) {
+              dcAiBusy = false;
+              setAiProgressUi(false, 0, '');
+              setAiErrorUi(errMsg);
+              syncCutoutModeUi();
+            });
+          }).catch(function (err) {
+            if (dcActiveAiReqId !== reqId) return;
+            dcAiBusy = false;
+            setAiProgressUi(false, 0, '');
+            var raw = err && err.message ? err.message : 'Local AI cutout failed.';
+            setAiErrorUi(/fetch|network|offline|import/i.test(raw)
+              ? 'Connect once to download the local AI model (it stays cached offline afterward), or tap Edit Manually.'
+              : raw);
+            syncCutoutModeUi();
+          });
+        }
+
+        function triggerLocalAiCutout(opts) {
+          if (dcAiBusy || !dcOrigRgba || dcImgW <= 0) return;
+          var forceRerun = !!(opts && opts.forceRerun);
+          var requestedModel = (opts && opts.model === 'isnet_fp16') ? 'isnet_fp16' : 'isnet_quint8';
+          dcTouchUpOpen = false;
+          setAiErrorUi('');
+
+          if (!forceRerun && dcAiRgba && dcAiBaseAlpha && requestedModel === dcAiModelUsed) {
+            dcUseAiCutout = true;
+            dcEditAlpha = null;
+            dcEditUndoStack = [];
+            dcHasManualEdits = false;
+            renderCutoutCanvas();
+            detectDominantColorTag();
+            syncCutoutModeUi();
+            return;
+          }
+          var reqId = 'dc_ai_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          dcActiveAiReqId = reqId;
+          dcAiModelUsed = requestedModel;
+          dcAiBusy = true;
+          syncCutoutModeUi();
+          setAiProgressUi(true, 4, requestedModel === 'isnet_fp16' ? 'Starting HD local AI cutout...' : 'Starting free local AI cutout...');
+
+          getCurrentInputBytesForAi(function (bytes, mime) {
+            if (dcActiveAiReqId !== reqId) return;
+            if (!bytes) {
+              dcAiBusy = false;
+              setAiProgressUi(false, 0, '');
+              setAiErrorUi('Could not read image data for AI cutout. Try uploading the photo again.');
+              syncCutoutModeUi();
+              return;
+            }
+            var hasParentHost = window.parent && window.parent !== window && dcHostAiAvailable;
+            if (hasParentHost) {
+              try {
+                var sendCopy = bytes.slice(0);
+                window.parent.postMessage({
+                  type: 'CLOSET_AI_CUTOUT_REQUEST',
+                  requestId: reqId,
+                  bytes: sendCopy,
+                  mime: mime || 'image/png',
+                  model: requestedModel
+                }, '*', [sendCopy]);
+                return;
+              } catch (_) {}
+            }
+            runStandaloneAiCutoutFallback(bytes, mime, reqId, requestedModel);
+          });
+        }
+
+        // Edit Cutout Erase / Restore Brush Painting (smooth interpolated strokes)
+        function paintBrushDot(cx, cy, radiusPx) {
+          var alphaBuf = ensureEditAlphaBuffer();
+          if (!alphaBuf || dcImgW <= 0 || dcImgH <= 0) return;
+          var r = Math.max(2, radiusPx);
+          var rSq = r * r;
+          var softStart = Math.max(0, (r - 1.5) * (r - 1.5));
+          var x0 = Math.max(0, Math.floor(cx - r));
+          var x1 = Math.min(dcImgW - 1, Math.ceil(cx + r));
+          var y0 = Math.max(0, Math.floor(cy - r));
+          var y1 = Math.min(dcImgH - 1, Math.ceil(cy + r));
+          var isErase = dcBrushMode === 'erase';
+
+          for (var y = y0; y <= y1; y++) {
+            var dy = y - cy;
+            var dySq = dy * dy;
+            var rowOff = y * dcImgW;
+            for (var x = x0; x <= x1; x++) {
+              var dx = x - cx;
+              var dSq = dx * dx + dySq;
+              if (dSq > rSq) continue;
+              var p = rowOff + x;
+              var feather = dSq <= softStart ? 1 : Math.max(0, 1 - (Math.sqrt(dSq) - (r - 1.5)) / 1.5);
+              if (isErase) {
+                var nextE = Math.round(alphaBuf[p] * (1 - feather));
+                if (nextE < alphaBuf[p]) alphaBuf[p] = nextE;
+              } else {
+                var targetA = dcOrigBaseAlpha ? dcOrigBaseAlpha[p] : 255;
+                var nextR = Math.round(alphaBuf[p] + (targetA - alphaBuf[p]) * feather);
+                if (nextR > alphaBuf[p]) alphaBuf[p] = nextR;
+              }
+            }
+          }
+        }
+
+        function paintBrushStroke(p0, p1) {
+          var cvs = getEl('dc-cutout-canvas');
+          if (!cvs || dcImgW <= 0 || dcImgH <= 0) return;
+          var rect = cvs.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          var scaleToImg = dcImgW / rect.width;
+          var radiusImg = Math.max(2, (dcBrushSize * 0.5) * scaleToImg);
+          var dx = p1.x - p0.x;
+          var dy = p1.y - p0.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var step = Math.max(1.5, radiusImg * 0.35);
+          var steps = Math.max(1, Math.ceil(dist / step));
+          for (var i = 0; i <= steps; i++) {
+            var t = i / steps;
+            paintBrushDot(p0.x + dx * t, p0.y + dy * t, radiusImg);
+          }
+          dcHasManualEdits = true;
+          renderCutoutCanvas();
+        }
+
+        function clientToCanvasCoords(clientX, clientY) {
+          var cvs = getEl('dc-cutout-canvas');
+          if (!cvs) return null;
+          var rect = cvs.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return null;
+          return {
+            x: (clientX - rect.left) * (dcImgW / rect.width),
+            y: (clientY - rect.top) * (dcImgH / rect.height)
+          };
+        }
+
+        function updateBrushCursorPosition(clientX, clientY, visible) {
+          var cursorEl = getEl('dc-brush-cursor');
+          var stage = getEl('dc-cutout-stage');
+          if (!cursorEl || !stage) return;
+          if (!visible || !dcTouchUpOpen) {
+            cursorEl.classList.add('hidden');
+            return;
+          }
+          var sRect = stage.getBoundingClientRect();
+          cursorEl.style.left = (clientX - sRect.left) + 'px';
+          cursorEl.style.top = (clientY - sRect.top) + 'px';
+          cursorEl.style.width = dcBrushSize + 'px';
+          cursorEl.style.height = dcBrushSize + 'px';
+          cursorEl.classList.toggle('erase', dcBrushMode === 'erase');
+          cursorEl.classList.toggle('restore', dcBrushMode === 'restore');
+          cursorEl.classList.remove('hidden');
+        }
+
+        window.addEventListener('message', function (ev) {
+          var d = ev && ev.data;
+          if (!d || typeof d.type !== 'string') return;
+          if (d.type === 'CLOSET_AI_CUTOUT_READY' && d.available) {
+            dcHostAiAvailable = true;
+            return;
+          }
+          if (!dcActiveAiReqId || d.requestId !== dcActiveAiReqId) return;
+          if (d.type === 'CLOSET_AI_CUTOUT_PROGRESS') {
+            setAiProgressUi(true, d.percent, d.label);
+          } else if (d.type === 'CLOSET_AI_CUTOUT_RESULT' && d.bytes) {
+            setAiProgressUi(true, 99, 'Finalizing transparent PNG...');
+            decodeAiResultPng(d.bytes, function (decoded) {
+              if (dcActiveAiReqId !== d.requestId) return;
+              applyDecodedAiCutout(decoded, d.model || dcAiModelUsed);
+            }, function (errMsg) {
+              dcAiBusy = false;
+              setAiProgressUi(false, 0, '');
+              setAiErrorUi(errMsg);
+              syncCutoutModeUi();
+            });
+          } else if (d.type === 'CLOSET_AI_CUTOUT_ERROR') {
+            dcAiBusy = false;
+            setAiProgressUi(false, 0, '');
+            setAiErrorUi(d.message || 'Local AI cutout failed.');
+            syncCutoutModeUi();
+          }
+        });
+        if (window.parent && window.parent !== window) {
+          try { window.parent.postMessage({ type: 'CLOSET_AI_CUTOUT_PING' }, '*'); } catch (_) {}
+        }
+
+        function resetCutoutEditor() {
+          dcEditingItemId = '';
+          dcImgW = 0; dcImgH = 0;
+          dcOrigRgba = null; dcOrigBaseAlpha = null; dcSourceBlob = null;
+          dcAiRgba = null; dcAiBaseAlpha = null;
+          dcEditAlpha = null; dcEditUndoStack = [];
+          dcTouchUpOpen = false; dcHasManualEdits = false;
+          dcBrushPointerId = null; dcBrushLastPt = null;
+          dcUseAiCutout = false; dcSourceHasAlpha = false;
+          dcAiBusy = false; dcActiveAiReqId = '';
+          dcAiModelUsed = 'isnet_quint8';
+          dcStageBg = 'checker';
+          dcStageExpanded = false;
+          setAiErrorUi('');
+          var nameIn = getEl('dc-item-name-input');
+          if (nameIn) nameIn.value = '';
+          var fileIn = getEl('dc-file-input');
+          if (fileIn) fileIn.value = '';
+          var note = getEl('dc-color-suggest-note');
+          if (note) note.textContent = '';
+          setHidden('dc-cutout-empty', false);
+          setHidden('dc-cutout-canvas', true);
+          setHidden('dc-stage-head', true);
+          setHidden('dc-cutout-mode-bar', true);
+          setHidden('dc-ai-refine-row', true);
+          setHidden('dc-touchup-panel', true);
+          setAiProgressUi(false, 0, '');
+          syncCutoutModeUi();
+        }
+
+        function blobToStorableImagePayload(blob, fallbackDataUrl, cb) {
+          if (!blob) {
+            cb({ previewUrl: fallbackDataUrl || '', idbPayload: fallbackDataUrl || null });
+            return;
+          }
+          var previewUrl = '';
+          try { previewUrl = URL.createObjectURL(blob); } catch (_) { previewUrl = fallbackDataUrl || ''; }
+          if (typeof blob.arrayBuffer === 'function') {
+            blob.arrayBuffer().then(function (buf) {
+              cb({ previewUrl: previewUrl, idbPayload: { mime: blob.type || 'image/png', bytes: buf } });
+            }).catch(function () {
+              cb({ previewUrl: previewUrl, idbPayload: fallbackDataUrl || blob });
+            });
+          } else {
+            try {
+              var fr = new FileReader();
+              fr.onload = function () {
+                if (fr.result instanceof ArrayBuffer) {
+                  cb({ previewUrl: previewUrl, idbPayload: { mime: blob.type || 'image/png', bytes: fr.result } });
+                } else {
+                  cb({ previewUrl: previewUrl, idbPayload: fallbackDataUrl || blob });
+                }
+              };
+              fr.onerror = function () { cb({ previewUrl: previewUrl, idbPayload: fallbackDataUrl || blob }); };
+              fr.readAsArrayBuffer(blob);
+            } catch (_) {
+              cb({ previewUrl: previewUrl, idbPayload: fallbackDataUrl || blob });
+            }
+          }
+        }
+
+        function exportCutoutPayload(cb) {
+          var cvs = getEl('dc-cutout-canvas');
+          if (!cvs || dcImgW <= 0 || dcImgH <= 0) { cb(null); return; }
+          renderCutoutCanvas();
+          var outCvs = document.createElement('canvas');
+          var hasTransparency = dcUseAiCutout || dcSourceHasAlpha || dcHasManualEdits;
+
+          if (hasTransparency) {
+            var activeAlpha = dcEditAlpha || (dcUseAiCutout && dcAiBaseAlpha ? dcAiBaseAlpha : dcOrigBaseAlpha);
+            var minX = dcImgW, minY = dcImgH, maxX = -1, maxY = -1;
+            if (activeAlpha) {
+              for (var y = 0; y < dcImgH; y++) {
+                var row = y * dcImgW;
+                for (var x = 0; x < dcImgW; x++) {
+                  if (activeAlpha[row + x] > 18) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                  }
+                }
+              }
+            }
+            if (maxX >= minX && maxY >= minY && (minX > 2 || minY > 2 || maxX < dcImgW - 3 || maxY < dcImgH - 3)) {
+              var pad = 4;
+              minX = Math.max(0, minX - pad);
+              minY = Math.max(0, minY - pad);
+              maxX = Math.min(dcImgW - 1, maxX + pad);
+              maxY = Math.min(dcImgH - 1, maxY + pad);
+              outCvs.width = maxX - minX + 1;
+              outCvs.height = maxY - minY + 1;
+              outCvs.getContext('2d').drawImage(cvs, minX, minY, outCvs.width, outCvs.height, 0, 0, outCvs.width, outCvs.height);
+            } else {
+              outCvs.width = dcImgW;
+              outCvs.height = dcImgH;
+              outCvs.getContext('2d').drawImage(cvs, 0, 0);
+            }
+          } else {
+            outCvs.width = dcImgW;
+            outCvs.height = dcImgH;
+            outCvs.getContext('2d').drawImage(cvs, 0, 0);
+          }
+
+          var fallbackUrl = '';
+          try { fallbackUrl = outCvs.toDataURL('image/png'); } catch (_) {}
+          if (outCvs.toBlob) {
+            outCvs.toBlob(function (blob) {
+              blobToStorableImagePayload(blob, fallbackUrl, cb);
+            }, 'image/png');
+          } else {
+            cb({ previewUrl: fallbackUrl, idbPayload: fallbackUrl });
+          }
+        }
+
+        // --- ORGANIZED CLOSET & COLLAPSIBLE TAG FILTERS ---
+        function renderCategoryStrip() {
+          var row = getEl('dc-filter-cat');
+          if (!row) return;
+          var allOpts = ['All'].concat(DC_CATS);
+          var html = '';
+          for (var i = 0; i < allOpts.length; i++) {
+            var opt = allOpts[i];
+            html += '<button type="button" class="dc-cat-tab' + (dcFilters.cat === opt ? ' active' : '') + '" data-dc-filter-key="cat" data-dc-filter-val="' + escapeHtml(opt) + '">' + escapeHtml(opt) + '</button>';
+          }
+          row.innerHTML = html;
+        }
+
+        function renderFilterRow(containerId, label, options, currentVal, filterKey) {
+          var row = getEl(containerId);
+          if (!row) return;
+          var html = '<span class="dc-chip-label">' + label + '</span>';
+          var allOpts = ['All'].concat(options);
+          for (var i = 0; i < allOpts.length; i++) {
+            var opt = allOpts[i];
+            html += '<button type="button" class="dc-chip' + (currentVal === opt ? ' active' : '') + '" data-dc-filter-key="' + filterKey + '" data-dc-filter-val="' + escapeHtml(opt) + '">' + escapeHtml(opt) + '</button>';
+          }
+          row.innerHTML = html;
+        }
+
+        function syncFilterDrawerUi() {
+          var activeSub = 0;
+          if (dcFilters.color !== 'All') activeSub++;
+          if (dcFilters.warmth !== 'All') activeSub++;
+          if (dcFilters.vibe !== 'All') activeSub++;
+          var toggleBtn = getEl('dc-toggle-filters-btn');
+          if (toggleBtn) {
+            toggleBtn.textContent = activeSub > 0 ? ('Filters (' + activeSub + ')') : 'Filters';
+            toggleBtn.classList.toggle('has-active', activeSub > 0 || dcFiltersOpen);
+            toggleBtn.setAttribute('aria-expanded', dcFiltersOpen ? 'true' : 'false');
+          }
+          setHidden('dc-filter-drawer', !dcFiltersOpen);
+          setHidden('dc-clear-filters-btn', activeSub === 0 && dcFilters.cat === 'All');
+        }
+
+        function renderClosetCatalog() {
+          ensureClosetArrays();
+          updateClosetCountPill();
+          renderCategoryStrip();
+          renderFilterRow('dc-filter-color', 'Color', DC_COLORS, dcFilters.color, 'color');
+          renderFilterRow('dc-filter-warmth', 'Warmth', DC_WARMTHS, dcFilters.warmth, 'warmth');
+          renderFilterRow('dc-filter-vibe', 'Vibe', DC_VIBES, dcFilters.vibe, 'vibe');
+          syncFilterDrawerUi();
+
+          var wrap = getEl('dc-closet-groups');
+          if (!wrap) return;
+          var filtered = appState.closetItems.filter(function (it) {
+            if (!it) return false;
+            if (dcFilters.cat !== 'All' && it.category !== dcFilters.cat) return false;
+            if (dcFilters.color !== 'All' && it.color !== dcFilters.color) return false;
+            if (dcFilters.warmth !== 'All' && it.warmth !== dcFilters.warmth) return false;
+            if (dcFilters.vibe !== 'All' && it.vibe !== dcFilters.vibe) return false;
+            return true;
+          });
+
+          if (appState.closetItems.length === 0) {
+            wrap.innerHTML = '<div class="dc-empty-state">'
+              + '<div style="font-size:13px; font-weight:700;">Your closet is empty</div>'
+              + '<div class="muted" style="font-size:11.5px; max-width:250px; line-height:1.45;">Add garment photos to build flat-lay outfits and track wears—saved privately on your device.</div>'
+              + '<button type="button" class="btn-primary-sm" style="height:36px; padding:0 15px; margin-top:4px;" data-dc-empty-add="1">+ Add First Item</button>'
+              + '</div>';
+            return;
+          }
+          if (filtered.length === 0) {
+            wrap.innerHTML = '<div class="dc-empty-state">'
+              + '<div style="font-size:12.5px; font-weight:700;">No garments match those filters</div>'
+              + '<button type="button" class="dc-tool-btn" data-dc-reset-filters="1">Clear Filters</button>'
+              + '</div>';
+            return;
+          }
+
+          var html = '';
+          for (var c = 0; c < DC_CATS.length; c++) {
+            var cat = DC_CATS[c];
+            var items = filtered.filter(function (x) { return x.category === cat; });
+            if (items.length === 0) continue;
+            html += '<div class="dc-cat-head"><span>' + escapeHtml(cat) + '</span><span>' + items.length + '</span></div>';
+            html += '<div class="dc-item-grid">';
+            for (var i = 0; i < items.length; i++) {
+              var it = items[i];
+              var cachedUrl = dcImgUrlCache[it.id] || '';
+              if (!cachedUrl) ensureClosetImageUrl(it.id);
+              var inOutfit = dcActiveSlots[it.category] === it.id;
+              html += '<div class="dc-item-card' + (inOutfit ? ' in-fit' : '') + '">'
+                + '<div class="dc-item-thumb-wrap">'
+                + '<img class="dc-item-thumb" data-dc-img-id="' + escapeHtml(it.id) + '" src="' + escapeHtml(cachedUrl || DC_BLANK_IMG) + '" alt="' + escapeHtml(it.name) + '" />'
+                + '</div>'
+                + '<div class="dc-item-info">'
+                + '<div class="dc-item-title-row">'
+                + '<div class="dc-item-name" title="' + escapeHtml(it.name) + '">' + escapeHtml(it.name) + '</div>'
+                + '<span class="dc-item-wears" title="' + (it.lastWorn ? ('Last worn ' + escapeHtml(it.lastWorn)) : 'Not worn yet') + '">' + (it.wearCount || 0) + '×</span>'
+                + '</div>'
+                + '<div class="dc-item-meta">' + escapeHtml(it.color) + ' · ' + escapeHtml(it.warmth) + ' · ' + escapeHtml(it.vibe) + '</div>'
+                + '</div>'
+                + '<div class="dc-item-actions">'
+                + '<button type="button" class="dc-mini-btn' + (inOutfit ? ' accent' : '') + '" data-dc-wear-slot="' + escapeHtml(it.id) + '">' + (inOutfit ? '✓ In Fit' : '+ Fit') + '</button>'
+                + '<button type="button" class="dc-mini-btn icon-only" data-dc-edit-item="' + escapeHtml(it.id) + '" title="Edit item / cutout">✎</button>'
+                + '<button type="button" class="dc-mini-btn icon-only" data-dc-del-item="' + escapeHtml(it.id) + '" title="Delete item">🗑</button>'
+                + '</div></div>';
+            }
+            html += '</div>';
+          }
+          wrap.innerHTML = html;
+        }
+
+        // --- FLAT-LAY OUTFIT BUILDER, FREE-ARRANGE & DETERMINISTIC SHUFFLE ---
+        function ensureFreeLayoutForActiveSlots() {
+          for (var i = 0; i < DC_SLOT_ORDER.length; i++) {
+            var sl = DC_SLOT_ORDER[i];
+            if (dcActiveSlots[sl] && !dcFreeLayout[sl]) {
+              var def = DC_DEFAULT_FREE_POS[sl] || { x: 100, y: 100, scale: 1, z: 2 };
+              dcFreeLayout[sl] = { x: def.x, y: def.y, scale: def.scale, z: def.z };
+            }
+          }
+        }
+
+        function syncFreeArrangeSelectionUI() {
+          var board = getEl('dc-free-board');
+          if (board) {
+            var pieces = board.querySelectorAll('[data-dc-free-slot]');
+            for (var p = 0; p < pieces.length; p++) {
+              pieces[p].classList.toggle('selected', pieces[p].getAttribute('data-dc-free-slot') === dcSelectedFreeSlot);
+            }
+          }
+          var selLabel = getEl('dc-free-selected-label');
+          var scaleIn = getEl('dc-free-scale');
+          var scaleVal = getEl('dc-free-scale-val');
+          if (dcSelectedFreeSlot && dcActiveSlots[dcSelectedFreeSlot] && dcFreeLayout[dcSelectedFreeSlot]) {
+            var selItem = getClosetItemById(dcActiveSlots[dcSelectedFreeSlot]);
+            if (selLabel) selLabel.textContent = selItem ? selItem.name.slice(0, 14) : dcSelectedFreeSlot;
+            var pct = Math.round((dcFreeLayout[dcSelectedFreeSlot].scale || 1) * 100);
+            if (scaleIn) scaleIn.value = String(pct);
+            if (scaleVal) scaleVal.textContent = pct + '%';
+          } else {
+            if (selLabel) selLabel.textContent = 'Tap an item';
+            if (scaleIn) scaleIn.value = '100';
+            if (scaleVal) scaleVal.textContent = '100%';
+          }
+        }
+
+        function clearFreeArrangeSelection() {
+          if (!dcSelectedFreeSlot) return;
+          dcSelectedFreeSlot = '';
+          syncFreeArrangeSelectionUI();
+        }
+
+        function renderFreeArrangeBoard() {
+          var board = getEl('dc-free-board');
+          if (!board) return;
+          ensureFreeLayoutForActiveSlots();
+          var html = '';
+          var activeCount = 0;
+          for (var i = 0; i < DC_SLOT_ORDER.length; i++) {
+            var sl = DC_SLOT_ORDER[i];
+            var itemId = dcActiveSlots[sl];
+            if (!itemId) continue;
+            var it = getClosetItemById(itemId);
+            if (!it) continue;
+            activeCount++;
+            var tr = dcFreeLayout[sl];
+            var url = dcImgUrlCache[it.id] || '';
+            if (!url) ensureClosetImageUrl(it.id);
+            var isSel = dcSelectedFreeSlot === sl;
+            html += '<div class="dc-free-piece' + (isSel ? ' selected' : '') + '" data-dc-free-slot="' + escapeHtml(sl) + '" style="z-index:' + (tr.z || 1) + '; transform:translate3d(' + Math.round(tr.x) + 'px,' + Math.round(tr.y) + 'px,0) scale(' + (tr.scale || 1).toFixed(2) + ');">'
+              + '<img data-dc-img-id="' + escapeHtml(it.id) + '" src="' + escapeHtml(url || DC_BLANK_IMG) + '" alt="' + escapeHtml(it.name) + '" />'
+              + '</div>';
+          }
+          if (activeCount === 0) {
+            html = '<div class="muted" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:18px; font-size:11.5px;">Add items to your outfit or tap Shuffle to arrange them here.</div>';
+          }
+          board.innerHTML = html;
+          syncFreeArrangeSelectionUI();
+        }
+
+        function renderOutfitStudio() {
+          ensureClosetArrays();
+          var gridBtn = getEl('dc-layout-grid-btn');
+          var freeBtn = getEl('dc-layout-free-btn');
+          if (gridBtn) gridBtn.classList.toggle('active', dcLayoutMode === 'grid');
+          if (freeBtn) freeBtn.classList.toggle('active', dcLayoutMode === 'free');
+          setHidden('dc-flatlay-grid', dcLayoutMode !== 'grid');
+          setHidden('dc-free-wrap', dcLayoutMode !== 'free');
+
+          var gridEl = getEl('dc-flatlay-grid');
+          if (gridEl) {
+            var gHtml = '';
+            for (var i = 0; i < DC_SLOT_ORDER.length; i++) {
+              var sl = DC_SLOT_ORDER[i];
+              var itemId = dcActiveSlots[sl];
+              var it = itemId ? getClosetItemById(itemId) : null;
+              if (!it && itemId) dcActiveSlots[sl] = '';
+              var url = it ? (dcImgUrlCache[it.id] || '') : '';
+              if (it && !url) ensureClosetImageUrl(it.id);
+              gHtml += '<div class="dc-flatlay-slot' + (it ? ' filled' : '') + (sl === 'Accessories' ? ' wide' : '') + '" data-dc-pick-slot="' + escapeHtml(sl) + '">'
+                + (it ? '<button type="button" class="dc-flatlay-slot-clear" data-dc-clear-slot="' + escapeHtml(sl) + '" title="Remove">×</button>' : '')
+                + (it
+                  ? ('<img data-dc-img-id="' + escapeHtml(it.id) + '" src="' + escapeHtml(url || DC_BLANK_IMG) + '" alt="' + escapeHtml(it.name) + '" />'
+                    + '<div class="dc-flatlay-slot-name">' + escapeHtml(it.name) + '</div>')
+                  : '<span style="font-size:20px; opacity:0.35; line-height:1;">＋</span>')
+                + '<span class="dc-flatlay-slot-label">' + escapeHtml(sl) + '</span>'
+                + '</div>';
+            }
+            gridEl.innerHTML = gHtml;
+          }
+
+          if (dcLayoutMode === 'free') renderFreeArrangeBoard();
+
+          // Visual slot picker shelf
+          var pickerWrap = getEl('dc-slot-picker');
+          if (pickerWrap) {
+            if (!dcPickerSlot) {
+              setHidden('dc-slot-picker', true);
+            } else {
+              setHidden('dc-slot-picker', false);
+              var pTitle = getEl('dc-slot-picker-title');
+              if (pTitle) pTitle.textContent = 'Select ' + dcPickerSlot;
+              var pList = getEl('dc-slot-picker-list');
+              if (pList) {
+                var catItems = appState.closetItems.filter(function (x) { return x && x.category === dcPickerSlot; });
+                if (catItems.length === 0) {
+                  pList.innerHTML = '<span class="muted" style="font-size:11px; padding:4px 0;">No ' + escapeHtml(dcPickerSlot) + ' in your closet yet. Upload one in + Add Item.</span>';
+                } else {
+                  var ph = '';
+                  for (var j = 0; j < catItems.length; j++) {
+                    var ci = catItems[j];
+                    var sel = dcActiveSlots[dcPickerSlot] === ci.id;
+                    var ciUrl = dcImgUrlCache[ci.id] || '';
+                    if (!ciUrl) ensureClosetImageUrl(ci.id);
+                    ph += '<button type="button" class="dc-picker-card' + (sel ? ' active' : '') + '" data-dc-assign-slot="' + escapeHtml(dcPickerSlot) + '" data-dc-assign-id="' + escapeHtml(ci.id) + '">'
+                      + '<img data-dc-img-id="' + escapeHtml(ci.id) + '" src="' + escapeHtml(ciUrl || DC_BLANK_IMG) + '" alt="' + escapeHtml(ci.name) + '" />'
+                      + '<span>' + escapeHtml(ci.name) + '</span>'
+                      + '</button>';
+                  }
+                  pList.innerHTML = ph;
+                }
+              }
+            }
+          }
+
+          // Saved Outfits list
+          var cntEl = getEl('dc-saved-outfits-count');
+          if (cntEl) cntEl.textContent = String(appState.closetOutfits.length);
+          var listEl = getEl('dc-saved-outfits-list');
+          if (listEl) {
+            if (appState.closetOutfits.length === 0) {
+              listEl.innerHTML = '<div class="muted" style="font-size:11px; padding:4px 2px;">No saved outfits yet. Build or shuffle a flat-lay and tap Save.</div>';
+            } else {
+              var oh = '';
+              for (var k = 0; k < appState.closetOutfits.length; k++) {
+                var outf = appState.closetOutfits[k];
+                var pieceNames = [];
+                for (var s = 0; s < DC_SLOT_ORDER.length; s++) {
+                  var pid = outf.slots && outf.slots[DC_SLOT_ORDER[s]];
+                  var pit = pid ? getClosetItemById(pid) : null;
+                  if (pit) pieceNames.push(pit.name);
+                }
+                oh += '<div class="dc-saved-outfit-row">'
+                  + '<div style="min-width:0; flex:1;">'
+                  + '<div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(outf.name || 'Saved Outfit') + ' <span class="muted" style="font-weight:600; font-size:10.5px;">· ' + (outf.wornCount || 0) + '×</span></div>'
+                  + '<div class="muted" style="font-size:10.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(pieceNames.join(' + ') || 'Empty slots') + '</div>'
+                  + '</div>'
+                  + '<div style="display:flex; gap:5px; flex-shrink:0;">'
+                  + '<button type="button" class="dc-mini-btn" style="flex:0 0 auto; padding:0 9px;" data-dc-load-outfit="' + escapeHtml(outf.id) + '">Load</button>'
+                  + '<button type="button" class="dc-mini-btn accent" style="flex:0 0 auto; padding:0 9px;" data-dc-wear-outfit="' + escapeHtml(outf.id) + '">Wore</button>'
+                  + '<button type="button" class="dc-mini-btn icon-only" data-dc-del-outfit="' + escapeHtml(outf.id) + '" title="Delete outfit">🗑</button>'
+                  + '</div></div>';
+              }
+              listEl.innerHTML = oh;
+            }
+          }
+        }
+
+        // Deterministic color-harmony shuffle with progressive filter relaxation
+        function isColorCompatible(existingColors, candidateColor) {
+          if (candidateColor !== 'Color') return true;
+          var loudCount = 0;
+          for (var i = 0; i < existingColors.length; i++) {
+            if (existingColors[i] === 'Color') loudCount++;
+          }
+          return loudCount === 0;
+        }
+
+        function shuffleDeterministicOutfit() {
+          ensureClosetArrays();
+          if (appState.closetItems.length === 0) {
+            setStudioStatus('Add at least 1 garment to your closet first.');
+            return;
+          }
+          dcShuffleCounter++;
+          dcActiveOutfitId = '';
+          var byCat = {};
+          for (var c = 0; c < DC_SLOT_ORDER.length; c++) {
+            byCat[DC_SLOT_ORDER[c]] = appState.closetItems.filter(function (x) { return x && x.category === DC_SLOT_ORDER[c]; });
+          }
+
+          var pickOrder = ['Tops', 'Bottoms', 'Shoes', 'Outerwear', 'Accessories'];
+          var chosen = { Outerwear: '', Tops: '', Bottoms: '', Shoes: '', Accessories: '' };
+          var chosenColors = [];
+          var anchorWarmth = '';
+          var anchorVibe = '';
+
+          for (var i = 0; i < pickOrder.length; i++) {
+            var sl = pickOrder[i];
+            var pool = byCat[sl];
+            if (!pool || pool.length === 0) continue;
+
+            var tier1 = pool.filter(function (x) {
+              return isColorCompatible(chosenColors, x.color)
+                && (!anchorWarmth || x.warmth === anchorWarmth)
+                && (!anchorVibe || x.vibe === anchorVibe);
+            });
+            var tier2 = tier1.length ? tier1 : pool.filter(function (x) {
+              return isColorCompatible(chosenColors, x.color) && (!anchorWarmth || x.warmth === anchorWarmth);
+            });
+            var tier3 = tier2.length ? tier2 : pool.filter(function (x) {
+              return isColorCompatible(chosenColors, x.color);
+            });
+            var finalPool = tier3.length ? tier3 : pool;
+
+            var idx = (dcShuffleCounter * 3 + i * 7) % finalPool.length;
+            var pick = finalPool[idx];
+            chosen[sl] = pick.id;
+            chosenColors.push(pick.color);
+            if (!anchorWarmth) anchorWarmth = pick.warmth;
+            if (!anchorVibe) anchorVibe = pick.vibe;
+          }
+
+          dcActiveSlots = chosen;
+          dcFreeLayout = {};
+          ensureFreeLayoutForActiveSlots();
+          renderOutfitStudio();
+          setStudioStatus('Shuffled look #' + dcShuffleCounter + ' (' + (anchorVibe || 'Mix') + ' · ' + (anchorWarmth || 'Any') + ')');
+        }
+
+        function logWoreOutfit(slotsObj, outfitId) {
+          ensureClosetArrays();
+          var today = getLocalDateStr();
+          var wornIds = [];
+          for (var i = 0; i < DC_SLOT_ORDER.length; i++) {
+            var id = slotsObj && slotsObj[DC_SLOT_ORDER[i]];
+            if (!id) continue;
+            var it = getClosetItemById(id);
+            if (it) {
+              it.wearCount = (it.wearCount || 0) + 1;
+              it.lastWorn = today;
+              wornIds.push(it.id);
+            }
+          }
+          if (wornIds.length === 0) {
+            setStudioStatus('Pick or shuffle at least 1 garment first.');
+            return;
+          }
+          if (outfitId) {
+            for (var j = 0; j < appState.closetOutfits.length; j++) {
+              if (appState.closetOutfits[j].id === outfitId) {
+                appState.closetOutfits[j].wornCount = (appState.closetOutfits[j].wornCount || 0) + 1;
+                appState.closetOutfits[j].lastWorn = today;
+              }
+            }
+          }
+          appState.closetWearLog.unshift({ date: today, itemIds: wornIds, outfitId: outfitId || '', at: Date.now() });
+          if (appState.closetWearLog.length > 90) appState.closetWearLog = appState.closetWearLog.slice(0, 90);
+          saveState();
+          renderClosetCatalog();
+          renderOutfitStudio();
+          setStudioStatus('Logged ' + wornIds.length + ' piece' + (wornIds.length === 1 ? '' : 's') + ' for ' + today + '.');
+          triggerHaptic('log');
+        }
+
+        // --- EVENT BINDINGS ---
+        onEl('toggle-closet-btn', 'click', function () {
+          dcOpen = !dcOpen;
+          setHidden('dc-body', !dcOpen);
+          var ch = getEl('dc-chevron');
+          if (ch) ch.classList.toggle('open', dcOpen);
+          var btn = getEl('toggle-closet-btn');
+          if (btn) btn.setAttribute('aria-expanded', dcOpen ? 'true' : 'false');
+          if (dcOpen) {
+            renderClosetCatalog();
+            if (dcTab === 'studio') renderOutfitStudio();
+          }
+        });
+
+        onEl('dc-tab-closet', 'click', function () { setDcTab('closet'); });
+        onEl('dc-tab-studio', 'click', function () { setDcTab('studio'); });
+        onEl('dc-tab-cutout', 'click', function () { setDcTab('cutout'); });
+        onEl('dc-open-add-btn', 'click', function () {
+          resetCutoutEditor();
+          setDcTab('cutout');
+        });
+        onEl('dc-toggle-filters-btn', 'click', function () {
+          dcFiltersOpen = !dcFiltersOpen;
+          syncFilterDrawerUi();
+        });
+        onEl('dc-clear-filters-btn', 'click', function () {
+          dcFilters = { cat: 'All', color: 'All', warmth: 'All', vibe: 'All' };
+          renderClosetCatalog();
+        });
+
+        // Closet panel delegation
+        onEl('dc-panel-closet', 'click', function (e) {
+          if (e.target.closest('[data-dc-empty-add]')) {
+            resetCutoutEditor();
+            setDcTab('cutout');
+            return;
+          }
+          if (e.target.closest('[data-dc-reset-filters]')) {
+            dcFilters = { cat: 'All', color: 'All', warmth: 'All', vibe: 'All' };
+            renderClosetCatalog();
+            return;
+          }
+          var chip = e.target.closest('[data-dc-filter-key]');
+          if (chip) {
+            var k = chip.getAttribute('data-dc-filter-key');
+            var v = chip.getAttribute('data-dc-filter-val');
+            if (k && v) { dcFilters[k] = v; renderClosetCatalog(); }
+            return;
+          }
+          var wearBtn = e.target.closest('[data-dc-wear-slot]');
+          if (wearBtn) {
+            var wid = wearBtn.getAttribute('data-dc-wear-slot');
+            var item = getClosetItemById(wid);
+            if (item) {
+              dcActiveSlots[item.category] = (dcActiveSlots[item.category] === item.id) ? '' : item.id;
+              dcActiveOutfitId = '';
+              ensureFreeLayoutForActiveSlots();
+              renderClosetCatalog();
+              setStudioStatus(dcActiveSlots[item.category] ? ('Added ' + item.name + ' to ' + item.category + '.') : ('Removed ' + item.name + ' from outfit.'));
+            }
+            return;
+          }
+          var editBtn = e.target.closest('[data-dc-edit-item]');
+          if (editBtn) {
+            var eid = editBtn.getAttribute('data-dc-edit-item');
+            var eItem = getClosetItemById(eid);
+            if (eItem) {
+              resetCutoutEditor();
+              dcEditingItemId = eItem.id;
+              if (getEl('dc-item-name-input')) getEl('dc-item-name-input').value = eItem.name;
+              if (getEl('dc-item-cat-select')) getEl('dc-item-cat-select').value = eItem.category;
+              if (getEl('dc-item-color-select')) getEl('dc-item-color-select').value = eItem.color;
+              if (getEl('dc-item-warmth-select')) getEl('dc-item-warmth-select').value = eItem.warmth;
+              if (getEl('dc-item-vibe-select')) getEl('dc-item-vibe-select').value = eItem.vibe;
+              setDcTab('cutout');
+              ensureClosetImageUrl(eItem.id, function (url) {
+                if (url) loadImageIntoCutoutEditor(url, false, null, true);
+              });
+            }
+            return;
+          }
+          var delBtn = e.target.closest('[data-dc-del-item]');
+          if (delBtn) {
+            var did = delBtn.getAttribute('data-dc-del-item');
+            appState.closetItems = appState.closetItems.filter(function (x) { return x && x.id !== did; });
+            for (var s = 0; s < DC_SLOT_ORDER.length; s++) {
+              if (dcActiveSlots[DC_SLOT_ORDER[s]] === did) dcActiveSlots[DC_SLOT_ORDER[s]] = '';
+            }
+            if (dcImgUrlCache[did]) {
+              try { if (dcImgUrlCache[did].indexOf('blob:') === 0) URL.revokeObjectURL(dcImgUrlCache[did]); } catch (_) {}
+              delete dcImgUrlCache[did];
+            }
+            wellnessIdb.deleteClosetImage(did);
+            saveState();
+            renderClosetCatalog();
+            renderOutfitStudio();
+          }
+        });
+
+        // Studio bindings
+        onEl('dc-layout-grid-btn', 'click', function () { dcLayoutMode = 'grid'; renderOutfitStudio(); });
+        onEl('dc-layout-free-btn', 'click', function () { dcLayoutMode = 'free'; ensureFreeLayoutForActiveSlots(); renderOutfitStudio(); });
+        onEl('dc-shuffle-btn', 'click', shuffleDeterministicOutfit);
+        onEl('dc-clear-outfit-btn', 'click', function () {
+          dcActiveSlots = { Outerwear: '', Tops: '', Bottoms: '', Shoes: '', Accessories: '' };
+          dcFreeLayout = {};
+          dcSelectedFreeSlot = '';
+          dcActiveOutfitId = '';
+          renderOutfitStudio();
+          setStudioStatus('Outfit cleared.');
+        });
+        onEl('dc-slot-picker-close', 'click', function () { dcPickerSlot = ''; renderOutfitStudio(); });
+
+        onEl('dc-panel-studio', 'click', function (e) {
+          var clrBtn = e.target.closest('[data-dc-clear-slot]');
+          if (clrBtn) {
+            e.stopPropagation();
+            var csl = clrBtn.getAttribute('data-dc-clear-slot');
+            dcActiveSlots[csl] = '';
+            delete dcFreeLayout[csl];
+            dcActiveOutfitId = '';
+            renderOutfitStudio();
+            return;
+          }
+          var pickSlot = e.target.closest('[data-dc-pick-slot]');
+          if (pickSlot) {
+            dcPickerSlot = pickSlot.getAttribute('data-dc-pick-slot');
+            renderOutfitStudio();
+            return;
+          }
+          var assignBtn = e.target.closest('[data-dc-assign-id]');
+          if (assignBtn) {
+            var asl = assignBtn.getAttribute('data-dc-assign-slot');
+            var aid = assignBtn.getAttribute('data-dc-assign-id');
+            dcActiveSlots[asl] = aid;
+            dcActiveOutfitId = '';
+            dcPickerSlot = '';
+            ensureFreeLayoutForActiveSlots();
+            renderOutfitStudio();
+            return;
+          }
+          var loadBtn = e.target.closest('[data-dc-load-outfit]');
+          if (loadBtn) {
+            var lid = loadBtn.getAttribute('data-dc-load-outfit');
+            var found = appState.closetOutfits.find(function (o) { return o && o.id === lid; });
+            if (found) {
+              dcActiveSlots = Object.assign({ Outerwear: '', Tops: '', Bottoms: '', Shoes: '', Accessories: '' }, found.slots || {});
+              dcFreeLayout = found.freeLayout ? JSON.parse(JSON.stringify(found.freeLayout)) : {};
+              dcActiveOutfitId = found.id;
+              if (getEl('dc-outfit-name-input')) getEl('dc-outfit-name-input').value = found.name || '';
+              ensureFreeLayoutForActiveSlots();
+              renderOutfitStudio();
+              setStudioStatus('Loaded "' + (found.name || 'Saved Outfit') + '".');
+            }
+            return;
+          }
+          var wearO = e.target.closest('[data-dc-wear-outfit]');
+          if (wearO) {
+            var woid = wearO.getAttribute('data-dc-wear-outfit');
+            var wf = appState.closetOutfits.find(function (o) { return o && o.id === woid; });
+            if (wf) logWoreOutfit(wf.slots, wf.id);
+            return;
+          }
+          var delO = e.target.closest('[data-dc-del-outfit]');
+          if (delO) {
+            var doid = delO.getAttribute('data-dc-del-outfit');
+            appState.closetOutfits = appState.closetOutfits.filter(function (o) { return o && o.id !== doid; });
+            if (dcActiveOutfitId === doid) dcActiveOutfitId = '';
+            saveState();
+            renderOutfitStudio();
+          }
+        });
+
+        onEl('dc-save-outfit-btn', 'click', function () {
+          ensureClosetArrays();
+          var anyPiece = false;
+          for (var i = 0; i < DC_SLOT_ORDER.length; i++) if (dcActiveSlots[DC_SLOT_ORDER[i]]) anyPiece = true;
+          if (!anyPiece) { setStudioStatus('Add at least 1 garment before saving.'); return; }
+          var nameIn = getEl('dc-outfit-name-input');
+          var rawName = nameIn ? nameIn.value.trim() : '';
+          var title = rawName || ('Outfit #' + (appState.closetOutfits.length + 1));
+          var entry = {
+            id: dcActiveOutfitId || ('fit_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+            name: title.slice(0, 50),
+            slots: Object.assign({}, dcActiveSlots),
+            freeLayout: JSON.parse(JSON.stringify(dcFreeLayout)),
+            wornCount: 0,
+            lastWorn: '',
+            createdAt: Date.now()
+          };
+          var existingIdx = -1;
+          for (var j = 0; j < appState.closetOutfits.length; j++) {
+            if (appState.closetOutfits[j].id === entry.id) { existingIdx = j; break; }
+          }
+          if (existingIdx !== -1) {
+            entry.wornCount = appState.closetOutfits[existingIdx].wornCount || 0;
+            entry.lastWorn = appState.closetOutfits[existingIdx].lastWorn || '';
+            appState.closetOutfits[existingIdx] = entry;
+          } else {
+            appState.closetOutfits.unshift(entry);
+          }
+          dcActiveOutfitId = entry.id;
+          if (nameIn) nameIn.value = '';
+          saveState();
+          renderOutfitStudio();
+          setStudioStatus('Saved "' + entry.name + '".');
+        });
+
+        onEl('dc-wore-today-btn', 'click', function () {
+          logWoreOutfit(dcActiveSlots, dcActiveOutfitId);
+        });
+
+        // Free-Arrange Pointer Dragging, Pinch-to-Resize, Scale, Bring Forward / Send Backward
+        var dcDragState = null;
+        var dcPinchState = null;
+        var dcFreePointers = {};
+        var dcBoardTapClearCandidate = false;
+        var freeBoardEl = getEl('dc-free-board');
+        function applyFreePieceTransform(sl) {
+          if (!freeBoardEl || !sl || !dcFreeLayout[sl]) return;
+          var tr = dcFreeLayout[sl];
+          var el = freeBoardEl.querySelector('[data-dc-free-slot="' + sl + '"]');
+          if (el) {
+            el.style.transform = 'translate3d(' + Math.round(tr.x) + 'px,' + Math.round(tr.y) + 'px,0) scale(' + (tr.scale || 1).toFixed(2) + ')';
+          }
+        }
+        function clampFreePiecePos(tr, x, y) {
+          var maxX = Math.max(40, (freeBoardEl ? freeBoardEl.clientWidth : 280) - 90);
+          var maxY = Math.max(40, (freeBoardEl ? freeBoardEl.clientHeight : 300) - 90);
+          tr.x = Math.max(-24, Math.min(maxX, x));
+          tr.y = Math.max(-24, Math.min(maxY, y));
+        }
+        function setFreePieceScale(sl, nextScale) {
+          if (!sl || !dcFreeLayout[sl]) return;
+          var clamped = Math.max(0.35, Math.min(2.2, nextScale));
+          dcFreeLayout[sl].scale = clamped;
+          var pct = Math.round(clamped * 100);
+          var scaleIn = getEl('dc-free-scale');
+          var sv = getEl('dc-free-scale-val');
+          if (scaleIn) scaleIn.value = String(pct);
+          if (sv) sv.textContent = pct + '%';
+          applyFreePieceTransform(sl);
+        }
+        function findNearestFreeSlot(clientX, clientY) {
+          if (!freeBoardEl) return '';
+          var pieces = freeBoardEl.querySelectorAll('[data-dc-free-slot]');
+          var bestSlot = '';
+          var bestDist = Infinity;
+          for (var i = 0; i < pieces.length; i++) {
+            var r = pieces[i].getBoundingClientRect();
+            var cx = r.left + r.width / 2;
+            var cy = r.top + r.height / 2;
+            var d = Math.hypot(clientX - cx, clientY - cy);
+            if (d < bestDist) {
+              bestDist = d;
+              bestSlot = pieces[i].getAttribute('data-dc-free-slot') || '';
+            }
+          }
+          return bestSlot;
+        }
+        if (freeBoardEl) {
+          freeBoardEl.addEventListener('gesturestart', function (ev) { ev.preventDefault(); });
+          freeBoardEl.addEventListener('gesturechange', function (ev) { ev.preventDefault(); });
+          freeBoardEl.addEventListener('pointerdown', function (ev) {
+            dcFreePointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+            try { freeBoardEl.setPointerCapture(ev.pointerId); } catch (_) {}
+            var pids = Object.keys(dcFreePointers);
+            var piece = ev.target && ev.target.closest ? ev.target.closest('[data-dc-free-slot]') : null;
+
+            if (pids.length >= 2) {
+              ev.preventDefault();
+              dcBoardTapClearCandidate = false;
+              dcDragState = null;
+              var p1 = dcFreePointers[pids[0]];
+              var p2 = dcFreePointers[pids[1]];
+              var midX = (p1.x + p2.x) / 2;
+              var midY = (p1.y + p2.y) / 2;
+              var targetSlot = (dcSelectedFreeSlot && dcActiveSlots[dcSelectedFreeSlot])
+                ? dcSelectedFreeSlot
+                : (piece ? piece.getAttribute('data-dc-free-slot') : findNearestFreeSlot(midX, midY));
+              if (!targetSlot) return;
+              dcSelectedFreeSlot = targetSlot;
+              ensureFreeLayoutForActiveSlots();
+              var pinchTr = dcFreeLayout[targetSlot];
+              if (!pinchTr) return;
+              dcPinchState = {
+                slot: targetSlot,
+                p1: pids[0],
+                p2: pids[1],
+                startDist: Math.max(12, Math.hypot(p2.x - p1.x, p2.y - p1.y)),
+                startScale: pinchTr.scale || 1,
+                startMidX: midX,
+                startMidY: midY,
+                origX: pinchTr.x,
+                origY: pinchTr.y
+              };
+              syncFreeArrangeSelectionUI();
+              return;
+            }
+
+            if (!piece) {
+              dcDragState = null;
+              dcBoardTapClearCandidate = Boolean(dcSelectedFreeSlot);
+              return;
+            }
+            ev.preventDefault();
+            dcBoardTapClearCandidate = false;
+            var sl = piece.getAttribute('data-dc-free-slot');
+            dcSelectedFreeSlot = sl;
+            ensureFreeLayoutForActiveSlots();
+            var tr = dcFreeLayout[sl];
+            dcDragState = { slot: sl, pid: ev.pointerId, startX: ev.clientX, startY: ev.clientY, origX: tr.x, origY: tr.y };
+            syncFreeArrangeSelectionUI();
+          });
+          freeBoardEl.addEventListener('pointermove', function (ev) {
+            if (dcFreePointers[ev.pointerId]) {
+              dcFreePointers[ev.pointerId].x = ev.clientX;
+              dcFreePointers[ev.pointerId].y = ev.clientY;
+            }
+            if (dcPinchState) {
+              var a = dcFreePointers[dcPinchState.p1];
+              var b = dcFreePointers[dcPinchState.p2];
+              if (!a || !b) return;
+              ev.preventDefault();
+              var trP = dcFreeLayout[dcPinchState.slot];
+              if (!trP) return;
+              var curDist = Math.hypot(b.x - a.x, b.y - a.y);
+              var curMidX = (a.x + b.x) / 2;
+              var curMidY = (a.y + b.y) / 2;
+              clampFreePiecePos(trP, dcPinchState.origX + (curMidX - dcPinchState.startMidX), dcPinchState.origY + (curMidY - dcPinchState.startMidY));
+              setFreePieceScale(dcPinchState.slot, dcPinchState.startScale * (curDist / dcPinchState.startDist));
+              return;
+            }
+            if (!dcDragState || ev.pointerId !== dcDragState.pid) return;
+            ev.preventDefault();
+            var dx = ev.clientX - dcDragState.startX;
+            var dy = ev.clientY - dcDragState.startY;
+            var tr = dcFreeLayout[dcDragState.slot];
+            if (!tr) return;
+            clampFreePiecePos(tr, dcDragState.origX + dx, dcDragState.origY + dy);
+            applyFreePieceTransform(dcDragState.slot);
+          });
+          var endFreePointer = function (ev) {
+            if (!dcFreePointers[ev.pointerId]) return;
+            delete dcFreePointers[ev.pointerId];
+            try { freeBoardEl.releasePointerCapture(ev.pointerId); } catch (_) {}
+            var remPids = Object.keys(dcFreePointers);
+            if (dcPinchState) {
+              if (remPids.length < 2) {
+                var pinchSlot = dcPinchState.slot;
+                dcPinchState = null;
+                if (remPids.length === 1 && pinchSlot && dcFreeLayout[pinchSlot]) {
+                  var remId = remPids[0];
+                  var remPt = dcFreePointers[remId];
+                  var remTr = dcFreeLayout[pinchSlot];
+                  dcDragState = {
+                    slot: pinchSlot,
+                    pid: Number(remId),
+                    startX: remPt.x,
+                    startY: remPt.y,
+                    origX: remTr.x,
+                    origY: remTr.y
+                  };
+                }
+              }
+              return;
+            }
+            if (dcDragState && dcDragState.pid === ev.pointerId) {
+              dcDragState = null;
+            }
+            if (dcBoardTapClearCandidate && remPids.length === 0) {
+              dcBoardTapClearCandidate = false;
+              clearFreeArrangeSelection();
+            }
+          };
+          freeBoardEl.addEventListener('pointerup', endFreePointer);
+          freeBoardEl.addEventListener('lostpointercapture', endFreePointer);
+          freeBoardEl.addEventListener('pointercancel', function (ev) {
+            delete dcFreePointers[ev.pointerId];
+            if (Object.keys(dcFreePointers).length === 0) {
+              dcPinchState = null;
+              dcDragState = null;
+              dcBoardTapClearCandidate = false;
+            }
+          });
+          freeBoardEl.addEventListener('wheel', function (ev) {
+            if (!ev.ctrlKey) return;
+            var piece = ev.target && ev.target.closest ? ev.target.closest('[data-dc-free-slot]') : null;
+            var targetSlot = (dcSelectedFreeSlot && dcActiveSlots[dcSelectedFreeSlot])
+              ? dcSelectedFreeSlot
+              : (piece ? piece.getAttribute('data-dc-free-slot') : '');
+            if (!targetSlot) return;
+            ev.preventDefault();
+            dcSelectedFreeSlot = targetSlot;
+            ensureFreeLayoutForActiveSlots();
+            var trW = dcFreeLayout[targetSlot];
+            if (!trW) return;
+            syncFreeArrangeSelectionUI();
+            setFreePieceScale(targetSlot, (trW.scale || 1) * (1 - ev.deltaY * 0.008));
+          }, { passive: false });
+        }
+        document.addEventListener('pointerdown', function (ev) {
+          if (dcLayoutMode !== 'free' || !dcSelectedFreeSlot) return;
+          var tgt = ev.target;
+          if (!tgt || !tgt.closest) return;
+          if (tgt.closest('#dc-free-board') || tgt.closest('#dc-free-controls')) return;
+          clearFreeArrangeSelection();
+        });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && dcLayoutMode === 'free' && dcSelectedFreeSlot) {
+            clearFreeArrangeSelection();
+          }
+        });
+
+        onEl('dc-free-scale', 'input', function () {
+          if (!dcSelectedFreeSlot || !dcFreeLayout[dcSelectedFreeSlot]) return;
+          var pct = Math.max(35, Math.min(220, parseInt(this.value, 10) || 100));
+          setFreePieceScale(dcSelectedFreeSlot, pct / 100);
+        });
+        onEl('dc-free-fwd-btn', 'click', function () {
+          if (!dcSelectedFreeSlot || !dcFreeLayout[dcSelectedFreeSlot]) return;
+          dcFreeLayout[dcSelectedFreeSlot].z = Math.min(20, (dcFreeLayout[dcSelectedFreeSlot].z || 1) + 1);
+          renderFreeArrangeBoard();
+        });
+        onEl('dc-free-back-btn', 'click', function () {
+          if (!dcSelectedFreeSlot || !dcFreeLayout[dcSelectedFreeSlot]) return;
+          dcFreeLayout[dcSelectedFreeSlot].z = Math.max(1, (dcFreeLayout[dcSelectedFreeSlot].z || 1) - 1);
+          renderFreeArrangeBoard();
+        });
+        onEl('dc-free-reset-btn', 'click', function () {
+          dcFreeLayout = {};
+          dcSelectedFreeSlot = '';
+          ensureFreeLayoutForActiveSlots();
+          renderFreeArrangeBoard();
+        });
+
+        // Photo Upload, Local AI Cutout & Touch-Up Brush bindings
+        function openClosetFilePicker() {
+          if (dcAiBusy) return;
+          var fi = getEl('dc-file-input');
+          if (fi) {
+            try { fi.value = ''; } catch (_) {}
+            fi.click();
+          }
+        }
+        onEl('dc-upload-photo-btn', 'click', openClosetFilePicker);
+        onEl('dc-cutout-empty', 'click', openClosetFilePicker);
+
+        onEl('dc-file-input', 'change', function (ev) {
+          var file = ev.target && ev.target.files && ev.target.files[0];
+          if (!file) return;
+          var nameIn = getEl('dc-item-name-input');
+          if (nameIn && !nameIn.value.trim()) {
+            nameIn.value = String(file.name || 'Garment').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 48);
+          }
+          var note = getEl('dc-color-suggest-note');
+          if (note) note.textContent = 'Processing photo offline...';
+          try {
+            var objUrl = URL.createObjectURL(file);
+            loadImageIntoCutoutEditor(objUrl, true, file);
+          } catch (_) {
+            var fr = new FileReader();
+            fr.onload = function () { if (typeof fr.result === 'string') loadImageIntoCutoutEditor(fr.result, false, file); };
+            fr.onerror = function () { if (note) note.textContent = 'Could not read that file.'; };
+            fr.readAsDataURL(file);
+          }
+          try { ev.target.value = ''; } catch (_) {}
+        });
+
+        onEl('dc-mode-keep-orig-btn', 'click', function () {
+          if (dcAiBusy || !dcOrigRgba) return;
+          dcUseAiCutout = false;
+          dcTouchUpOpen = false;
+          dcEditAlpha = null;
+          dcEditUndoStack = [];
+          dcHasManualEdits = false;
+          setAiErrorUi('');
+          renderCutoutCanvas();
+          detectDominantColorTag();
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-mode-ai-cutout-btn', 'click', function () {
+          triggerLocalAiCutout({ forceRerun: false, model: dcAiModelUsed });
+        });
+
+        onEl('dc-ai-retry-btn', 'click', function () {
+          triggerLocalAiCutout({ forceRerun: true, model: dcAiModelUsed });
+        });
+
+        onEl('dc-ai-hd-btn', 'click', function () {
+          var nextModel = dcAiModelUsed === 'isnet_fp16' ? 'isnet_quint8' : 'isnet_fp16';
+          triggerLocalAiCutout({ forceRerun: true, model: nextModel });
+        });
+
+        onEl('dc-ai-cancel-btn', 'click', function () {
+          dcActiveAiReqId = '';
+          dcAiBusy = false;
+          setAiProgressUi(false, 0, '');
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-ai-error-retry-btn', 'click', function () {
+          triggerLocalAiCutout({ forceRerun: true, model: 'isnet_quint8' });
+        });
+
+        onEl('dc-ai-error-hd-btn', 'click', function () {
+          triggerLocalAiCutout({ forceRerun: true, model: 'isnet_fp16' });
+        });
+
+        onEl('dc-ai-error-edit-btn', 'click', function () {
+          if (!dcOrigRgba) return;
+          setAiErrorUi('');
+          dcTouchUpOpen = true;
+          ensureEditAlphaBuffer();
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-mode-edit-btn', 'click', function () {
+          if (dcAiBusy || !dcOrigRgba) return;
+          dcTouchUpOpen = !dcTouchUpOpen;
+          if (dcTouchUpOpen) ensureEditAlphaBuffer();
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-erase-btn', 'click', function () {
+          dcBrushMode = 'erase';
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-restore-btn', 'click', function () {
+          dcBrushMode = 'restore';
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-size', 'input', function () {
+          dcBrushSize = Math.max(6, Math.min(56, parseInt(this.value, 10) || 22));
+          var valEl = getEl('dc-brush-size-val');
+          if (valEl) valEl.textContent = dcBrushSize + 'px';
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-bg-checker-btn', 'click', function () { dcStageBg = 'checker'; syncTouchUpUi(); });
+        onEl('dc-bg-dark-btn', 'click', function () { dcStageBg = 'dark'; syncTouchUpUi(); });
+        onEl('dc-bg-light-btn', 'click', function () { dcStageBg = 'light'; syncTouchUpUi(); });
+        function toggleStageExpand() { dcStageExpanded = !dcStageExpanded; syncTouchUpUi(); }
+        onEl('dc-stage-expand-btn', 'click', toggleStageExpand);
+        onEl('dc-touchup-expand-btn', 'click', toggleStageExpand);
+
+        onEl('dc-brush-undo-btn', 'click', function () {
+          if (dcEditUndoStack.length === 0) return;
+          dcEditAlpha = dcEditUndoStack.pop();
+          dcHasManualEdits = dcEditUndoStack.length > 0;
+          renderCutoutCanvas();
+          detectDominantColorTag();
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-reset-btn', 'click', function () {
+          if (!dcOrigRgba) return;
+          dcEditAlpha = null;
+          dcEditUndoStack = [];
+          dcHasManualEdits = false;
+          renderCutoutCanvas();
+          detectDominantColorTag();
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-done-btn', 'click', function () {
+          dcTouchUpOpen = false;
+          detectDominantColorTag();
+          syncCutoutModeUi();
+        });
+
+        // Edit Cutout Stage-Wide Pointer Painting (allows starting outside garment borders to sweep edges cleanly)
+        var cutoutStageEl = getEl('dc-cutout-stage');
+        if (cutoutStageEl) {
+          cutoutStageEl.addEventListener('pointerdown', function (ev) {
+            if (!dcTouchUpOpen || dcAiBusy || !dcOrigRgba) return;
+            ev.preventDefault();
+            var pt = clientToCanvasCoords(ev.clientX, ev.clientY);
+            if (!pt) return;
+            var cur = ensureEditAlphaBuffer();
+            if (cur) {
+              dcEditUndoStack.push(new Uint8Array(cur));
+              if (dcEditUndoStack.length > 20) dcEditUndoStack.shift();
+            }
+            dcBrushPointerId = ev.pointerId;
+            dcBrushLastPt = pt;
+            try { cutoutStageEl.setPointerCapture(ev.pointerId); } catch (_) {}
+            updateBrushCursorPosition(ev.clientX, ev.clientY, true);
+            paintBrushStroke(pt, pt);
+            syncTouchUpUi();
+          });
+          cutoutStageEl.addEventListener('pointermove', function (ev) {
+            if (!dcTouchUpOpen) return;
+            updateBrushCursorPosition(ev.clientX, ev.clientY, true);
+            if (dcBrushPointerId !== ev.pointerId || !dcBrushLastPt) return;
+            ev.preventDefault();
+            var pt = clientToCanvasCoords(ev.clientX, ev.clientY);
+            if (!pt) return;
+            paintBrushStroke(dcBrushLastPt, pt);
+            dcBrushLastPt = pt;
+          });
+          var endBrushStroke = function (ev) {
+            if (dcBrushPointerId === ev.pointerId) {
+              dcBrushPointerId = null;
+              dcBrushLastPt = null;
+              syncCutoutModeUi();
+            }
+            if (ev.pointerType !== 'mouse') updateBrushCursorPosition(0, 0, false);
+          };
+          cutoutStageEl.addEventListener('pointerup', endBrushStroke);
+          cutoutStageEl.addEventListener('pointercancel', endBrushStroke);
+          cutoutStageEl.addEventListener('pointerleave', function () {
+            if (dcBrushPointerId === null) updateBrushCursorPosition(0, 0, false);
+          });
+        }
+
+        onEl('dc-cancel-edit-btn', 'click', function () {
+          resetCutoutEditor();
+          setDcTab('closet');
+        });
+
+        onEl('dc-save-item-btn', 'click', function () {
+          if (dcSaving || dcAiBusy) return;
+          ensureClosetArrays();
+          var nameVal = (getEl('dc-item-name-input') ? getEl('dc-item-name-input').value.trim() : '') || 'Untitled Garment';
+          var catVal = getEl('dc-item-cat-select') ? getEl('dc-item-cat-select').value : 'Tops';
+          var colVal = getEl('dc-item-color-select') ? getEl('dc-item-color-select').value : 'Black';
+          var warmVal = getEl('dc-item-warmth-select') ? getEl('dc-item-warmth-select').value : 'Mid';
+          var vibeVal = getEl('dc-item-vibe-select') ? getEl('dc-item-vibe-select').value : 'Casual';
+
+          var existingEdit = dcEditingItemId ? getClosetItemById(dcEditingItemId) : null;
+          if ((!dcOrigRgba || dcImgW <= 0) && existingEdit) {
+            existingEdit.name = nameVal.slice(0, 60);
+            existingEdit.category = catVal;
+            existingEdit.color = colVal;
+            existingEdit.warmth = warmVal;
+            existingEdit.vibe = vibeVal;
+            saveState();
+            resetCutoutEditor();
+            setDcTab('closet');
+            renderClosetCatalog();
+            triggerHaptic('log');
+            return;
+          }
+
+          if (!dcOrigRgba || dcImgW <= 0) {
+            var hint = getEl('dc-color-suggest-note');
+            if (hint) hint.textContent = 'Please upload a photo first.';
+            return;
+          }
+
+          dcSaving = true;
+          var saveBtn = getEl('dc-save-item-btn');
+          if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
+
+          var itemId = dcEditingItemId || ('cl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+          var finishSave = function (savedOk) {
+            dcSaving = false;
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save to Closet'; }
+            saveState();
+            resetCutoutEditor();
+            setDcTab('closet');
+            renderClosetCatalog();
+            if (!savedOk) setStudioStatus('Saved item metadata (offline image cache unavailable in private mode).');
+            triggerHaptic('log');
+          };
+
+          exportCutoutPayload(function (res) {
+            if (!res || !res.idbPayload) {
+              dcSaving = false;
+              if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save to Closet'; }
+              var hint2 = getEl('dc-color-suggest-note');
+              if (hint2) hint2.textContent = 'Could not encode cutout image. Please try again.';
+              return;
+            }
+            var existing = getClosetItemById(itemId);
+            if (existing) {
+              existing.name = nameVal.slice(0, 60);
+              existing.category = catVal;
+              existing.color = colVal;
+              existing.warmth = warmVal;
+              existing.vibe = vibeVal;
+            } else {
+              appState.closetItems.unshift({
+                id: itemId,
+                name: nameVal.slice(0, 60),
+                category: catVal,
+                color: colVal,
+                warmth: warmVal,
+                vibe: vibeVal,
+                wearCount: 0,
+                lastWorn: '',
+                createdAt: Date.now()
+              });
+            }
+            if (dcImgUrlCache[itemId]) {
+              try { if (dcImgUrlCache[itemId].indexOf('blob:') === 0) URL.revokeObjectURL(dcImgUrlCache[itemId]); } catch (_) {}
+              delete dcImgUrlCache[itemId];
+            }
+            if (res.previewUrl) dcImgUrlCache[itemId] = res.previewUrl;
+
+            wellnessIdb.putClosetImage(itemId, res.idbPayload).then(function (ok) {
+              finishSave(ok !== false);
+            }).catch(function () {
+              finishSave(false);
+            });
+          });
+        });
+
+        updateClosetCountPill();
+      })();
 
 
       /* =========================================================================
@@ -33687,6 +36506,7 @@
 
       // ── SECRET 3-TAP LOGO MENU (Hidden Arcade Vault) ──
       var SECRET_LOGO_GAMES = [
+        { id: 'deadnet', emoji: '📡', name: 'Dead Internet', sub: '25-swipe decaying fake doomscroll • Offline satire & lore' },
         { id: 'runner', emoji: '🏃', name: "Metro Dash '96", sub: 'WIP • Subway Surfers endless runner • Dodge trains, hoverboard & jetpack' },
         { id: 'hockey', emoji: '🏒', name: "Ice Rage '94", sub: 'WIP • 2v2 16-bit arcade hockey • Halifax Fog, brawls & organ riffs' },
         { id: 'hoopsjam', emoji: '🔥', name: "Street Jam '95", sub: 'WIP • 2v2 NBA Jam hoops • Catch ON FIRE & shatter the glass' },
@@ -33977,6 +36797,7 @@
                 gta: 'secret-gta.html',
                 kombat: 'secret-kombat.html',
                 pool: 'secret-pool.html',
+                deadnet: 'secret-deadnet.html',
                 tetris: 'secret-tetris.html',
                 brawler: 'secret-brawler.html',
                 cctv: 'secret-cctv.html',
