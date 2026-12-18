@@ -4378,7 +4378,7 @@
 
     /* === DIGITAL CLOSET & OUTFIT STUDIO (v0.0.4 — Clean Local-First Studio & AI Cutout) === */
     #dc-body {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
     }
     .dc-tabs {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
@@ -4552,14 +4552,40 @@
       user-select: none; -webkit-user-select: none;
       cursor: crosshair;
     }
-    .dc-empty-upload-btn {
+    .dc-empty-upload-box {
       width: 100%; min-height: 196px; border: 1.5px dashed var(--border); border-radius: 12px;
-      background: var(--card-bg); color: var(--text); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: var(--card-bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
       padding: 20px 14px; text-align: center;
-      transition: border-color 0.16s ease, background 0.16s ease;
     }
-    .dc-empty-upload-btn:hover { border-color: var(--accent); }
+    .dc-empty-upload-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 4px; width: 100%;
+    }
+    .dc-camera-wrap {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; border-radius: 14px;
+      background: var(--bg-soft); border: 1px solid var(--accent);
+    }
+    .dc-camera-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 360px;
+      border-radius: 10px; overflow: hidden; background: #07090d;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #dc-camera-video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    #dc-camera-video.mirrored {
+      transform: scaleX(-1);
+    }
+    .dc-camera-guide {
+      position: absolute; inset: 12%; border-radius: 12px; pointer-events: none;
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.14);
+    }
+    .dc-camera-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
     #dc-cutout-canvas {
       display: block; max-width: 100%; max-height: 294px; width: auto; height: auto;
       object-fit: contain; border-radius: 8px;
@@ -4585,6 +4611,21 @@
       border-color: #f87171;
       background: rgba(248, 113, 113, 0.14);
     }
+    .dc-brush-cursor.magic {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+    }
+    .dc-magic-tap-ring {
+      position: absolute; pointer-events: none; z-index: 7;
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #38bdf8; background: rgba(56, 189, 248, 0.22);
+      transform: translate(-50%, -50%) scale(0.55); opacity: 0.95;
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+    }
+    .dc-magic-tap-ring.fade {
+      transform: translate(-50%, -50%) scale(1.65); opacity: 0;
+    }
     .dc-mode-actions {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     }
@@ -4601,7 +4642,7 @@
     }
     .dc-touchup-panel {
       display: flex; flex-direction: column; gap: 9px;
-      padding: 10px 11px; border-radius: 12px;
+      padding: 11px 12px; border-radius: 12px;
       background: var(--bg-soft); border: 1px solid var(--accent);
     }
     .dc-touchup-top {
@@ -4612,8 +4653,8 @@
       background: var(--card-bg); border: 1px solid var(--border);
     }
     .dc-seg-mini .dc-tool-btn {
-      height: 28px; border: none; border-radius: 7px; background: transparent;
-      padding: 0 10px;
+      height: 32px; border: none; border-radius: 7px; background: transparent;
+      padding: 0 10px; white-space: nowrap;
     }
     .dc-seg-mini .dc-tool-btn.active {
       background: var(--accent); color: #fff;
@@ -6473,21 +6514,45 @@
           </div>
         </div>
 
-        <!-- TAB 3: CLEAN PHOTO UPLOAD, LOCAL AI CUTOUT & TOUCH-UP EDITOR -->
+        <!-- TAB 3: CLEAN PHOTO UPLOAD, LIVE CAMERA, LOCAL AI CUTOUT & TOUCH-UP EDITOR -->
         <div id="dc-panel-cutout" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
           <input type="file" id="dc-file-input" accept="image/*" style="position:fixed; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0;" />
+          <input type="file" id="dc-camera-input" accept="image/*" capture="environment" style="position:fixed; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0;" />
 
           <div id="dc-stage-head" class="dc-stage-head hidden">
             <span id="dc-mode-badge" class="dc-mode-badge">Original photo</span>
-            <button type="button" id="dc-upload-photo-btn" class="dc-tool-btn" style="height:30px; padding:0 11px;">Change Photo</button>
+            <div class="dc-tool-row">
+              <button type="button" id="dc-retake-photo-btn" class="dc-tool-btn" style="height:32px; padding:0 10px;">Take Photo</button>
+              <button type="button" id="dc-upload-photo-btn" class="dc-tool-btn" style="height:32px; padding:0 10px;">Gallery</button>
+            </div>
+          </div>
+
+          <div id="dc-camera-wrap" class="dc-camera-wrap hidden">
+            <div class="dc-camera-stage">
+              <video id="dc-camera-video" autoplay playsinline muted></video>
+              <div class="dc-camera-guide" aria-hidden="true"></div>
+            </div>
+            <div class="dc-camera-actions">
+              <div class="dc-tool-row">
+                <button type="button" id="dc-camera-flip-btn" class="dc-tool-btn" style="height:38px; padding:0 11px;">Flip</button>
+                <button type="button" id="dc-camera-native-btn" class="dc-tool-btn" style="height:38px; padding:0 10px;">Phone Cam</button>
+              </div>
+              <div class="dc-tool-row">
+                <button type="button" id="dc-camera-cancel-btn" class="dc-tool-btn" style="height:38px; padding:0 11px;">Cancel</button>
+                <button type="button" id="dc-camera-capture-btn" class="btn-primary-sm" style="height:38px; padding:0 16px;">Capture</button>
+              </div>
+            </div>
           </div>
 
           <div id="dc-cutout-stage" class="dc-cutout-stage">
-            <button type="button" id="dc-cutout-empty" class="dc-empty-upload-btn">
-              <span style="font-size:24px; line-height:1;">📷</span>
-              <span style="font-size:13px; font-weight:700;">Upload Garment Photo</span>
-              <span class="muted" style="font-size:11px; max-width:260px; line-height:1.4;">Resized to ≤500px on-device. Use free local AI cutout or upload a transparent PNG from your Photos app.</span>
-            </button>
+            <div id="dc-cutout-empty" class="dc-empty-upload-box">
+              <span style="font-size:14px; font-weight:700;">Add Garment Photo</span>
+              <span class="muted" style="font-size:11.5px; max-width:270px; line-height:1.4;">Snap a quick photo or pick from your gallery. Resized to ≤500px on-device for free local AI cutout.</span>
+              <div class="dc-empty-upload-actions">
+                <button type="button" id="dc-take-photo-btn" class="btn-primary-sm" style="height:40px; padding:0 16px;">Take Photo</button>
+                <button type="button" id="dc-choose-gallery-btn" class="dc-tool-btn" style="height:40px; padding:0 16px;">Choose from Gallery</button>
+              </div>
+            </div>
             <canvas id="dc-cutout-canvas" class="hidden"></canvas>
             <div id="dc-brush-cursor" class="dc-brush-cursor erase hidden"></div>
           </div>
@@ -6527,30 +6592,37 @@
 
           <div id="dc-touchup-panel" class="dc-touchup-panel hidden">
             <div class="dc-touchup-top">
-              <div class="dc-seg-mini">
+              <div class="dc-seg-mini" role="group" aria-label="Edit Cutout tool">
                 <button type="button" id="dc-brush-erase-btn" class="dc-tool-btn active">Erase</button>
                 <button type="button" id="dc-brush-restore-btn" class="dc-tool-btn">Restore</button>
+                <button type="button" id="dc-brush-magic-btn" class="dc-tool-btn">Tap Inner Hole</button>
               </div>
               <div class="dc-tool-row">
-                <button type="button" id="dc-brush-undo-btn" class="dc-tool-btn" style="height:30px;" disabled>Undo</button>
-                <button type="button" id="dc-brush-reset-btn" class="dc-tool-btn" style="height:30px;">Reset</button>
-                <button type="button" id="dc-brush-done-btn" class="btn-primary-sm" style="height:30px; padding:0 11px;">Done</button>
+                <button type="button" id="dc-brush-undo-btn" class="dc-tool-btn" style="height:32px;" disabled>Undo</button>
+                <button type="button" id="dc-brush-redo-btn" class="dc-tool-btn" style="height:32px;" disabled>Redo</button>
+                <button type="button" id="dc-brush-reset-btn" class="dc-tool-btn" style="height:32px;">Reset</button>
+                <button type="button" id="dc-brush-done-btn" class="btn-primary-sm" style="height:32px; padding:0 11px;">Done</button>
               </div>
             </div>
-            <div class="dc-slider-row">
+            <div id="dc-brush-size-row" class="dc-slider-row">
               <span>Brush</span>
               <input type="range" id="dc-brush-size" min="6" max="56" value="22" />
               <span id="dc-brush-size-val" class="tabular" style="min-width:34px; text-align:right;">22px</span>
             </div>
+            <div id="dc-magic-tol-row" class="dc-slider-row hidden">
+              <span>Tolerance</span>
+              <input type="range" id="dc-magic-tolerance" min="10" max="100" value="42" />
+              <span id="dc-magic-tolerance-val" class="tabular" style="min-width:34px; text-align:right;">42</span>
+            </div>
+            <div id="dc-touchup-hint" class="muted" style="font-size:11px; line-height:1.38;">Tap the dark unzipped inside of a jacket to make it transparent.</div>
             <div class="dc-touchup-top">
               <div class="dc-seg-mini" aria-label="Preview backdrop">
                 <button type="button" id="dc-bg-checker-btn" class="dc-tool-btn active">Grid</button>
                 <button type="button" id="dc-bg-dark-btn" class="dc-tool-btn">Dark</button>
                 <button type="button" id="dc-bg-light-btn" class="dc-tool-btn">Light</button>
               </div>
-              <button type="button" id="dc-touchup-expand-btn" class="dc-tool-btn" style="height:30px; padding:0 10px;">Large View</button>
+              <button type="button" id="dc-touchup-expand-btn" class="dc-tool-btn" style="height:32px; padding:0 10px;">Large View</button>
             </div>
-            <div class="muted" style="font-size:10.5px; line-height:1.35;">Drag anywhere over the preview to erase missed background spots or restore garment parts. Switch backdrop to Dark/Light to spot leftover edges.</div>
           </div>
 
           <div class="dc-form-grid">
@@ -33327,10 +33399,13 @@
         var dcAiRgba = null; // Uint8ClampedArray aligned 1:1 to dcImgW x dcImgH
         var dcAiBaseAlpha = null; // Uint8Array (dcImgW * dcImgH)
         var dcEditAlpha = null; // Uint8Array (dcImgW * dcImgH) when user touches up
-        var dcEditUndoStack = []; // Array of Uint8Array snapshots (max 15)
+        var dcEditUndoStack = []; // Array of Uint8Array snapshots (max 25)
+        var dcEditRedoStack = []; // Array of Uint8Array snapshots for 1-tap Redo
         var dcTouchUpOpen = false;
-        var dcBrushMode = 'erase'; // 'erase' | 'restore'
+        var dcBrushMode = 'erase'; // 'erase' | 'restore' | 'magic'
         var dcBrushSize = 22;
+        var dcMagicTolerance = 42; // 10..100 for Tap Inner Hole flood-fill
+        var dcLastMagicTap = null; // { x, y, baseAlpha } for live Tolerance tuning after tap
         var dcBrushPointerId = null;
         var dcBrushLastPt = null;
         var dcHasManualEdits = false;
@@ -33341,6 +33416,9 @@
         var dcAiErrorMsg = '';
         var dcStageBg = 'checker'; // 'checker' | 'dark' | 'light'
         var dcStageExpanded = false;
+        var dcCameraStream = null;
+        var dcCameraFacing = 'environment'; // 'environment' | 'user'
+        var dcCameraOpen = false;
 
         function ensureClosetArrays() {
           if (!Array.isArray(appState.closetItems)) appState.closetItems = [];
@@ -33420,6 +33498,7 @@
         }
 
         function setDcTab(nextTab) {
+          if (nextTab !== 'cutout') stopClosetCamera();
           dcTab = nextTab;
           var tabs = ['closet', 'studio', 'cutout'];
           for (var i = 0; i < tabs.length; i++) {
@@ -33492,13 +33571,26 @@
           }
           var eraseBtn = getEl('dc-brush-erase-btn');
           var restoreBtn = getEl('dc-brush-restore-btn');
+          var magicBtn = getEl('dc-brush-magic-btn');
           var undoBtn = getEl('dc-brush-undo-btn');
+          var redoBtn = getEl('dc-brush-redo-btn');
           var resetBtn = getEl('dc-brush-reset-btn');
           var editBtn = getEl('dc-mode-edit-btn');
+          var isMagic = dcBrushMode === 'magic';
           if (eraseBtn) eraseBtn.classList.toggle('active', dcBrushMode === 'erase');
           if (restoreBtn) restoreBtn.classList.toggle('active', dcBrushMode === 'restore');
+          if (magicBtn) magicBtn.classList.toggle('active', isMagic);
+          setHidden('dc-brush-size-row', isMagic);
+          setHidden('dc-magic-tol-row', !isMagic);
+          var hintEl = getEl('dc-touchup-hint');
+          if (hintEl) {
+            hintEl.textContent = isMagic
+              ? 'Tap the dark unzipped inside of a jacket to make it transparent.'
+              : 'Drag over the preview to erase missed spots or restore fabric. Use Tap Inner Hole for unzipped jackets.';
+          }
           if (undoBtn) undoBtn.disabled = dcEditUndoStack.length === 0;
-          if (resetBtn) resetBtn.disabled = !dcHasManualEdits;
+          if (redoBtn) redoBtn.disabled = dcEditRedoStack.length === 0;
+          if (resetBtn) resetBtn.disabled = !dcHasManualEdits && dcEditUndoStack.length === 0 && dcEditRedoStack.length === 0;
           if (editBtn) {
             editBtn.classList.toggle('active', showTouchUp);
             editBtn.disabled = dcAiBusy;
@@ -33530,10 +33622,13 @@
           var stage = getEl('dc-cutout-stage');
           var saveBtn = getEl('dc-save-item-btn');
           var upBtn = getEl('dc-upload-photo-btn');
+          var retakeBtn = getEl('dc-retake-photo-btn');
 
-          setHidden('dc-stage-head', !hasImg);
-          setHidden('dc-cutout-mode-bar', !hasImg);
-          setHidden('dc-ai-refine-row', !(hasImg && showingAi && !dcAiBusy));
+          setHidden('dc-stage-head', !hasImg || dcCameraOpen);
+          setHidden('dc-cutout-stage', dcCameraOpen);
+          setHidden('dc-camera-wrap', !dcCameraOpen);
+          setHidden('dc-cutout-mode-bar', !hasImg || dcCameraOpen);
+          setHidden('dc-ai-refine-row', !(hasImg && showingAi && !dcAiBusy && !dcCameraOpen));
           if (stage) stage.classList.toggle('ai-preview', showingAi || dcHasManualEdits || (hasImg && dcSourceHasAlpha));
 
           if (keepBtn) {
@@ -33552,15 +33647,20 @@
             hdBtn.disabled = dcAiBusy;
             hdBtn.textContent = dcAiModelUsed === 'isnet_fp16' ? 'Try Fast AI' : 'Try HD AI';
           }
-          if (saveBtn && !dcSaving) saveBtn.disabled = dcAiBusy;
+          if (saveBtn && !dcSaving) saveBtn.disabled = dcAiBusy || dcCameraOpen;
           if (upBtn) upBtn.disabled = dcAiBusy;
+          if (retakeBtn) retakeBtn.disabled = dcAiBusy;
           syncTouchUpUi();
 
           if (badge) {
             if (dcAiBusy) {
               badge.textContent = 'Running local AI in browser...';
             } else if (dcTouchUpOpen) {
-              badge.textContent = 'Edit Cutout · ' + (dcBrushMode === 'erase' ? 'Erase' : 'Restore') + ' (' + dcBrushSize + 'px)';
+              if (dcBrushMode === 'magic') {
+                badge.textContent = 'Edit Cutout · Tap Inner Hole (Tol ' + dcMagicTolerance + ')';
+              } else {
+                badge.textContent = 'Edit Cutout · ' + (dcBrushMode === 'erase' ? 'Erase' : 'Restore') + ' (' + dcBrushSize + 'px)';
+              }
             } else if (showingAi && dcHasManualEdits) {
               badge.textContent = (dcAiModelUsed === 'isnet_fp16' ? 'HD AI' : 'AI Cutout') + ' + Edited · ' + dcImgW + '×' + dcImgH;
             } else if (showingAi) {
@@ -33689,6 +33789,8 @@
             dcAiBaseAlpha = null;
             dcEditAlpha = null;
             dcEditUndoStack = [];
+            dcEditRedoStack = [];
+            dcLastMagicTap = null;
             dcTouchUpOpen = false;
             dcHasManualEdits = false;
             dcUseAiCutout = false;
@@ -33750,6 +33852,8 @@
           dcAiBaseAlpha = decoded.alpha;
           dcEditAlpha = null;
           dcEditUndoStack = [];
+          dcEditRedoStack = [];
+          dcLastMagicTap = null;
           dcHasManualEdits = false;
           dcUseAiCutout = true;
           dcAiBusy = false;
@@ -33875,6 +33979,8 @@
             dcUseAiCutout = true;
             dcEditAlpha = null;
             dcEditUndoStack = [];
+            dcEditRedoStack = [];
+            dcLastMagicTap = null;
             dcHasManualEdits = false;
             renderCutoutCanvas();
             detectDominantColorTag();
@@ -33950,12 +34056,38 @@
           }
         }
 
+        function getCanvasContentRect(cvs) {
+          if (!cvs || dcImgW <= 0 || dcImgH <= 0) return null;
+          var rect = cvs.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return null;
+          var imgAspect = dcImgW / dcImgH;
+          var boxAspect = rect.width / rect.height;
+          var drawW = rect.width;
+          var drawH = rect.height;
+          var offsetX = 0;
+          var offsetY = 0;
+          if (boxAspect > imgAspect + 0.001) {
+            drawH = rect.height;
+            drawW = drawH * imgAspect;
+            offsetX = (rect.width - drawW) * 0.5;
+          } else if (imgAspect > boxAspect + 0.001) {
+            drawW = rect.width;
+            drawH = drawW / imgAspect;
+            offsetY = (rect.height - drawH) * 0.5;
+          }
+          return {
+            left: rect.left + offsetX,
+            top: rect.top + offsetY,
+            width: drawW,
+            height: drawH
+          };
+        }
+
         function paintBrushStroke(p0, p1) {
           var cvs = getEl('dc-cutout-canvas');
-          if (!cvs || dcImgW <= 0 || dcImgH <= 0) return;
-          var rect = cvs.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return;
-          var scaleToImg = dcImgW / rect.width;
+          var crect = getCanvasContentRect(cvs);
+          if (!crect || crect.width <= 0 || crect.height <= 0) return;
+          var scaleToImg = dcImgW / crect.width;
           var radiusImg = Math.max(2, (dcBrushSize * 0.5) * scaleToImg);
           var dx = p1.x - p0.x;
           var dy = p1.y - p0.y;
@@ -33972,13 +34104,102 @@
 
         function clientToCanvasCoords(clientX, clientY) {
           var cvs = getEl('dc-cutout-canvas');
-          if (!cvs) return null;
-          var rect = cvs.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return null;
+          var crect = getCanvasContentRect(cvs);
+          if (!crect || crect.width <= 0 || crect.height <= 0) return null;
           return {
-            x: (clientX - rect.left) * (dcImgW / rect.width),
-            y: (clientY - rect.top) * (dcImgH / rect.height)
+            x: (clientX - crect.left) * (dcImgW / crect.width),
+            y: (clientY - crect.top) * (dcImgH / crect.height)
           };
+        }
+
+        function showMagicTapFeedback(clientX, clientY) {
+          var stage = getEl('dc-cutout-stage');
+          if (!stage) return;
+          var sRect = stage.getBoundingClientRect();
+          var ring = document.createElement('div');
+          ring.className = 'dc-magic-tap-ring';
+          ring.style.left = (clientX - sRect.left) + 'px';
+          ring.style.top = (clientY - sRect.top) + 'px';
+          stage.appendChild(ring);
+          requestAnimationFrame(function () { ring.classList.add('fade'); });
+          setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 280);
+        }
+
+        // Non-recursive (iterative typed-array queue) flood-fill to hollow out dark interior jacket linings / holes
+        function applyMagicInnerHoleFloodFill(startX, startY, tolerance, sourceAlpha) {
+          if (!dcOrigRgba || dcImgW <= 0 || dcImgH <= 0 || !sourceAlpha) return 0;
+          var sx = Math.floor(startX);
+          var sy = Math.floor(startY);
+          if (sx < 0 || sx >= dcImgW || sy < 0 || sy >= dcImgH) return 0;
+          var w = dcImgW;
+          var h = dcImgH;
+          var total = w * h;
+          var startIdx = sy * w + sx;
+          if (sourceAlpha[startIdx] < 16) return 0;
+
+          var useAi = dcUseAiCutout && !!dcAiRgba && !!dcAiBaseAlpha;
+          var getRgbOffset = function (p) {
+            return (useAi && dcAiBaseAlpha[p] > 20 && sourceAlpha[p] <= dcAiBaseAlpha[p]) ? dcAiRgba : dcOrigRgba;
+          };
+          var seedBuf = getRgbOffset(startIdx);
+          var sOff = startIdx * 4;
+          var sr = seedBuf[sOff];
+          var sg = seedBuf[sOff + 1];
+          var sb = seedBuf[sOff + 2];
+
+          // Redmean perceptual color distance threshold (tolerance 10..100 -> ~14.5..145 on 0..255 scale)
+          var tol = Math.max(10, Math.min(100, Number(tolerance) || 42));
+          var maxDistSq = Math.pow(tol * 1.45, 2);
+
+          var nextAlpha = new Uint8Array(sourceAlpha);
+          var visited = new Uint8Array(total);
+          var queue = new Int32Array(total);
+          var head = 0;
+          var tail = 0;
+          visited[startIdx] = 1;
+          queue[tail++] = startIdx;
+          var cleared = 0;
+
+          while (head < tail) {
+            var p = queue[head++];
+            nextAlpha[p] = 0;
+            cleared++;
+
+            var px = p % w;
+            var py = (p - px) / w;
+
+            // 4-connected neighbors prevent diagonal bleed across thin zippers/seams
+            for (var dir = 0; dir < 4; dir++) {
+              var nx = dir === 0 ? px - 1 : (dir === 1 ? px + 1 : px);
+              var ny = dir === 2 ? py - 1 : (dir === 3 ? py + 1 : py);
+              if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+              var np = ny * w + nx;
+              if (visited[np]) continue;
+              visited[np] = 1;
+              if (sourceAlpha[np] < 16) continue;
+
+              var buf = (useAi && dcAiBaseAlpha[np] > 20 && sourceAlpha[np] <= dcAiBaseAlpha[np]) ? dcAiRgba : dcOrigRgba;
+              var nOff = np * 4;
+              var nr = buf[nOff];
+              var ng = buf[nOff + 1];
+              var nb = buf[nOff + 2];
+              var rMean = (sr + nr) * 0.5;
+              var dr = nr - sr;
+              var dg = ng - sg;
+              var db = nb - sb;
+              var distSq = (((2 + rMean / 256) * dr * dr) + (4 * dg * dg) + ((2 + (255 - rMean) / 256) * db * db)) / 9;
+              if (distSq <= maxDistSq) {
+                queue[tail++] = np;
+              }
+            }
+          }
+
+          if (cleared > 0) {
+            dcEditAlpha = nextAlpha;
+            dcHasManualEdits = true;
+            renderCutoutCanvas();
+          }
+          return cleared;
         }
 
         function updateBrushCursorPosition(clientX, clientY, visible) {
@@ -33992,10 +34213,12 @@
           var sRect = stage.getBoundingClientRect();
           cursorEl.style.left = (clientX - sRect.left) + 'px';
           cursorEl.style.top = (clientY - sRect.top) + 'px';
-          cursorEl.style.width = dcBrushSize + 'px';
-          cursorEl.style.height = dcBrushSize + 'px';
+          var sz = dcBrushMode === 'magic' ? 18 : dcBrushSize;
+          cursorEl.style.width = sz + 'px';
+          cursorEl.style.height = sz + 'px';
           cursorEl.classList.toggle('erase', dcBrushMode === 'erase');
           cursorEl.classList.toggle('restore', dcBrushMode === 'restore');
+          cursorEl.classList.toggle('magic', dcBrushMode === 'magic');
           cursorEl.classList.remove('hidden');
         }
 
@@ -34031,12 +34254,32 @@
           try { window.parent.postMessage({ type: 'CLOSET_AI_CUTOUT_PING' }, '*'); } catch (_) {}
         }
 
+        function stopClosetCamera() {
+          if (dcCameraStream) {
+            try {
+              var tracks = dcCameraStream.getTracks ? dcCameraStream.getTracks() : [];
+              for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+            } catch (_) {}
+            dcCameraStream = null;
+          }
+          var vid = getEl('dc-camera-video');
+          if (vid) {
+            try { vid.pause(); } catch (_) {}
+            try { vid.srcObject = null; } catch (_) {}
+          }
+          if (dcCameraOpen) {
+            dcCameraOpen = false;
+            syncCutoutModeUi();
+          }
+        }
+
         function resetCutoutEditor() {
+          stopClosetCamera();
           dcEditingItemId = '';
           dcImgW = 0; dcImgH = 0;
           dcOrigRgba = null; dcOrigBaseAlpha = null; dcSourceBlob = null;
           dcAiRgba = null; dcAiBaseAlpha = null;
-          dcEditAlpha = null; dcEditUndoStack = [];
+          dcEditAlpha = null; dcEditUndoStack = []; dcEditRedoStack = []; dcLastMagicTap = null;
           dcTouchUpOpen = false; dcHasManualEdits = false;
           dcBrushPointerId = null; dcBrushLastPt = null;
           dcUseAiCutout = false; dcSourceHasAlpha = false;
@@ -34049,6 +34292,8 @@
           if (nameIn) nameIn.value = '';
           var fileIn = getEl('dc-file-input');
           if (fileIn) fileIn.value = '';
+          var camIn = getEl('dc-camera-input');
+          if (camIn) camIn.value = '';
           var note = getEl('dc-color-suggest-note');
           if (note) note.textContent = '';
           setHidden('dc-cutout-empty', false);
@@ -34531,6 +34776,8 @@
           if (dcOpen) {
             renderClosetCatalog();
             if (dcTab === 'studio') renderOutfitStudio();
+          } else {
+            stopClosetCamera();
           }
         });
 
@@ -34956,23 +35203,12 @@
           renderFreeArrangeBoard();
         });
 
-        // Photo Upload, Local AI Cutout & Touch-Up Brush bindings
-        function openClosetFilePicker() {
-          if (dcAiBusy) return;
-          var fi = getEl('dc-file-input');
-          if (fi) {
-            try { fi.value = ''; } catch (_) {}
-            fi.click();
-          }
-        }
-        onEl('dc-upload-photo-btn', 'click', openClosetFilePicker);
-        onEl('dc-cutout-empty', 'click', openClosetFilePicker);
-
-        onEl('dc-file-input', 'change', function (ev) {
-          var file = ev.target && ev.target.files && ev.target.files[0];
+        // Photo Upload, Live Camera Capture, Local AI Cutout & Touch-Up Brush bindings
+        function handleClosetPickedFile(file, fromCamera) {
           if (!file) return;
+          stopClosetCamera();
           var nameIn = getEl('dc-item-name-input');
-          if (nameIn && !nameIn.value.trim()) {
+          if (nameIn && !nameIn.value.trim() && !fromCamera) {
             nameIn.value = String(file.name || 'Garment').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 48);
           }
           var note = getEl('dc-color-suggest-note');
@@ -34986,6 +35222,139 @@
             fr.onerror = function () { if (note) note.textContent = 'Could not read that file.'; };
             fr.readAsDataURL(file);
           }
+        }
+
+        function openClosetFilePicker() {
+          if (dcAiBusy) return;
+          stopClosetCamera();
+          var fi = getEl('dc-file-input');
+          if (fi) {
+            try { fi.value = ''; } catch (_) {}
+            fi.click();
+          }
+        }
+
+        function openNativeClosetCameraInput() {
+          if (dcAiBusy) return;
+          stopClosetCamera();
+          var ci = getEl('dc-camera-input');
+          if (ci) {
+            try { ci.value = ''; } catch (_) {}
+            ci.click();
+          }
+        }
+
+        function startLiveClosetCamera(facing) {
+          if (dcAiBusy) return;
+          dcCameraFacing = facing === 'user' ? 'user' : 'environment';
+          if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+            openNativeClosetCameraInput();
+            return;
+          }
+          stopClosetCamera();
+          dcTouchUpOpen = false;
+          setAiErrorUi('');
+          var note = getEl('dc-color-suggest-note');
+          if (note) note.textContent = 'Starting camera...';
+
+          var attachStream = function (stream) {
+            dcCameraStream = stream;
+            dcCameraOpen = true;
+            var vid = getEl('dc-camera-video');
+            if (vid) {
+              vid.classList.toggle('mirrored', dcCameraFacing === 'user');
+              vid.srcObject = stream;
+              var p = vid.play && vid.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            }
+            if (note) note.textContent = 'Center the garment in the frame and tap Capture.';
+            syncCutoutModeUi();
+          };
+
+          var handleCameraError = function () {
+            stopClosetCamera();
+            if (note) note.textContent = 'Live viewfinder unavailable — opening device camera...';
+            openNativeClosetCameraInput();
+          };
+
+          navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: dcCameraFacing }, width: { ideal: 1280 }, height: { ideal: 1280 } },
+            audio: false
+          }).then(attachStream).catch(function () {
+            navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+              .then(attachStream)
+              .catch(handleCameraError);
+          });
+        }
+
+        function captureClosetCameraPhoto() {
+          var vid = getEl('dc-camera-video');
+          if (!vid || !vid.videoWidth || !vid.videoHeight) return;
+          var vw = vid.videoWidth;
+          var vh = vid.videoHeight;
+          var maxDim = 900;
+          var scale = Math.min(1, maxDim / Math.max(vw, vh));
+          var cw = Math.max(1, Math.round(vw * scale));
+          var ch = Math.max(1, Math.round(vh * scale));
+          var snap = document.createElement('canvas');
+          snap.width = cw;
+          snap.height = ch;
+          var sctx = snap.getContext('2d');
+          if (dcCameraFacing === 'user') {
+            sctx.translate(cw, 0);
+            sctx.scale(-1, 1);
+          }
+          sctx.drawImage(vid, 0, 0, cw, ch);
+          stopClosetCamera();
+          triggerHaptic('log');
+
+          var finishWithUrl = function (url, revoke, blob) {
+            var note = getEl('dc-color-suggest-note');
+            if (note) note.textContent = 'Photo captured! Tap AI Cutout or Save to Closet.';
+            loadImageIntoCutoutEditor(url, revoke, blob || null);
+          };
+
+          if (typeof snap.toBlob === 'function') {
+            snap.toBlob(function (blob) {
+              if (blob) {
+                try {
+                  finishWithUrl(URL.createObjectURL(blob), true, blob);
+                  return;
+                } catch (_) {}
+              }
+              finishWithUrl(snap.toDataURL('image/jpeg', 0.92), false, null);
+            }, 'image/jpeg', 0.92);
+          } else {
+            finishWithUrl(snap.toDataURL('image/jpeg', 0.92), false, null);
+          }
+        }
+
+        onEl('dc-upload-photo-btn', 'click', openClosetFilePicker);
+        onEl('dc-choose-gallery-btn', 'click', openClosetFilePicker);
+        onEl('dc-take-photo-btn', 'click', function () { startLiveClosetCamera(dcCameraFacing); });
+        onEl('dc-retake-photo-btn', 'click', function () { startLiveClosetCamera(dcCameraFacing); });
+        onEl('dc-camera-capture-btn', 'click', captureClosetCameraPhoto);
+        onEl('dc-camera-cancel-btn', 'click', function () {
+          stopClosetCamera();
+          var note = getEl('dc-color-suggest-note');
+          if (note) note.textContent = '';
+        });
+        onEl('dc-camera-flip-btn', 'click', function () {
+          startLiveClosetCamera(dcCameraFacing === 'environment' ? 'user' : 'environment');
+        });
+        onEl('dc-camera-native-btn', 'click', openNativeClosetCameraInput);
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden && dcCameraOpen) stopClosetCamera();
+        });
+
+        onEl('dc-file-input', 'change', function (ev) {
+          var file = ev.target && ev.target.files && ev.target.files[0];
+          handleClosetPickedFile(file, false);
+          try { ev.target.value = ''; } catch (_) {}
+        });
+        onEl('dc-camera-input', 'change', function (ev) {
+          var file = ev.target && ev.target.files && ev.target.files[0];
+          handleClosetPickedFile(file, true);
           try { ev.target.value = ''; } catch (_) {}
         });
 
@@ -34995,6 +35364,8 @@
           dcTouchUpOpen = false;
           dcEditAlpha = null;
           dcEditUndoStack = [];
+          dcEditRedoStack = [];
+          dcLastMagicTap = null;
           dcHasManualEdits = false;
           setAiErrorUi('');
           renderCutoutCanvas();
@@ -35047,11 +35418,19 @@
 
         onEl('dc-brush-erase-btn', 'click', function () {
           dcBrushMode = 'erase';
+          dcLastMagicTap = null;
           syncCutoutModeUi();
         });
 
         onEl('dc-brush-restore-btn', 'click', function () {
           dcBrushMode = 'restore';
+          dcLastMagicTap = null;
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-magic-btn', 'click', function () {
+          dcBrushMode = 'magic';
+          dcLastMagicTap = null;
           syncCutoutModeUi();
         });
 
@@ -35059,6 +35438,16 @@
           dcBrushSize = Math.max(6, Math.min(56, parseInt(this.value, 10) || 22));
           var valEl = getEl('dc-brush-size-val');
           if (valEl) valEl.textContent = dcBrushSize + 'px';
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-magic-tolerance', 'input', function () {
+          dcMagicTolerance = Math.max(10, Math.min(100, parseInt(this.value, 10) || 42));
+          var valEl = getEl('dc-magic-tolerance-val');
+          if (valEl) valEl.textContent = String(dcMagicTolerance);
+          if (dcBrushMode === 'magic' && dcLastMagicTap && dcLastMagicTap.baseAlpha) {
+            applyMagicInnerHoleFloodFill(dcLastMagicTap.x, dcLastMagicTap.y, dcMagicTolerance, dcLastMagicTap.baseAlpha);
+          }
           syncCutoutModeUi();
         });
 
@@ -35071,8 +35460,29 @@
 
         onEl('dc-brush-undo-btn', 'click', function () {
           if (dcEditUndoStack.length === 0) return;
+          dcLastMagicTap = null;
+          var cur = ensureEditAlphaBuffer();
+          if (cur) {
+            dcEditRedoStack.push(new Uint8Array(cur));
+            if (dcEditRedoStack.length > 25) dcEditRedoStack.shift();
+          }
           dcEditAlpha = dcEditUndoStack.pop();
           dcHasManualEdits = dcEditUndoStack.length > 0;
+          renderCutoutCanvas();
+          detectDominantColorTag();
+          syncCutoutModeUi();
+        });
+
+        onEl('dc-brush-redo-btn', 'click', function () {
+          if (dcEditRedoStack.length === 0) return;
+          dcLastMagicTap = null;
+          var cur = ensureEditAlphaBuffer();
+          if (cur) {
+            dcEditUndoStack.push(new Uint8Array(cur));
+            if (dcEditUndoStack.length > 25) dcEditUndoStack.shift();
+          }
+          dcEditAlpha = dcEditRedoStack.pop();
+          dcHasManualEdits = true;
           renderCutoutCanvas();
           detectDominantColorTag();
           syncCutoutModeUi();
@@ -35082,6 +35492,8 @@
           if (!dcOrigRgba) return;
           dcEditAlpha = null;
           dcEditUndoStack = [];
+          dcEditRedoStack = [];
+          dcLastMagicTap = null;
           dcHasManualEdits = false;
           renderCutoutCanvas();
           detectDominantColorTag();
@@ -35090,11 +35502,12 @@
 
         onEl('dc-brush-done-btn', 'click', function () {
           dcTouchUpOpen = false;
+          dcLastMagicTap = null;
           detectDominantColorTag();
           syncCutoutModeUi();
         });
 
-        // Edit Cutout Stage-Wide Pointer Painting (allows starting outside garment borders to sweep edges cleanly)
+        // Edit Cutout Stage-Wide Pointer Painting & Tap Inner Hole Magic Eraser
         var cutoutStageEl = getEl('dc-cutout-stage');
         if (cutoutStageEl) {
           cutoutStageEl.addEventListener('pointerdown', function (ev) {
@@ -35103,10 +35516,32 @@
             var pt = clientToCanvasCoords(ev.clientX, ev.clientY);
             if (!pt) return;
             var cur = ensureEditAlphaBuffer();
-            if (cur) {
-              dcEditUndoStack.push(new Uint8Array(cur));
-              if (dcEditUndoStack.length > 20) dcEditUndoStack.shift();
+            if (!cur) return;
+
+            if (dcBrushMode === 'magic') {
+              var sx = Math.floor(pt.x);
+              var sy = Math.floor(pt.y);
+              if (sx < 0 || sx >= dcImgW || sy < 0 || sy >= dcImgH) return;
+              if (cur[sy * dcImgW + sx] < 16) return;
+              var beforeSnapshot = new Uint8Array(cur);
+              var cleared = applyMagicInnerHoleFloodFill(sx, sy, dcMagicTolerance, beforeSnapshot);
+              if (cleared > 0) {
+                dcEditUndoStack.push(beforeSnapshot);
+                if (dcEditUndoStack.length > 25) dcEditUndoStack.shift();
+                dcEditRedoStack = [];
+                dcLastMagicTap = { x: sx, y: sy, baseAlpha: beforeSnapshot };
+                showMagicTapFeedback(ev.clientX, ev.clientY);
+                detectDominantColorTag();
+                syncCutoutModeUi();
+                triggerHaptic('switch');
+              }
+              return;
             }
+
+            dcLastMagicTap = null;
+            dcEditUndoStack.push(new Uint8Array(cur));
+            if (dcEditUndoStack.length > 25) dcEditUndoStack.shift();
+            dcEditRedoStack = [];
             dcBrushPointerId = ev.pointerId;
             dcBrushLastPt = pt;
             try { cutoutStageEl.setPointerCapture(ev.pointerId); } catch (_) {}
@@ -35117,6 +35552,7 @@
           cutoutStageEl.addEventListener('pointermove', function (ev) {
             if (!dcTouchUpOpen) return;
             updateBrushCursorPosition(ev.clientX, ev.clientY, true);
+            if (dcBrushMode === 'magic') return;
             if (dcBrushPointerId !== ev.pointerId || !dcBrushLastPt) return;
             ev.preventDefault();
             var pt = clientToCanvasCoords(ev.clientX, ev.clientY);
