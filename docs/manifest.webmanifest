@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "My Wellness App",
   "short_name": "Wellness",
-  "description": "Offline-first personal wellness tracker, focus timers, routines, and built-in retro arcade.",
+  "description": "Offline-first personal wellness tracker, focus timers, routines, Digital Closet, and built-in retro arcade.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -58,13 +58,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function fetchWithTimeout(request, init, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('network-timeout')), timeoutMs);
+    fetch(request, init)
+      .then((res) => {
+        clearTimeout(timer);
+        resolve(res);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  // Cache-first for local AI background-removal model chunks (~40MB isnet_quint8) so they download once and work offline
+
+  // Cache-first for local AI background-removal model + ONNX/WASM ESM chunks (~40MB isnet_quint8) so they work 100% offline after first run
   if (
     reqUrl.hostname === 'staticimgly.com' ||
-    (reqUrl.hostname === 'cdn.jsdelivr.net' && reqUrl.pathname.indexOf('background-removal') !== -1)
+    reqUrl.hostname === 'cdn.jsdelivr.net'
   ) {
     event.respondWith(
       caches.open('imgly-bg-removal-model-v1').then((cache) =>
@@ -81,9 +97,33 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  // Cache-first for Google Fonts stylesheets & font files so typography stays crisp offline
+  if (
+    reqUrl.hostname === 'fonts.googleapis.com' ||
+    reqUrl.hostname === 'fonts.gstatic.com'
+  ) {
+    event.respondWith(
+      caches.open('google-fonts-cache-v1').then((cache) =>
+        cache.match(event.request).then((hit) => {
+          if (hit) return hit;
+          return fetch(event.request)
+            .then((res) => {
+              if (res && (res.ok || res.type === 'opaque')) {
+                cache.put(event.request, res.clone());
+              }
+              return res;
+            })
+            .catch(() => new Response('', { status: 200 }));
+        })
+      )
+    );
+    return;
+  }
+
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Network-first with HTTP cache bypass for HTML, games & manifest so every GitHub Pages push updates globally on first open
+  // Network-first (with 4s timeout for lie-fi resilience) for HTML, games & manifest so pushes update fast online and never hang offline
   const isFreshDoc =
     event.request.mode === 'navigate' ||
     reqUrl.pathname.endsWith('.html') ||
@@ -92,7 +132,7 @@ self.addEventListener('fetch', (event) => {
 
   if (isFreshDoc) {
     event.respondWith(
-      fetch(event.request, { cache: 'reload' })
+      fetchWithTimeout(event.request, { cache: 'reload' }, 4000)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -108,7 +148,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(event.request, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {

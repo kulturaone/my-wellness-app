@@ -858,20 +858,248 @@
     .order-move-btn { width: 25px; height: 25px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--card-pill); color: var(--text-main); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .order-move-btn:disabled { opacity: 0.35; cursor: default; }
 
-    /* Meditation Block */
-    .meditation-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 10px; border-radius: 10px; background: var(--card-sub); border: 1px solid var(--border-main); text-align: center; }
-    .meditation-orb-wrap { position: relative; width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; }
-    .meditation-orb-ring { position: absolute; inset: 4px; border-radius: 50%; border: 1.5px dashed var(--border-strong); opacity: 0.7; }
-    .meditation-orb { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--emerald-accent), var(--emerald-text)); box-shadow: 0 0 22px rgba(16, 185, 129, 0.28); transform: scale(0.86); transition: transform 0.65s ease-in-out, opacity 0.4s ease; }
-    .meditation-phase-label { font-size: 12px; font-weight: 700; color: var(--emerald-text); letter-spacing: 0.03em; }
-    .meditation-clock { font-size: 26px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.1; }
-    .meditation-preset-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    /* Meditation Block (Compact v0.0.4) */
+    .meditation-stage { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--card-sub); border: 1px solid var(--border-main); text-align: left; }
+    .meditation-stage-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .meditation-orb-wrap { position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .meditation-orb-ring { position: absolute; inset: 2px; border-radius: 50%; border: 1.5px dashed var(--border-strong); opacity: 0.72; }
+    .meditation-orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--emerald-accent), var(--emerald-text)); box-shadow: 0 0 14px rgba(16, 185, 129, 0.3); transform: scale(0.84); transition: transform 0.65s ease-in-out, opacity 0.4s ease; }
+    .meditation-meta-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .meditation-phase-label { font-size: 11px; font-weight: 700; color: var(--emerald-text); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meditation-clock { font-size: 19px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.1; }
+    .meditation-preset-row { display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; }
     .meditation-preset-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
 
-    /* Fidget Accordion Block (Spinner + Tactile Switches + Bomb) */
+    /* Dr. Burger "I Forgot" & Scary Bone-Taking Popup */
+    .dr-burger-forgot-btn { border-color: rgba(225, 29, 72, 0.5) !important; color: #e11d48 !important; background: rgba(225, 29, 72, 0.08) !important; font-weight: 800 !important; flex: 0 1 auto; white-space: nowrap; }
+    .dr-burger-forgot-btn:hover { background: rgba(225, 29, 72, 0.16) !important; }
+    .dr-burger-bone-backdrop { background: radial-gradient(circle at 50% 40%, rgba(127, 29, 29, 0.88), rgba(4, 2, 4, 0.97)) !important; backdrop-filter: blur(6px); }
+    .dr-burger-bone-card {
+      background: linear-gradient(175deg, #160508 0%, #090204 65%, #1d060a 100%) !important;
+      border: 2px solid #ef4444 !important;
+      color: #fef2f2 !important;
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.45), 0 0 42px rgba(220, 38, 38, 0.55), 0 22px 54px rgba(0, 0, 0, 0.9) !important;
+      max-width: 390px !important;
+      overflow: hidden;
+      position: relative;
+    }
+    .dr-burger-bone-card.is-shaking { animation: drBurgerScareShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    @keyframes drBurgerScareShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      12% { transform: translate3d(-9px, -3px, 0) rotate(-1.6deg); }
+      26% { transform: translate3d(10px, 4px, 0) rotate(1.8deg); }
+      42% { transform: translate3d(-8px, 3px, 0) rotate(-1.4deg); }
+      58% { transform: translate3d(7px, -4px, 0) rotate(1.2deg); }
+      74% { transform: translate3d(-4px, 2px, 0) rotate(-0.7deg); }
+      88% { transform: translate3d(3px, -1px, 0) rotate(0.4deg); }
+    }
+    .dr-burger-bone-stage {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 16px 12px; border-radius: 12px;
+      background: radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.26), rgba(0, 0, 0, 0.72));
+      border: 1px solid rgba(239, 68, 68, 0.42); text-align: center;
+    }
+    .dr-burger-bone-icons { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 40px; line-height: 1; }
+    .dr-burger-bone-face { display: inline-block; filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.85)); animation: drBurgerLoom 1.2s ease-in-out infinite alternate; }
+    @keyframes drBurgerLoom {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.14) rotate(3deg); }
+    }
+    .dr-burger-bone-stolen-anim { display: inline-block; transition: transform 0.35s ease, opacity 0.35s ease; }
+    .dr-burger-bone-stolen-anim.is-snatched { transform: translateX(-22px) rotate(-38deg) scale(0.75); opacity: 0.32; }
+    .dr-burger-bone-banner {
+      font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #fca5a5; background: rgba(185, 28, 28, 0.36); border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 6px; padding: 3px 9px;
+    }
+    .dr-burger-bone-headline { font-size: 18px; font-weight: 900; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; }
+    .dr-burger-bone-copy { font-size: 12px; color: #fecaca; line-height: 1.45; }
+    .dr-burger-bone-meter {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(239, 68, 68, 0.3); font-size: 11px; color: #fca5a5;
+    }
+
+    /* Fidget Accordion Block (Spinner + Tactile Switches + Bubbles + Keycaps + Bomb + Joystick) */
     .fidget-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
     .fidget-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 12px; border-radius: 12px; background: var(--card-sub); border: 1px solid var(--border-main); user-select: none; }
     .fidget-svg-wrap { position: relative; width: 176px; height: 176px; border-radius: 999px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; transition: box-shadow 0.2s ease; }
+    .fidget-joystick-well {
+      position: relative; width: 168px; height: 168px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, var(--card-bg) 0%, var(--track-bg) 72%, var(--border-strong) 100%);
+      border: 2.5px solid var(--border-strong);
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.22), inset 0 -2px 6px rgba(255, 255, 255, 0.08), 0 2px 10px rgba(0, 0, 0, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+    }
+    .fidget-joystick-well:active { cursor: grabbing; }
+    .fidget-joystick-well.is-edge { border-color: var(--emerald-accent); box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.24), 0 0 0 2px var(--emerald-border), 0 0 18px rgba(16, 185, 129, 0.22); }
+    .fidget-joystick-gate-ring {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 1.5px dashed var(--border-strong); opacity: 0.65; pointer-events: none;
+    }
+    .fidget-joystick-notch {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border-strong); opacity: 0.65; pointer-events: none;
+      transition: background 110ms ease, transform 110ms ease, opacity 110ms ease;
+    }
+    .fidget-joystick-notch.active { background: var(--emerald-accent); opacity: 1; transform: scale(1.45); box-shadow: 0 0 8px var(--emerald-accent); }
+    .fidget-joystick-stem {
+      position: absolute; width: 32px; height: 32px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #475569, #0f172a);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65); pointer-events: none;
+    }
+    .fidget-joystick-knob {
+      position: relative; z-index: 2; width: 74px; height: 74px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #64748b 0%, #334155 46%, #0f172a 100%);
+      border: 2.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42), inset 0 2px 5px rgba(255, 255, 255, 0.22), inset 0 -5px 10px rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; will-change: transform;
+    }
+    .fidget-joystick-knob.is-l3 { filter: brightness(1.16); border-color: var(--emerald-accent); }
+    .fidget-joystick-cap-inner {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: radial-gradient(circle at 60% 65%, #334155 0%, #0f172a 78%);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; color: rgba(226, 232, 240, 0.55);
+    }
+    .fidget-joystick-feel-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+    .fidget-joystick-feel-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+
+    /* Ice Breaker Card & Physical Ice-Shatter Animation (v0.0.4) */
+    .ice-breaker-stage {
+      position: relative; overflow: hidden; border-radius: 14px; padding: 18px 15px 16px;
+      min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+      background:
+        linear-gradient(135deg, rgba(186, 230, 253, 0.24) 0%, rgba(125, 211, 252, 0.10) 48%, rgba(56, 189, 248, 0.22) 100%),
+        var(--card-sub);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -10px 24px rgba(14, 165, 233, 0.08);
+      transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+    }
+    .ice-breaker-stage::before {
+      content: ''; position: absolute; inset: -40% -20%; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 48%, transparent 56%);
+      transform: translateX(-18%) rotate(6deg); transition: transform 360ms ease;
+    }
+    .ice-breaker-stage:active { transform: scale(0.985); }
+    .ice-breaker-stage.is-cracking { animation: iceBlockJolt 290ms cubic-bezier(0.22, 1, 0.36, 1); border-color: #38bdf8; }
+    .ice-breaker-stage.is-cracking::before { transform: translateX(28%) rotate(6deg); }
+    @keyframes iceBlockJolt {
+      0% { transform: scale(1); }
+      25% { transform: scale(0.965) rotate(-0.9deg); }
+      55% { transform: scale(1.015) rotate(0.7deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .ice-crack-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;
+      opacity: 0; transition: opacity 280ms ease;
+    }
+    .ice-crack-svg.is-visible { opacity: 1; }
+    .ice-crack-svg.is-fading { opacity: 0.22; }
+    .ice-flash-ring {
+      position: absolute; width: 22px; height: 22px; border-radius: 50%; pointer-events: none; z-index: 3;
+      border: 2px solid rgba(224, 242, 254, 0.92); background: rgba(186, 230, 253, 0.35);
+      transform: translate(-50%, -50%) scale(0.3); opacity: 0;
+      animation: iceImpactRing 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes iceImpactRing {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(4.8); opacity: 0; }
+    }
+    .ice-shard {
+      position: absolute; pointer-events: none; z-index: 4;
+      background: linear-gradient(145deg, rgba(240, 249, 255, 0.96), rgba(125, 211, 252, 0.78) 55%, rgba(14, 165, 233, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+      will-change: transform, opacity;
+      animation: iceShardFly 580ms cubic-bezier(0.12, 0.85, 0.26, 1) forwards;
+    }
+    @keyframes iceShardFly {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+      72% { opacity: 0.9; }
+      100% { transform: translate3d(var(--sx, 36px), var(--sy, 42px), 0) rotate(var(--sr, 160deg)) scale(0.28); opacity: 0; }
+    }
+    .ice-breaker-kicker {
+      position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 10.5px; font-weight: 700; color: #0284c7; letter-spacing: 0.03em;
+    }
+    html.dark .ice-breaker-kicker { color: #7dd3fc; }
+    .ice-breaker-prompt {
+      position: relative; z-index: 1; font-size: 14.5px; font-weight: 700; line-height: 1.45;
+      color: var(--text-main); transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .ice-breaker-prompt.is-popping { animation: icePromptPop 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes icePromptPop {
+      0% { transform: translateY(5px) scale(0.97); opacity: 0.35; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .ice-vibe-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .ice-vibe-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+
+    /* Late-Night Trivia (2-Player Side-by-Side, 10 Rounds, Local-First) */
+    .lnt-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 440px; margin: 0 auto; }
+    .lnt-hud {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: var(--card-sub); border: 1px solid var(--border-main);
+    }
+    .lnt-player-box {
+      display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 9px;
+      border: 1.5px solid transparent; transition: border-color 160ms ease, background 160ms ease;
+    }
+    .lnt-player-box.is-turn { border-color: var(--emerald-accent); background: var(--emerald-bg); }
+    .lnt-player-name { font-size: 11px; font-weight: 700; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lnt-player-score { font-size: 19px; font-weight: 800; line-height: 1.1; color: var(--text-main); }
+    .lnt-round-center { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-muted); }
+    .lnt-turn-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 10px; background: var(--card-sub); border: 1px solid var(--border-strong);
+      font-size: 12px; font-weight: 700; color: var(--text-main);
+    }
+    .lnt-question-card {
+      display: flex; flex-direction: column; gap: 10px; padding: 15px 14px; border-radius: 14px;
+      background: var(--card-bg); border: 1px solid var(--border-main);
+    }
+    .lnt-q-kicker { font-size: 11px; font-weight: 700; color: var(--emerald-text); }
+    .lnt-q-text { font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--text-main); }
+    .lnt-q-quote {
+      padding: 10px 12px; border-radius: 10px; background: var(--card-sub); border: 1px dashed var(--border-strong);
+      font-size: 13px; line-height: 1.45; color: var(--text-main); font-style: italic;
+    }
+    .lnt-choices { display: flex; flex-direction: column; gap: 8px; }
+    .lnt-choice-btn {
+      width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px; text-align: left;
+      display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.35;
+      background: var(--card-sub); border: 1.5px solid var(--border-strong); color: var(--text-main);
+      cursor: pointer; transition: transform 120ms ease, border-color 140ms ease, background 140ms ease;
+    }
+    .lnt-choice-btn:active:not(:disabled) { transform: scale(0.985); }
+    .lnt-choice-btn:disabled { cursor: default; }
+    .lnt-choice-btn.is-correct { border-color: var(--emerald-accent); background: var(--emerald-bg); color: var(--emerald-text); }
+    .lnt-choice-btn.is-wrong { border-color: var(--rose-border); background: var(--rose-bg); color: var(--rose-text); }
+    .lnt-choice-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; background: var(--card-bg); border: 1px solid var(--border-strong);
+    }
+    .lnt-reveal-box {
+      padding: 11px 12px; border-radius: 10px; background: var(--card-sub); border: 1px solid var(--border-strong);
+      font-size: 12.5px; line-height: 1.45; color: var(--text-soft);
+    }
+    .lnt-mode-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .lnt-mode-btn {
+      width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; text-align: left;
+      background: var(--card-sub); border: 1.5px solid var(--border-strong); color: var(--text-main);
+      cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .lnt-mode-btn.active { border-color: var(--emerald-accent); background: var(--emerald-bg); }
+    @media (prefers-reduced-motion: reduce) {
+      .ice-breaker-stage.is-cracking, .ice-shard, .ice-flash-ring, .ice-breaker-prompt.is-popping { animation: none !important; }
+    }
     .fidget-svg-wrap:active { cursor: grabbing; }
     .fidget-svg-wrap.is-turbo { box-shadow: 0 0 0 2px var(--emerald-border), 0 0 26px rgba(16, 185, 129, 0.22); }
     #fidget-rotor-svg { display: block; overflow: visible; will-change: transform; transform-origin: 50% 50%; }
@@ -5343,6 +5571,7 @@
       </div>
       <div class="dr-burger-actions">
         <button type="button" id="dismiss-dr-burger-btn" class="btn-primary-sm">✓ Mark Taken</button>
+        <button type="button" id="forgot-dr-burger-btn" class="btn-secondary-sm dr-burger-forgot-btn" style="height:34px;">😬 I Forgot</button>
         <div class="dr-burger-snooze-group">
           <select id="dr-burger-snooze-mins" class="text-input" style="height:34px; font-size:11px; padding:0 6px; width:72px; flex-shrink:0;" aria-label="Dr. Burger snooze duration">
             <option value="15">15m</option>
@@ -6057,37 +6286,37 @@
         </div>
       </button>
 
-      <div id="meditation-submenu-body" class="submenu-body hidden" style="display:flex; flex-direction:column; gap:11px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Breathing Rhythm</span>
-          <select id="meditation-mode-select" class="text-input" style="height:28px; font-size:11px; padding:0 8px;">
-            <option value="box">Box Breathing (4-4-4-4)</option>
+      <div id="meditation-submenu-body" class="submenu-body hidden" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="meditation-stage">
+          <div class="meditation-stage-left">
+            <div class="meditation-orb-wrap">
+              <div class="meditation-orb-ring"></div>
+              <div id="meditation-orb" class="meditation-orb"></div>
+            </div>
+            <div class="meditation-meta-col">
+              <div id="meditation-clock" class="meditation-clock tabular">03:00</div>
+              <div id="meditation-phase-label" class="meditation-phase-label">Ready to breathe</div>
+            </div>
+          </div>
+          <select id="meditation-mode-select" class="text-input" style="height:28px; font-size:10.5px; padding:0 6px; max-width:146px; flex-shrink:0;" aria-label="Breathing rhythm">
+            <option value="box">Box (4-4-4-4)</option>
             <option value="calm">Calm 4-7-8</option>
             <option value="unwind">Unwind (4-2-6)</option>
-            <option value="quiet">Quiet Timer Only</option>
+            <option value="quiet">Quiet Timer</option>
           </select>
         </div>
 
-        <div class="meditation-stage">
-          <div class="meditation-orb-wrap">
-            <div class="meditation-orb-ring"></div>
-            <div id="meditation-orb" class="meditation-orb"></div>
-          </div>
-          <div id="meditation-phase-label" class="meditation-phase-label">Ready to breathe</div>
-          <div id="meditation-clock" class="meditation-clock tabular">03:00</div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
           <div class="meditation-preset-row">
-            <button type="button" class="btn-secondary-sm meditation-preset-btn" data-med-min="1" style="padding:4px 9px; font-size:11px;">1m</button>
-            <button type="button" class="btn-secondary-sm meditation-preset-btn active" data-med-min="3" style="padding:4px 9px; font-size:11px;">3m</button>
-            <button type="button" class="btn-secondary-sm meditation-preset-btn" data-med-min="5" style="padding:4px 9px; font-size:11px;">5m</button>
-            <button type="button" class="btn-secondary-sm meditation-preset-btn" data-med-min="10" style="padding:4px 9px; font-size:11px;">10m</button>
+            <button type="button" class="btn-secondary-sm meditation-preset-btn" data-med-min="1" style="padding:4px 8px; font-size:10.5px;">1m</button>
+            <button type="button" class="btn-secondary-sm meditation-preset-btn active" data-med-min="3" style="padding:4px 8px; font-size:10.5px;">3m</button>
+            <button type="button" class="btn-secondary-sm meditation-preset-btn" data-med-min="5" style="padding:4px 8px; font-size:10.5px;">5m</button>
+            <button type="button" class="btn-secondary-sm meditation-preset-btn" data-med-min="10" style="padding:4px 8px; font-size:10.5px;">10m</button>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" id="meditation-chime-btn" class="btn-secondary-sm" style="padding:5px 8px; font-size:11px;" title="Toggle inhale/exhale breath chimes">🔔</button>
-            <button type="button" id="meditation-reset-btn" class="btn-secondary-sm" style="padding:5px 10px; font-size:11px;">Reset</button>
-            <button type="button" id="meditation-toggle-btn" class="btn-primary-sm" style="padding:5px 14px; font-size:11.5px;">▶ Start</button>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <button type="button" id="meditation-chime-btn" class="btn-secondary-sm" style="padding:4px 8px; font-size:11px;" title="Toggle inhale/exhale breath chimes">🔔</button>
+            <button type="button" id="meditation-reset-btn" class="btn-secondary-sm" style="padding:4px 9px; font-size:10.5px;">Reset</button>
+            <button type="button" id="meditation-toggle-btn" class="btn-primary-sm" style="padding:4px 12px; font-size:11px;">▶ Start</button>
           </div>
         </div>
       </div>
@@ -6863,6 +7092,7 @@
       <div id="fidget-submenu-body" class="submenu-body hidden" style="display:flex; flex-direction:column; gap:11px;">
         <div class="fidget-tabs" role="tablist" aria-label="Fidget Tools">
           <button type="button" class="puzzle-mode-btn active" data-fidget-tab="spinner">🌀 Spinner</button>
+          <button type="button" class="puzzle-mode-btn" data-fidget-tab="joystick">🕹️ Joystick</button>
           <button type="button" class="puzzle-mode-btn" data-fidget-tab="switches">🎛️ Switches</button>
           <button type="button" class="puzzle-mode-btn" data-fidget-tab="bubbles">🫧 Bubbles</button>
           <button type="button" class="puzzle-mode-btn" data-fidget-tab="keyboard">⌨️ Keycaps</button>
@@ -7050,6 +7280,41 @@
             <div id="bomb-status-caption" style="font-size:11px; color:var(--text-muted); text-align:center;">Rare boom locks tapping briefly (resets 12am)</div>
           </div>
         </div>
+
+        <!-- TAB 6: ANALOG JOYSTICK FIDGET -->
+        <div id="fidget-panel-joystick" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="metric-label">Analog Thumbstick</span>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span id="joystick-dir-pill" class="pill mono" style="padding:2px 7px; font-size:10px;">CENTER</span>
+              <span id="joystick-moves-pill" class="pill tabular" style="padding:2px 8px; font-size:10px;">0 flicks</span>
+            </div>
+          </div>
+          <div class="fidget-stage">
+            <div id="fidget-joystick-well" class="fidget-joystick-well" role="slider" tabindex="0" aria-label="Drag thumbstick around 360 degree gate or tap center for L3 click" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+              <div class="fidget-joystick-gate-ring"></div>
+              <span class="fidget-joystick-notch" data-joy-notch="0" style="top:6px; left:50%; margin-left:-3px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="1" style="top:23px; right:23px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="2" style="top:50%; right:6px; margin-top:-3px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="3" style="bottom:23px; right:23px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="4" style="bottom:6px; left:50%; margin-left:-3px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="5" style="bottom:23px; left:23px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="6" style="top:50%; left:6px; margin-top:-3px;"></span>
+              <span class="fidget-joystick-notch" data-joy-notch="7" style="top:23px; left:23px;"></span>
+              <div id="fidget-joystick-stem" class="fidget-joystick-stem"></div>
+              <div id="fidget-joystick-knob" class="fidget-joystick-knob">
+                <div class="fidget-joystick-cap-inner">L3</div>
+              </div>
+            </div>
+            <div class="fidget-joystick-feel-row">
+              <button type="button" class="btn-secondary-sm fidget-joystick-feel-btn active" data-joy-feel="snappy" style="padding:3px 9px; font-size:10.5px;">Snappy</button>
+              <button type="button" class="btn-secondary-sm fidget-joystick-feel-btn" data-joy-feel="silky" style="padding:3px 9px; font-size:10.5px;">Silky</button>
+              <button type="button" class="btn-secondary-sm fidget-joystick-feel-btn" data-joy-feel="clicky" style="padding:3px 9px; font-size:10.5px;">Clicky Gate</button>
+              <button type="button" id="fidget-joystick-l3-btn" class="btn-primary-sm" style="padding:3px 10px; font-size:10.5px;">⬇ L3 Click</button>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); text-align:center;">Swirl along the 8-way gate, let go to snap back, or tap center for L3</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -7064,6 +7329,61 @@
         </div>
       </button>
       <div id="standalone-puzzle-body" class="submenu-body hidden"></div>
+    </section>
+
+    <!-- 11A-1. ICE BREAKER BLOCK (WEIRD FUNNY ICE BREAKERS WITH PHYSICAL ICE-SHATTER ANIMATION) -->
+    <section id="ice-breaker-section" class="card" style="overflow:hidden;" data-block-id="iceBreaker">
+      <button type="button" id="toggle-ice-breaker-btn" class="submenu-header" aria-expanded="false">
+        <div class="submenu-left">
+          <span class="submenu-title">🧊 Ice Breaker</span>
+          <span id="ice-breaker-count-meta" style="font-size:10.5px; color:var(--text-muted); font-weight:600;" class="tabular">0 cracked</span>
+        </div>
+        <div class="submenu-right">
+          <span class="chevron-box">
+            <svg id="ice-breaker-chevron" class="chevron-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 9l-7 7-7-7" /></svg>
+          </span>
+        </div>
+      </button>
+      <div id="ice-breaker-body" class="submenu-body hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="ice-vibe-row" role="group" aria-label="Ice breaker vibe filter">
+          <button type="button" class="btn-secondary-sm ice-vibe-btn active" data-ice-vibe="all" style="padding:4px 9px; font-size:10.5px;">All</button>
+          <button type="button" class="btn-secondary-sm ice-vibe-btn" data-ice-vibe="weird" style="padding:4px 9px; font-size:10.5px;">Weird</button>
+          <button type="button" class="btn-secondary-sm ice-vibe-btn" data-ice-vibe="unhinged" style="padding:4px 9px; font-size:10.5px;">Unhinged</button>
+          <button type="button" class="btn-secondary-sm ice-vibe-btn" data-ice-vibe="deep" style="padding:4px 9px; font-size:10.5px;">Late-Night</button>
+        </div>
+        <div id="ice-breaker-stage" class="ice-breaker-stage" role="button" tabindex="0" aria-label="Tap ice block to shatter and reveal a new weird ice breaker">
+          <svg id="ice-crack-svg" class="ice-crack-svg" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M160 74 L128 54 L94 62 L52 34" />
+              <path d="M160 74 L198 48 L244 58 L286 22" />
+              <path d="M160 74 L178 106 L224 126 L268 142" />
+              <path d="M160 74 L124 98 L76 116 L28 134" />
+              <path d="M128 54 L118 22" />
+              <path d="M198 48 L216 14" />
+              <path d="M178 106 L154 140" />
+              <path d="M94 62 L68 86" />
+            </g>
+            <g stroke="#38bdf8" stroke-width="1" fill="none" opacity="0.85">
+              <path d="M160 74 L144 36 L154 8" />
+              <path d="M160 74 L234 84 L304 96" />
+              <path d="M124 98 L108 138" />
+            </g>
+          </svg>
+          <div class="ice-breaker-kicker">
+            <span id="ice-breaker-vibe-label">Tap the ice to shatter</span>
+            <span id="ice-breaker-index-label" class="mono">1 / 44</span>
+          </div>
+          <div id="ice-breaker-prompt" class="ice-breaker-prompt">If a raccoon handed you a crumpled business card in a parking lot, what job title would make you actually call him?</div>
+          <div style="position:relative; z-index:1; font-size:10.5px; color:var(--text-muted);">Tap anywhere on the ice block to crack open a fresh one</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="ice-breaker-copy-btn" class="btn-secondary-sm" style="padding:6px 11px; font-size:11px;">📋 Copy Prompt</button>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" id="ice-breaker-trivia-link-btn" class="btn-secondary-sm" style="padding:6px 10px; font-size:11px;">🌙 Late-Night Trivia</button>
+            <button type="button" id="ice-breaker-crack-btn" class="btn-primary-sm" style="padding:6px 13px; font-size:11.5px;">🧊 Break Ice</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 11A-2. MAD LIBS BLOCK (UNDER GAMES) -->
@@ -7452,8 +7772,8 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 id="goals-modal-title" class="modal-title">Goals &amp; Taper Settings</h2>
-          <p id="goals-modal-sub" class="modal-sub">Adjust limits, toggle visible blocks, or export backup</p>
+          <h2 id="goals-modal-title" class="modal-title">Goals &amp; Settings</h2>
+          <p id="goals-modal-sub" class="modal-sub">v0.0.4 &middot; Limits, layout, haptics, popups &amp; backups</p>
         </div>
         <button type="button" id="close-goals-btn" class="icon-btn">×</button>
       </div>
@@ -7601,10 +7921,10 @@
           </div>
         </details>
 
-        <!-- 2. THEME, BACKGROUND & BLOCK COLORS -->
+        <!-- 2. THEME, BACKGROUND & HAPTICS -->
         <details class="goals-acc">
           <summary class="goals-acc-summary">
-            <span>Theme, Background &amp; Block Colors</span>
+            <span>Theme, Colors &amp; Vibration</span>
             <span class="goals-acc-right">
               <span id="goals-acc-theme-meta" class="goals-acc-meta">Emerald</span>
               <span class="goals-acc-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 9l-7 7-7-7" /></svg></span>
@@ -7690,6 +8010,20 @@
 
             <div style="display:flex; justify-content:flex-end;">
               <button type="button" id="reset-theme-colors-btn" class="btn-secondary-sm" style="padding:4px 10px; font-size:11px;">Reset Background &amp; Block Colors</button>
+            </div>
+
+            <div class="settings-box" style="gap:7px; margin-top:4px; border-color:var(--emerald-border);">
+              <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;">
+                <span style="display:flex; flex-direction:column; gap:2px;">
+                  <span style="font-size:12px; font-weight:800; color:var(--text-main);">📳 Vibration &amp; Tactile Haptics</span>
+                  <span style="font-size:10.5px; color:var(--text-muted); line-height:1.35;">Feel crisp buzzes on fidgets, joystick detents, meditation shifts, logs &amp; Dr. Burger alerts (Android &amp; iOS Safari 18+).</span>
+                </span>
+                <input type="checkbox" id="haptics-enabled-toggle" checked style="width:18px; height:18px; accent-color:var(--emerald-accent); cursor:pointer; flex-shrink:0;" />
+              </label>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span id="haptics-status-note" style="font-size:10.5px; color:var(--text-muted);">Ready on supported phones</span>
+                <button type="button" id="test-haptics-btn" class="btn-secondary-sm" style="padding:4px 10px; font-size:10.5px;">⚡ Test Buzz</button>
+              </div>
             </div>
           </div>
         </details>
@@ -7796,7 +8130,7 @@
           <summary class="goals-acc-summary">
             <span>Visible App Blocks &amp; Order</span>
             <span class="goals-acc-right">
-              <span id="goals-acc-blocks-meta" class="goals-acc-meta">20/20 shown</span>
+              <span id="goals-acc-blocks-meta" class="goals-acc-meta">Blocks</span>
               <span class="goals-acc-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 9l-7 7-7-7" /></svg></span>
             </span>
           </summary>
@@ -7836,7 +8170,7 @@
                 <span id="dr-burger-schedule-status" style="font-size:10.5px; color:var(--text-muted);">Custom times</span>
               </div>
               <div style="font-size:11px; color:var(--text-muted); line-height:1.4;">
-                Choose the exact time(s) you want Dr. Burger to remind you each day, or start a one-off countdown timer right now.
+                Choose daily reminder time(s) or start a one-off timer. Tap <em>I Forgot</em> on Dr. Burger's reminder at your own skeletal risk.
               </div>
               <div id="dr-burger-times-list" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -7850,6 +8184,10 @@
                   <span style="font-size:11px; color:var(--text-muted);">min</span>
                   <button type="button" id="dr-burger-start-timer-btn" class="btn-primary-sm" style="height:32px; padding:0 12px; font-size:11px; flex:1; min-width:96px; justify-content:center;">Start Timer</button>
                 </div>
+              </div>
+              <div style="border-top:1px dashed var(--border-main); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span id="dr-burger-bones-pill" style="font-size:10.5px; font-weight:700; color:var(--rose-text);">🦴 Skeleton: 206 / 206 bones intact</span>
+                <button type="button" id="dr-burger-test-popup-btn" class="btn-secondary-sm dr-burger-forgot-btn" style="padding:4px 9px; font-size:10.5px;">😬 Test "I Forgot" Scare</button>
               </div>
             </div>
 
@@ -7869,30 +8207,40 @@
           <summary class="goals-acc-summary">
             <span>About My Wellness App</span>
             <span class="goals-acc-right">
-              <span class="goals-acc-meta">100% Free • Local-First</span>
+              <span class="goals-acc-meta">v0.0.4 • Local-First</span>
               <span class="goals-acc-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 9l-7 7-7-7" /></svg></span>
             </span>
           </summary>
           <div class="goals-acc-body">
             <p style="font-size:11.5px; line-height:1.5; color:var(--text-soft);">
-              My Wellness App is a personal, customizable wellness dashboard built around what wellness means to you—tracking calories, nicotine/smoking/drinking tapers, caffeine, mood check-ins, meditation, focus timers, self-care routines, your Digital Closet &amp; Outfit Studio, daily ideas, notes, hourly quotes &amp; assurances, and playful mini-tools.
+              <strong>My Wellness App (v0.0.4)</strong> is your customizable, offline-ready personal dashboard—bringing your Live Ecosystem Scene &amp; Theme Song to the top of Daily Flow alongside taper &amp; habit trackers, compact Guided Meditation, Dr. Burger medication reminders, Digital Closet &amp; Outfit Studio, tactile Fidget Tools (now with an 8-way Analog Joystick), Notes, Beat Lab, and hidden arcade curiosities.
             </p>
+            <div class="settings-box" style="gap:5px; font-size:11px; line-height:1.45; color:var(--text-soft);">
+              <div style="font-size:11.5px; font-weight:800; color:var(--text-main);">✨ What's New in v0.0.4</div>
+              <div>• <strong>Daily Flow Top Row:</strong> Live Ecosystem Scene &amp; Today's Theme Song now sit right at the top of Daily Flow.</div>
+              <div>• <strong>Compact Meditation:</strong> Slimmer breathing orb and single-row controls so meditation fits neatly without taking over your screen.</div>
+              <div>• <strong>Web Vibration &amp; Haptics:</strong> Bridged top-level vibration + iOS Safari haptic fallback, with a toggle &amp; Test Buzz right inside Goals.</div>
+              <div>• <strong>Analog Joystick Fidget:</strong> 360&deg; thumbstick with 8-way gate detents, spring snap-back, feel modes, and L3 click.</div>
+              <div>• <strong>Dr. Burger "I Forgot":</strong> Confess a missed dose at your own peril—Dr. Burger will show up to claim a bone until you take it.</div>
+              <div>• <strong>Late-Night Trivia &amp; Ice Breaker:</strong> 2-player 10-round side-by-side trivia (weird multiple choice + local Truth/Lie/Memory from your own notes &amp; quotes) plus a shatter-animated weird Ice Breaker card.</div>
+              <div>• <strong>Digital Closet Studio:</strong> Direct camera capture, local on-device AI cutout (<code>isnet_quint8</code>), Tap Inner Hole hollowing, brush restore, and pinch-to-resize free outfit grids.</div>
+            </div>
             <p style="font-size:11.5px; line-height:1.5; color:var(--text-main); font-weight:600;">
-              100% Free &amp; Strictly Local-First: There is no cloud account, no data center, no paid API key, and no online data collection whatsoever. Every log, garment photo, outfit, goal, note, and custom setting stays stored privately right on your own device.
+              100% Free &amp; Strictly Local-First: No cloud account, no servers, no API keys, and zero tracking. Every log, photo, outfit, note, and setting stays privately on your device.
             </p>
             <div class="about-perm-list">
               <div style="font-size:11.5px; font-weight:800; color:var(--text-main);">🔐 Device Permissions, Local AI &amp; Privacy</div>
-              <div>🧥 <strong>Digital Closet Local AI Cutout:</strong> 100% free with zero API keys and zero cloud uploads. The first time you tap <em>AI Cutout (Local)</em>, your browser downloads a compact ~40MB quantized AI model (<code>isnet_quint8</code>) directly into your browser cache. After that one-time download, background removal runs completely locally and offline right on your device—your photos never leave your device and are saved in on-device IndexedDB (<code>heavy_vault</code>).</div>
-              <div>🎙️ <strong>Microphone:</strong> Only requested when you press Record in <em>Notes → Voice Notes</em>. Audio clips are saved strictly on your own device (IndexedDB) and are never sent anywhere.</div>
-              <div>🔔 <strong>Notifications:</strong> Optional local alerts for your custom <em>Dr. Burger</em> timers, active <em>Focus Timers</em>, daily check-ins, and your <em>Companion</em>. You can turn them off anytime in device settings.</div>
-              <div>🖼️ <strong>Audio, Photos &amp; Files:</strong> Only used when you upload garments to your <em>Digital Closet</em>, load a local song into the <em>Retro MP3 Player</em>, convert an image in the <em>ASCII Banner Converter</em>, or import/export local <em>.json</em> backups &amp; <em>.ics</em> calendar files.</div>
-              <div>📱 <strong>Motion Sensors &amp; Vibration:</strong> Optional shake-to-unscramble for <em>Future Letters</em> and light tap feedback on supported Android devices. Zero background tracking.</div>
+              <div>📸 <strong>Camera, Photos &amp; Local AI Cutout:</strong> Snap clothes directly or upload from Photos. Tapping <em>AI Cutout (Local)</em> downloads a one-time ~40MB quantized model (<code>isnet_quint8</code>) to your browser cache, then removes backgrounds completely offline—images save only to local IndexedDB (<code>heavy_vault</code>).</div>
+              <div>📳 <strong>Vibration &amp; Motion Sensors:</strong> Tactile tap feedback on Android &amp; iOS Safari 18+ (toggleable in <em>Theme, Colors &amp; Vibration</em>) plus optional shake-to-unscramble for <em>Future Letters</em>.</div>
+              <div>🎙️ <strong>Microphone:</strong> Only requested when recording in <em>Notes → Voice Notes</em>. Audio stays strictly on your device.</div>
+              <div>🔔 <strong>Notifications &amp; Files:</strong> Optional local alerts for <em>Dr. Burger</em>, <em>Focus Timers</em>, and check-ins; local file picker for MP3s, ASCII art, and <em>.json</em> / <em>.ics</em> exports.</div>
+              <div>🕹️ <strong>Secret Menu:</strong> Triple-tap the top-left app logo to unlock hidden curiosities including the Dead Internet simulation &amp; retro arcade.</div>
             </div>
             <div class="about-privacy-badges">
-              <span class="about-badge">✓ 100% Free Forever</span>
+              <span class="about-badge">✓ v0.0.4 Local-First</span>
               <span class="about-badge">✓ Zero Cloud Uploads</span>
-              <span class="about-badge">✓ On-Device Local AI</span>
-              <span class="about-badge">✓ Self-Hosted On Device</span>
+              <span class="about-badge">✓ On-Device AI Cutout</span>
+              <span class="about-badge">✓ 100% Free Forever</span>
             </div>
           </div>
         </details>
@@ -8086,6 +8434,31 @@
       </div>
       <div class="modal-footer" style="justify-content:flex-end;">
         <button type="button" id="ics-export-done-btn" class="btn-secondary-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL B1d: DR. BURGER SCARY BONE EXTRACTION POPUP (v0.0.4) -->
+  <div id="dr-burger-bone-modal" class="modal-backdrop dr-burger-bone-backdrop hidden" style="z-index:99998;" role="alertdialog" aria-modal="true" aria-labelledby="dr-burger-bone-title">
+    <div id="dr-burger-bone-card" class="modal-card dr-burger-bone-card">
+      <div class="dr-burger-bone-stage">
+        <div id="dr-burger-bone-banner" class="dr-burger-bone-banner">⚠️ NON-COMPLIANCE DETECTED</div>
+        <div class="dr-burger-bone-icons" aria-hidden="true">
+          <span class="dr-burger-bone-face">🍔</span>
+          <span id="dr-burger-bone-saw" style="font-size:30px;">🪚</span>
+          <span id="dr-burger-bone-icon" class="dr-burger-bone-stolen-anim">🦴</span>
+        </div>
+        <h2 id="dr-burger-bone-title" class="dr-burger-bone-headline">DR. BURGER IS APPROACHING...</h2>
+        <p id="dr-burger-bone-copy" class="dr-burger-bone-copy">You forgot your medicine. Hold still.</p>
+      </div>
+      <div class="dr-burger-bone-meter">
+        <span>🦴 Skeleton Integrity</span>
+        <strong id="dr-burger-bone-count" class="mono" style="color:#ffffff;">205 / 206 bones left</strong>
+      </div>
+      <div id="dr-burger-bone-receipt" style="font-size:10.5px; color:#fca5a5; text-align:center; font-style:italic; min-height:15px;"></div>
+      <div style="display:flex; flex-direction:column; gap:7px; margin-top:2px;">
+        <button type="button" id="dr-burger-bone-take-btn" class="btn-primary-sm" style="width:100%; justify-content:center; padding:9px 12px; background:#dc2626; border-color:#ef4444; color:#ffffff; font-weight:800;">💊 I'll Take It Now (Give Bone Back)</button>
+        <button type="button" id="dr-burger-bone-dismiss-btn" class="btn-secondary-sm" style="width:100%; justify-content:center; padding:8px 12px; background:rgba(255,255,255,0.06); border-color:rgba(248,113,113,0.4); color:#fecaca;">☠️ Accept My Boneless Fate</button>
       </div>
     </div>
   </div>
@@ -8976,6 +9349,9 @@
       ];
 
       var APP_BLOCKS_CONFIG = [
+        // 0. Daily Flow Top Row (v0.0.4: Echo System & Theme Song pinned at top)
+        { id: 'ambientEcosystem', label: 'Live Ecosystem Scene', cat: 'fun' },
+        { id: 'themeSong', label: "Today's Theme Song & Cover Art", cat: 'fun' },
         // 1. Core Health & Medications (Highest Priority)
         { id: 'medTaper', label: 'Medications & Dr. Burger Schedule', cat: 'wellness' },
         { id: 'wellnessCheckIn', label: 'Wellness Check-In', cat: 'wellness' },
@@ -9000,18 +9376,17 @@
         { id: 'quotesHub', label: 'Quotes & Assurances', cat: 'wellness' },
         { id: 'futureLetter', label: 'Letter to Future You', cat: 'tools' },
         // 5. Practical & Creative Extras (Grouped Together)
-        { id: 'themeSong', label: "Today's Theme Song & Cover Art", cat: 'fun' },
         { id: 'retroMp3', label: "Pocket MP3 '04 (Lo-Fi Local Player)", cat: 'fun' },
         { id: 'sequencer', label: 'Beat Lab & Chord Studio', cat: 'tools' },
         { id: 'asciiBanner', label: 'Pixel / ASCII Art Banner', cat: 'tools' },
         // 6. Games & Daily Spark
-        { id: 'puzzle', label: 'Games Arcade', cat: 'fun' },
+        { id: 'puzzle', label: 'Games Arcade (incl. Late-Night Trivia)', cat: 'fun' },
+        { id: 'iceBreaker', label: 'Ice Breaker (Weird Prompts)', cat: 'fun' },
         { id: 'dailyIdea', label: 'Idea of the Day', cat: 'fun' },
         { id: 'wordOfDay', label: 'Word of the Day', cat: 'fun' },
         // 7. Silly & Playful (Bottom)
         { id: 'petCompanion', label: 'Emotive Pet Companion', cat: 'fun' },
-        { id: 'ambientEcosystem', label: 'Live Ecosystem Scene', cat: 'fun' },
-        { id: 'fidgetTools', label: 'Fidget Tools & Bomb Clicker', cat: 'fun' },
+        { id: 'fidgetTools', label: 'Fidget Tools, Joystick & Bomb', cat: 'fun' },
         { id: 'robAssistant', label: 'Rob (Non-Intelligence Assistant)', cat: 'fun' },
         { id: 'complaintDept', label: 'Complaint Department', cat: 'fun' },
         { id: 'madLibs', label: 'Mad Libs', cat: 'fun' },
@@ -9019,17 +9394,18 @@
       ];
 
       var DAILY_VIEW_GROUPS = {
-        daily: { medTaper: true, wellnessCheckIn: true, selfCare: true, caloriesBlock: true, caffeineTracker: true, nicotineBlock: true, smokeVapeTaper: true, drinkingTaper: true, weedBlock: true, routineTimers: true, activityLog: true },
+        daily: { ambientEcosystem: true, themeSong: true, medTaper: true, wellnessCheckIn: true, selfCare: true, caloriesBlock: true, caffeineTracker: true, nicotineBlock: true, smokeVapeTaper: true, drinkingTaper: true, weedBlock: true, routineTimers: true, activityLog: true },
         trackers: { medTaper: true, caloriesBlock: true, caffeineTracker: true, nicotineBlock: true, smokeVapeTaper: true, drinkingTaper: true, weedBlock: true, activityLog: true },
         planning: { routineTimers: true, weeklyPlanner: true, notes: true, groceryList: true, digitalCloset: true, selfCare: true, futureLetter: true },
         mind: { wellnessCheckIn: true, meditation: true, ambientMixer: true, quotesHub: true, themeSong: true, retroMp3: true, futureLetter: true },
-        studio: { digitalCloset: true, themeSong: true, retroMp3: true, sequencer: true, asciiBanner: true, puzzle: true, dailyIdea: true, quotesHub: true, wordOfDay: true, petCompanion: true, ambientEcosystem: true, fidgetTools: true, robAssistant: true, complaintDept: true, madLibs: true, shapeOfDay: true }
+        studio: { digitalCloset: true, themeSong: true, retroMp3: true, sequencer: true, asciiBanner: true, puzzle: true, iceBreaker: true, dailyIdea: true, quotesHub: true, wordOfDay: true, petCompanion: true, ambientEcosystem: true, fidgetTools: true, robAssistant: true, complaintDept: true, madLibs: true, shapeOfDay: true }
       };
       var activeDailyViewFilter = 'daily';
       var FOCUS_RESET_48H_MS = 48 * 60 * 60 * 1000;
       var QUIET_POPUPS_3D_MS = 3 * 24 * 60 * 60 * 1000;
       var ESSENTIAL_QUIET_POPUPS = { drBurger: true };
       var CORE_DAILY_FALLBACK_BLOCKS = {
+        ambientEcosystem: true, themeSong: true,
         wellnessCheckIn: true, routineTimers: true, selfCare: true, activityLog: true,
         caloriesBlock: true, caffeineTracker: true, nicotineBlock: true,
         smokeVapeTaper: true, drinkingTaper: true, weedBlock: true, medTaper: true
@@ -9824,6 +10200,10 @@
               var medIdx = out.indexOf('meditation');
               if (medIdx >= 0) out.splice(medIdx + 1, 0, cid);
               else out.push(cid);
+            } else if (cid === 'iceBreaker') {
+              var puzIdx = out.indexOf('puzzle');
+              if (puzIdx >= 0) out.splice(puzIdx + 1, 0, cid);
+              else out.push(cid);
             } else {
               out.push(cid);
             }
@@ -9920,6 +10300,13 @@
           fidgetBestRpm: 0,
           fidgetColor: 'chrome',
           fidgetSwitchFlips: 0,
+          fidgetJoystickMoves: 0,
+          fidgetJoystickFeel: 'snappy',
+          iceBreakerCracks: 0,
+          lateNightTriviaPlayed: 0,
+          hapticsEnabled: true,
+          drBurgerBonesTaken: 0,
+          drBurgerTakenBonesList: [],
           meditationSessionsByDate: {},
           meditationChimeOn: true,
           lastQuestionnaireAt: 0,
@@ -9934,6 +10321,7 @@
           visibleBlocks: createDefaultVisibleBlocks(),
           blockOrder: createDefaultBlockOrder(),
           blockOrderV8ImportantToSillyApplied: true,
+          blockOrderV004DailyFlowApplied: true,
           blockLastTouched: {},
           declutter48hActive: true,
           quietPopupsUntil: Date.now() + QUIET_POPUPS_3D_MS,
@@ -10279,6 +10667,13 @@
           m.fidgetBestRpm = Math.max(0, Math.floor(safeNum(p.fidgetBestRpm, 0)));
           m.fidgetColor = typeof p.fidgetColor === 'string' ? p.fidgetColor : 'chrome';
           m.fidgetSwitchFlips = Math.max(0, Math.floor(safeNum(p.fidgetSwitchFlips, 0)));
+          m.fidgetJoystickMoves = Math.max(0, Math.floor(safeNum(p.fidgetJoystickMoves, 0)));
+          m.fidgetJoystickFeel = (p.fidgetJoystickFeel === 'silky' || p.fidgetJoystickFeel === 'clicky') ? p.fidgetJoystickFeel : 'snappy';
+          m.iceBreakerCracks = Math.max(0, Math.floor(safeNum(p.iceBreakerCracks, 0)));
+          m.lateNightTriviaPlayed = Math.max(0, Math.floor(safeNum(p.lateNightTriviaPlayed, 0)));
+          m.hapticsEnabled = p.hapticsEnabled !== false;
+          m.drBurgerBonesTaken = Math.max(0, Math.min(206, Math.floor(safeNum(p.drBurgerBonesTaken, 0))));
+          m.drBurgerTakenBonesList = Array.isArray(p.drBurgerTakenBonesList) ? p.drBurgerTakenBonesList.filter(function (x) { return typeof x === 'string'; }).slice(-24) : [];
           m.meditationSessionsByDate = (p.meditationSessionsByDate && typeof p.meditationSessionsByDate === 'object') ? p.meditationSessionsByDate : {};
           m.meditationChimeOn = p.meditationChimeOn !== false;
           m.lastQuestionnaireAt = Math.max(0, safeNum(p.lastQuestionnaireAt, 0));
@@ -10396,6 +10791,19 @@
             m.blockOrder = createDefaultBlockOrder();
           }
           m.blockOrderV8ImportantToSillyApplied = true;
+          if (!p.blockOrderV004DailyFlowApplied) {
+            // v0.0.4 Pin Live Ecosystem Scene & Today's Theme Song to the top of Daily Flow
+            var ord004 = m.blockOrder.filter(function (id) {
+              return id !== 'ambientEcosystem' && id !== 'themeSong';
+            });
+            ord004.unshift('ambientEcosystem', 'themeSong');
+            m.blockOrder = sanitizeBlockOrder(ord004);
+            if (m.visibleBlocks) {
+              m.visibleBlocks.ambientEcosystem = true;
+              m.visibleBlocks.themeSong = true;
+            }
+          }
+          m.blockOrderV004DailyFlowApplied = true;
           m.blockLastTouched = {};
           if (p.blockLastTouched && typeof p.blockLastTouched === 'object') {
             var blKeys = Object.keys(p.blockLastTouched);
@@ -12704,24 +13112,66 @@
 
       var tapTempoHistoryByTimer = {};
 
-      // Tactile Haptics (Android Native Bridge + Web Vibration Fallback) & Timer Chime
-      function triggerHaptic(kind) {
+      // Tactile Haptics (Android Native Bridge + Parent Host Web Vibration Bridge + iOS Safari 18 Switch Fallback)
+      var iosHapticSwitchLabel = null;
+      function triggerIosSwitchHaptic() {
+        try {
+          if (!iosHapticSwitchLabel && document.body) {
+            var wrap = document.createElement('div');
+            wrap.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden;';
+            var chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.id = '__wellness_ios_haptic_sw__';
+            chk.setAttribute('switch', '');
+            var lbl = document.createElement('label');
+            lbl.setAttribute('for', chk.id);
+            wrap.appendChild(chk);
+            wrap.appendChild(lbl);
+            document.body.appendChild(wrap);
+            iosHapticSwitchLabel = lbl;
+          }
+          if (iosHapticSwitchLabel) iosHapticSwitchLabel.click();
+        } catch (e) {}
+      }
+
+      function triggerHaptic(kind, forceTest) {
+        if (!forceTest && appState && appState.hapticsEnabled === false) return;
+        var k = String(kind || 'tick');
         try {
           if (window.WellnessBackupBridge && typeof window.WellnessBackupBridge.haptic === 'function') {
-            window.WellnessBackupBridge.haptic(String(kind || 'tick'));
+            window.WellnessBackupBridge.haptic(k);
             return;
           }
         } catch (e) {}
+
+        var pattern = 12;
+        if (k === 'tick') pattern = 10;
+        else if (k === 'joystick') pattern = 14;
+        else if (k === 'switch') pattern = 18;
+        else if (k === 'log') pattern = [14, 24, 18];
+        else if (k === 'heavy') pattern = 34;
+        else if (k === 'boom') pattern = [65, 45, 110];
+        else if (k === 'scary') pattern = [95, 40, 155, 45, 240];
+        else if (k === 'timer') pattern = [55, 65, 55, 65, 120];
+
+        var vibratedLocally = false;
         try {
           if (navigator && typeof navigator.vibrate === 'function') {
-            if (kind === 'tick') navigator.vibrate(8);
-            else if (kind === 'switch') navigator.vibrate(16);
-            else if (kind === 'heavy') navigator.vibrate(32);
-            else if (kind === 'boom') navigator.vibrate([65, 45, 110]);
-            else if (kind === 'timer') navigator.vibrate([55, 65, 55, 65, 120]);
-            else navigator.vibrate(12);
+            vibratedLocally = Boolean(navigator.vibrate(pattern));
           }
         } catch (e) {}
+
+        // Bridge to top-level host window so vibration works reliably inside iframes
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'WELLNESS_HAPTIC', pattern: pattern, kind: k }, '*');
+          }
+        } catch (e) {}
+
+        // iOS Safari 18+ fallback (navigator.vibrate is absent on iOS)
+        if (!vibratedLocally && (!navigator || typeof navigator.vibrate !== 'function')) {
+          triggerIosSwitchHaptic();
+        }
       }
 
       function playTimerCompleteChime() {
@@ -13643,6 +14093,7 @@
       resetWordGuess();
 
       var GAMES_LIST_CATALOG = [
+        { id: 'lateNightTrivia', emoji: '🌙', name: 'Late-Night Trivia', sub: '2-player side-by-side • 10 rounds of weird trivia & your saved notes/quotes' },
         { id: 'gta', emoji: '🌆', name: "Metro Streets '97", sub: 'Top-down open-world city • Missions, driving & turf wars' },
         { id: 'pool', emoji: '🎱', name: '8-Ball Pool', sub: 'Solo, 2-Player or vs NPC • Fullscreen Billiards + Chill BGM' },
         { id: 'tetris', emoji: '🧱', name: "Neon Blocks '89", sub: 'Classic falling-block Tetris • Hold, ghost piece & chiptune BGM' },
@@ -15287,6 +15738,7 @@
             || (activeDailyViewFilter === 'daily' && ((bid === 'weeklyPlanner' && duePlannerNow) || (bid === 'futureLetter' && deliveredLetterNow)));
           var hiddenByDailyView = !inCurrentGroup;
           var touchedRecently = (nowMs - safeNum(touchedMap[bid], 0) <= FOCUS_RESET_48H_MS)
+            || (bid === 'ambientEcosystem' || bid === 'themeSong')
             || (bid === 'routineTimers' && runningTimerNow)
             || (bid === 'selfCare' && dueSelfCareNow)
             || (bid === 'weeklyPlanner' && duePlannerNow)
@@ -15882,7 +16334,7 @@
           'onboarding-wizard-modal', 'album-cover-modal', 'fullscreen-game-modal',
           'business-card-modal', 'thought-badge-modal', 'dodge-popup-modal', 'alien-abduct-modal', 'late-thoughts-modal',
           'thought-recall-modal', 'unknown-btn-overlay', 'fake-bricked-overlay', 'fbi-chat-modal',
-          'run-it-up-modal', 'wed-backup-modal', 'planner-share-modal', 'ics-export-modal', 'anti-scroll-callout-modal', 'side-quest-irl-modal', 'secret-logo-arcade-modal', 'tracker-setup-modal', 'urge-surf-modal', 'health-guardrail-modal', 'weekly-recap-modal', 'import-preview-modal', 'idb-snapshots-modal'
+          'run-it-up-modal', 'wed-backup-modal', 'planner-share-modal', 'ics-export-modal', 'dr-burger-bone-modal', 'anti-scroll-callout-modal', 'side-quest-irl-modal', 'secret-logo-arcade-modal', 'tracker-setup-modal', 'urge-surf-modal', 'health-guardrail-modal', 'weekly-recap-modal', 'import-preview-modal', 'idb-snapshots-modal'
         ];
         var open = false;
         for (var i = 0; i < ids.length; i++) {
@@ -17054,12 +17506,149 @@
         showToast('⏰ Dr. Burger will remind you again in ' + mins + ' min!');
       });
 
-      onEl('dismiss-dr-burger-btn', 'click', function () {
-        var db = getEl('dr-burger-card');
-        var slotKey = db && db.dataset.slotKey ? db.dataset.slotKey : '';
-        var medId = db && db.dataset.medId ? db.dataset.medId : '';
+      var DR_BURGER_BONES_POOL = [
+        'left clavicle',
+        'right patella',
+        'floating twelfth rib',
+        'hyoid bone',
+        'coccyx (tailbone)',
+        'left ulna',
+        'right scapula',
+        'stapes (tiny ear bone)',
+        'seventh cervical vertebra',
+        'left cuboid foot bone',
+        'sternum',
+        'mandible'
+      ];
+      var activeDrBurgerBoneState = { slotKey: '', medId: '', boneName: '', isPreview: false, revealTimer: null };
+
+      function updateDrBurgerBonesPill() {
+        var taken = Math.max(0, Math.min(206, Math.floor(safeNum(appState.drBurgerBonesTaken, 0))));
+        var left = Math.max(0, 206 - taken);
+        var pill = getEl('dr-burger-bones-pill');
+        if (pill) {
+          pill.textContent = taken > 0
+            ? ('🦴 Skeleton: ' + left + ' / 206 bones left (' + taken + ' confiscated)')
+            : '🦴 Skeleton: 206 / 206 bones intact';
+        }
+      }
+
+      function playDrBurgerBoneScareSfx() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          var ac = new AC();
+          var now = ac.currentTime;
+          // 1. Menacing low horror drone + dissonant tritone sting
+          var freqs = [55, 77.78, 110, 155.56];
+          for (var i = 0; i < freqs.length; i++) {
+            var osc = ac.createOscillator();
+            var g = ac.createGain();
+            osc.type = i < 2 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(freqs[i], now);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(28, freqs[i] * 0.78), now + 1.15);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(i < 2 ? 0.09 : 0.05, now + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+            var lp = ac.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(620, now);
+            lp.frequency.exponentialRampToValueAtTime(140, now + 1.15);
+            osc.connect(lp); lp.connect(g); g.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 1.25);
+          }
+          // 2. Sharp dry *CRACK* transient at +0.62s
+          var crackAt = now + 0.62;
+          var nLen = Math.floor(ac.sampleRate * 0.14);
+          var nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+          var ch = nBuf.getChannelData(0);
+          for (var s = 0; s < nLen; s++) {
+            var env = Math.pow(1 - s / nLen, 2.8);
+            ch[s] = (Math.random() * 2 - 1) * env * (s < nLen * 0.18 ? 1.0 : 0.45);
+          }
+          var nSrc = ac.createBufferSource();
+          nSrc.buffer = nBuf;
+          var bp = ac.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1350, crackAt);
+          bp.Q.setValueAtTime(1.6, crackAt);
+          var ng = ac.createGain();
+          ng.gain.setValueAtTime(0.28, crackAt);
+          ng.gain.exponentialRampToValueAtTime(0.001, crackAt + 0.14);
+          nSrc.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+          nSrc.start(crackAt);
+          setTimeout(function () { try { ac.close(); } catch (e) {} }, 1500);
+        } catch (e) {}
+      }
+
+      function closeDrBurgerBoneModal() {
+        if (activeDrBurgerBoneState.revealTimer) {
+          clearTimeout(activeDrBurgerBoneState.revealTimer);
+          activeDrBurgerBoneState.revealTimer = null;
+        }
+        setHidden('dr-burger-bone-modal', true);
+        syncModalScrollLock();
+      }
+
+      function openDrBurgerBoneScare(opts) {
+        opts = opts || {};
+        if (activeDrBurgerBoneState.revealTimer) {
+          clearTimeout(activeDrBurgerBoneState.revealTimer);
+          activeDrBurgerBoneState.revealTimer = null;
+        }
+        var boneName = DR_BURGER_BONES_POOL[Math.floor(Math.random() * DR_BURGER_BONES_POOL.length)];
+        activeDrBurgerBoneState.slotKey = opts.slotKey || '';
+        activeDrBurgerBoneState.medId = opts.medId || '';
+        activeDrBurgerBoneState.boneName = boneName;
+        activeDrBurgerBoneState.isPreview = Boolean(opts.isPreview);
+
+        appState.drBurgerBonesTaken = Math.min(206, Math.max(0, Math.floor(safeNum(appState.drBurgerBonesTaken, 0))) + 1);
+        if (!Array.isArray(appState.drBurgerTakenBonesList)) appState.drBurgerTakenBonesList = [];
+        appState.drBurgerTakenBonesList.push(boneName);
+        if (appState.drBurgerTakenBonesList.length > 24) appState.drBurgerTakenBonesList = appState.drBurgerTakenBonesList.slice(-24);
+        saveState();
+        updateDrBurgerBonesPill();
+
+        var bonesLeft = Math.max(0, 206 - appState.drBurgerBonesTaken);
+        var cardEl = getEl('dr-burger-bone-card');
+        var boneIcon = getEl('dr-burger-bone-icon');
+        if (boneIcon) boneIcon.classList.remove('is-snatched');
+        setText('dr-burger-bone-banner', '⚠️ NON-COMPLIANCE DETECTED');
+        setText('dr-burger-bone-title', 'DR. BURGER IS APPROACHING...');
+        setText('dr-burger-bone-copy', 'You tapped "I Forgot". Dr. Burger is reaching for your ' + boneName + '...');
+        setText('dr-burger-bone-count', bonesLeft + ' / 206 bones left');
+        setText('dr-burger-bone-receipt', 'Do not move.');
+
+        setHidden('dr-burger-bone-modal', false);
+        syncModalScrollLock();
+        if (cardEl) {
+          cardEl.classList.remove('is-shaking');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('is-shaking');
+        }
+        triggerHaptic('scary');
+        playDrBurgerBoneScareSfx();
+
+        activeDrBurgerBoneState.revealTimer = setTimeout(function () {
+          activeDrBurgerBoneState.revealTimer = null;
+          if (boneIcon) boneIcon.classList.add('is-snatched');
+          if (cardEl) {
+            cardEl.classList.remove('is-shaking');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('is-shaking');
+          }
+          triggerHaptic('heavy');
+          setText('dr-burger-bone-banner', '🦴 BONE CONFISCATED');
+          setText('dr-burger-bone-title', 'YOUR ' + boneName.toUpperCase() + ' IS MINE.');
+          setText('dr-burger-bone-copy', '"Told you not to forget your medicine. Take your dose and I might put it back." — Dr. Burger');
+          setText('dr-burger-bone-receipt', 'Confiscated #' + appState.drBurgerBonesTaken + ': ' + boneName + ' • Stored in Dr. Burger\'s cooler');
+        }, 620);
+      }
+
+      function markDrBurgerDoseTakenFromCard(slotKey, medId) {
         if (slotKey) appState.drBurgerDismissed[slotKey] = true;
-        if (slotKey.indexOf('timer_') === 0) {
+        if (slotKey && slotKey.indexOf('timer_') === 0) {
           appState.drBurgerCustomTimerUntil = 0;
           appState.drBurgerCustomTimerMins = 0;
         }
@@ -17068,8 +17657,9 @@
         appState.drBurgerSnoozeMins = 0;
         appState.drBurgerSnoozeSlot = '';
         appState.lastInputAt = Date.now();
+        var db = getEl('dr-burger-card');
         if (medId) {
-          db.dataset.medId = '';
+          if (db) db.dataset.medId = '';
           saveState(); setHidden('dr-burger-card', true);
           toggleMedicationTaken(medId, true);
         } else {
@@ -17077,6 +17667,65 @@
           renderTimedPrompts();
           if (typeof triggerPetReaction === 'function') triggerPetReaction('meds', slotKey);
         }
+      }
+
+      onEl('forgot-dr-burger-btn', 'click', function () {
+        var db = getEl('dr-burger-card');
+        var slotKey = db && db.dataset.slotKey ? db.dataset.slotKey : '';
+        var medId = db && db.dataset.medId ? db.dataset.medId : '';
+        openDrBurgerBoneScare({ slotKey: slotKey, medId: medId, isPreview: false });
+      });
+
+      onEl('dr-burger-test-popup-btn', 'click', function () {
+        closeGoalsModal();
+        openDrBurgerBoneScare({ slotKey: '', medId: '', isPreview: true });
+      });
+
+      onEl('dr-burger-bone-take-btn', 'click', function () {
+        if (appState.drBurgerBonesTaken > 0) {
+          appState.drBurgerBonesTaken -= 1;
+          if (Array.isArray(appState.drBurgerTakenBonesList) && appState.drBurgerTakenBonesList.length > 0) {
+            appState.drBurgerTakenBonesList.pop();
+          }
+        }
+        var boneBack = activeDrBurgerBoneState.boneName || 'bone';
+        var slotKey = activeDrBurgerBoneState.slotKey;
+        var medId = activeDrBurgerBoneState.medId;
+        var isPreview = activeDrBurgerBoneState.isPreview;
+        closeDrBurgerBoneModal();
+        updateDrBurgerBonesPill();
+        triggerHaptic('log');
+        if (!isPreview) {
+          markDrBurgerDoseTakenFromCard(slotKey, medId);
+        } else {
+          saveState();
+        }
+        showToast('🦴 Dr. Burger reluctantly returned your ' + boneBack + '!');
+      });
+
+      onEl('dr-burger-bone-dismiss-btn', 'click', function () {
+        var boneLost = activeDrBurgerBoneState.boneName || 'bone';
+        var slotKey = activeDrBurgerBoneState.slotKey;
+        var isPreview = activeDrBurgerBoneState.isPreview;
+        closeDrBurgerBoneModal();
+        triggerHaptic('switch');
+        if (!isPreview && slotKey) {
+          appState.drBurgerSnoozeUntil = Date.now() + 30 * 60000;
+          appState.drBurgerSnoozeMins = 30;
+          appState.drBurgerSnoozeSlot = slotKey;
+          saveState();
+          setHidden('dr-burger-card', true);
+          renderTimedPrompts();
+        }
+        showToast('☠️ Dr. Burger kept your ' + boneLost + '. (He will return in 30m)');
+      });
+
+      onEl('dismiss-dr-burger-btn', 'click', function () {
+        var db = getEl('dr-burger-card');
+        var slotKey = db && db.dataset.slotKey ? db.dataset.slotKey : '';
+        var medId = db && db.dataset.medId ? db.dataset.medId : '';
+        triggerHaptic('log');
+        markDrBurgerDoseTakenFromCard(slotKey, medId);
       });
 
       var horseAdRem = 0, horseAdInt = null;
@@ -18029,6 +18678,7 @@
           if (phaseInfo.idx !== medLastPhaseIdx) {
             medLastPhaseIdx = phaseInfo.idx;
             playBreathCueTone(activeStep.tone);
+            triggerHaptic('tick');
           }
           if (runPill) runPill.classList.remove('hidden');
           setText('meditation-running-text', clockStr + ' • ' + activeStep.label);
@@ -18230,6 +18880,7 @@
           tabBtns[t].classList.toggle('active', tabBtns[t].getAttribute('data-fidget-tab') === activeFidgetTab);
         }
         setHidden('fidget-panel-spinner', activeFidgetTab !== 'spinner');
+        setHidden('fidget-panel-joystick', activeFidgetTab !== 'joystick');
         setHidden('fidget-panel-switches', activeFidgetTab !== 'switches');
         setHidden('fidget-panel-bubbles', activeFidgetTab !== 'bubbles');
         setHidden('fidget-panel-keyboard', activeFidgetTab !== 'keyboard');
@@ -18237,6 +18888,11 @@
 
         setText('fidget-best-rpm', String(Math.floor(safeNum(appState.fidgetBestRpm, 0))));
         setText('fidget-switch-flips-pill', safeLocale(Math.floor(safeNum(appState.fidgetSwitchFlips, 0))) + ' flips');
+        setText('joystick-moves-pill', safeLocale(Math.floor(safeNum(appState.fidgetJoystickMoves, 0))) + ' flicks');
+        var jFeelBtns = document.querySelectorAll('[data-joy-feel]');
+        for (var jf = 0; jf < jFeelBtns.length; jf++) {
+          jFeelBtns[jf].classList.toggle('active', jFeelBtns[jf].getAttribute('data-joy-feel') === (appState.fidgetJoystickFeel || 'snappy'));
+        }
         var pal = FIDGET_PALETTES[appState.fidgetColor] || FIDGET_PALETTES.chrome;
         var bodyPath = getEl('fidget-body-path');
         if (bodyPath) {
@@ -18248,6 +18904,218 @@
           swBtns[i].classList.toggle('active', swBtns[i].getAttribute('data-fidget-color') === (appState.fidgetColor || 'chrome'));
         }
       }
+
+      // Analog Joystick Fidget (360° 8-way gate detents, spring snap-back, L3 click)
+      (function initJoystickFidget() {
+        var well = getEl('fidget-joystick-well');
+        var knob = getEl('fidget-joystick-knob');
+        var stem = getEl('fidget-joystick-stem');
+        if (!well || !knob) return;
+        var MAX_R = 44;
+        var DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        var notches = well.querySelectorAll('[data-joy-notch]');
+        var jx = 0, jy = 0, vx = 0, vy = 0;
+        var dragging = false, activePointerId = null;
+        var downAt = 0, maxTravelDuringDrag = 0;
+        var lastNotchIdx = -1, wasAtEdge = false;
+        var springRaf = 0, l3Timer = 0;
+        var lastSaveAt = 0;
+
+        function playJoystickSfx(kind) {
+          try {
+            var ac = ensureAudioCtx();
+            if (!ac) return;
+            var now = ac.currentTime;
+            var osc = ac.createOscillator();
+            var g = ac.createGain();
+            if (kind === 'detent') {
+              var clicky = (appState.fidgetJoystickFeel || 'snappy') === 'clicky';
+              osc.type = clicky ? 'square' : 'triangle';
+              osc.frequency.setValueAtTime(clicky ? 1120 : 640, now);
+              osc.frequency.exponentialRampToValueAtTime(clicky ? 260 : 180, now + 0.028);
+              g.gain.setValueAtTime(clicky ? 0.08 : 0.045, now);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+            } else if (kind === 'snap') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(210, now);
+              osc.frequency.exponentialRampToValueAtTime(78, now + 0.065);
+              g.gain.setValueAtTime(0.095, now);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+            } else {
+              // Deep tactile L3 click
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(520, now);
+              osc.frequency.exponentialRampToValueAtTime(110, now + 0.045);
+              g.gain.setValueAtTime(0.14, now);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            }
+            osc.connect(g); g.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } catch (e) {}
+        }
+
+        function bumpJoystickCounter() {
+          appState.fidgetJoystickMoves = Math.floor(safeNum(appState.fidgetJoystickMoves, 0)) + 1;
+          setText('joystick-moves-pill', safeLocale(appState.fidgetJoystickMoves) + ' flicks');
+          var now = Date.now();
+          if (now - lastSaveAt > 900) {
+            lastSaveAt = now;
+            saveState();
+          }
+        }
+
+        function applyKnobTransform(l3Pressed) {
+          var scale = l3Pressed ? 0.88 : 1;
+          var rx = (-jy / MAX_R) * 18;
+          var ry = (jx / MAX_R) * 18;
+          knob.style.transform = 'translate3d(' + jx.toFixed(1) + 'px,' + jy.toFixed(1) + 'px,0) perspective(240px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(' + scale + ')';
+          if (stem) stem.style.transform = 'translate3d(' + (jx * 0.42).toFixed(1) + 'px,' + (jy * 0.42).toFixed(1) + 'px,0)';
+          var dist = Math.hypot(jx, jy);
+          var atEdge = dist >= MAX_R - 3;
+          well.classList.toggle('is-edge', atEdge);
+          if (atEdge && !wasAtEdge && dragging) {
+            triggerHaptic('joystick');
+            if ((appState.fidgetJoystickFeel || 'snappy') === 'clicky') playJoystickSfx('detent');
+          }
+          wasAtEdge = atEdge;
+
+          var notchIdx = -1;
+          if (dist >= 16) {
+            var deg = (Math.atan2(jx, -jy) * 180 / Math.PI + 360) % 360;
+            notchIdx = Math.round(deg / 45) % 8;
+            setText('joystick-dir-pill', DIRS[notchIdx]);
+            well.setAttribute('aria-valuenow', String(Math.round(deg)));
+          } else {
+            setText('joystick-dir-pill', 'CENTER');
+            well.setAttribute('aria-valuenow', '0');
+          }
+          for (var n = 0; n < notches.length; n++) {
+            notches[n].classList.toggle('active', n === notchIdx);
+          }
+          if (dragging && notchIdx !== -1 && notchIdx !== lastNotchIdx && dist >= 22) {
+            lastNotchIdx = notchIdx;
+            if ((appState.fidgetJoystickFeel || 'snappy') !== 'silky') {
+              playJoystickSfx('detent');
+              triggerHaptic('tick');
+            }
+            bumpJoystickCounter();
+          } else if (notchIdx === -1) {
+            lastNotchIdx = -1;
+          }
+        }
+
+        function triggerL3Click() {
+          knob.classList.add('is-l3');
+          applyKnobTransform(true);
+          playJoystickSfx('l3');
+          triggerHaptic('heavy');
+          bumpJoystickCounter();
+          setText('joystick-dir-pill', 'L3 CLICK');
+          if (l3Timer) clearTimeout(l3Timer);
+          l3Timer = setTimeout(function () {
+            knob.classList.remove('is-l3');
+            applyKnobTransform(false);
+          }, 130);
+        }
+
+        function runSpringBack() {
+          if (springRaf) cancelAnimationFrame(springRaf);
+          var feel = appState.fidgetJoystickFeel || 'snappy';
+          var stiffness = feel === 'silky' ? 0.14 : (feel === 'clicky' ? 0.34 : 0.26);
+          var damping = feel === 'silky' ? 0.78 : (feel === 'clicky' ? 0.64 : 0.70);
+          function step() {
+            if (dragging) { springRaf = 0; return; }
+            vx = (vx + (-jx) * stiffness) * damping;
+            vy = (vy + (-jy) * stiffness) * damping;
+            jx += vx;
+            jy += vy;
+            applyKnobTransform(false);
+            if (Math.hypot(jx, jy) < 0.35 && Math.hypot(vx, vy) < 0.35) {
+              jx = 0; jy = 0; vx = 0; vy = 0;
+              applyKnobTransform(false);
+              springRaf = 0;
+              return;
+            }
+            springRaf = requestAnimationFrame(step);
+          }
+          springRaf = requestAnimationFrame(step);
+        }
+
+        function updateFromPointer(clientX, clientY) {
+          var rect = well.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var dx = clientX - cx;
+          var dy = clientY - cy;
+          var dist = Math.hypot(dx, dy);
+          if (dist > MAX_R) {
+            dx = (dx / dist) * MAX_R;
+            dy = (dy / dist) * MAX_R;
+          }
+          jx = dx;
+          jy = dy;
+          if (dist > maxTravelDuringDrag) maxTravelDuringDrag = dist;
+          applyKnobTransform(false);
+        }
+
+        well.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          if (springRaf) { cancelAnimationFrame(springRaf); springRaf = 0; }
+          dragging = true;
+          activePointerId = e.pointerId;
+          downAt = Date.now();
+          maxTravelDuringDrag = 0;
+          vx = 0; vy = 0;
+          try { well.setPointerCapture(e.pointerId); } catch (err) {}
+          updateFromPointer(e.clientX, e.clientY);
+        });
+
+        well.addEventListener('pointermove', function (e) {
+          if (!dragging || e.pointerId !== activePointerId) return;
+          e.preventDefault();
+          updateFromPointer(e.clientX, e.clientY);
+        });
+
+        function endDrag(e) {
+          if (!dragging) return;
+          if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+          dragging = false;
+          activePointerId = null;
+          var heldMs = Date.now() - downAt;
+          if (maxTravelDuringDrag < 14 && heldMs < 280) {
+            jx = 0; jy = 0;
+            triggerL3Click();
+            return;
+          }
+          if (maxTravelDuringDrag >= 18) {
+            playJoystickSfx('snap');
+            triggerHaptic('switch');
+            bumpJoystickCounter();
+            saveState();
+          }
+          runSpringBack();
+        }
+
+        well.addEventListener('pointerup', endDrag);
+        well.addEventListener('pointercancel', endDrag);
+        well.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerL3Click();
+          }
+        });
+        onEl('fidget-joystick-l3-btn', 'click', triggerL3Click);
+        var feelBtns = document.querySelectorAll('[data-joy-feel]');
+        for (var fb = 0; fb < feelBtns.length; fb++) {
+          feelBtns[fb].addEventListener('click', function () {
+            appState.fidgetJoystickFeel = this.getAttribute('data-joy-feel') || 'snappy';
+            saveState();
+            syncFidgetUi();
+            triggerHaptic('tick');
+          });
+        }
+      })();
 
       onEl('toggle-fidget-submenu-btn', 'click', function () {
         fidgetSubmenuOpen = !fidgetSubmenuOpen;
@@ -19606,11 +20474,22 @@
           if (saveBtnEl) saveBtnEl.textContent = 'Get Started';
           if (cancelBtnEl) cancelBtnEl.textContent = 'Skip for Now';
         } else {
-          if (titleEl) { titleEl.textContent = 'Goals & Taper Settings'; titleEl.style.fontSize = ''; }
-          if (subEl) { subEl.textContent = 'Adjust limits, organize blocks, popups & local backup'; subEl.style.fontSize = ''; subEl.style.fontWeight = ''; }
+          if (titleEl) { titleEl.textContent = 'Goals & Settings'; titleEl.style.fontSize = ''; }
+          if (subEl) { subEl.textContent = 'v0.0.4 · Limits, layout, haptics, popups & backups'; subEl.style.fontSize = ''; subEl.style.fontWeight = ''; }
           if (saveBtnEl) saveBtnEl.textContent = 'Save Goals';
           if (cancelBtnEl) cancelBtnEl.textContent = 'Cancel';
         }
+        var hapticsChkOpen = getEl('haptics-enabled-toggle');
+        if (hapticsChkOpen) hapticsChkOpen.checked = appState.hapticsEnabled !== false;
+        var hapticsNote = getEl('haptics-status-note');
+        if (hapticsNote) {
+          var hasWebVib = Boolean(navigator && typeof navigator.vibrate === 'function');
+          var isFramed = Boolean(window.parent && window.parent !== window);
+          hapticsNote.textContent = appState.hapticsEnabled === false
+            ? 'Vibration muted'
+            : (hasWebVib ? 'Active (Web Vibration API)' : (isFramed ? 'Active (Host Bridge + iOS Haptics)' : 'Active (iOS Haptics fallback)'));
+        }
+        if (typeof updateDrBurgerBonesPill === 'function') updateDrBurgerBonesPill();
         getEl('plan-start-date').value = appState.planStartDate;
         if (typeof renderStorageHealthPanel === 'function') renderStorageHealthPanel();
         getEl('cal-start-limit').value = appState.calStartLimit;
@@ -20030,6 +20909,19 @@
       onEl('open-goals-btn', 'click', function () { lastUnsafeCalWarnedSig = ''; guardrailBypassOnce = false; openGoalsModal(false); });
       onEl('close-goals-btn', 'click', closeGoalsModal);
       onEl('cancel-goals-btn', 'click', closeGoalsModal);
+      onEl('haptics-enabled-toggle', 'change', function () {
+        appState.hapticsEnabled = Boolean(this.checked);
+        saveState();
+        var note = getEl('haptics-status-note');
+        if (note) note.textContent = appState.hapticsEnabled ? 'Vibration enabled' : 'Vibration muted';
+        if (appState.hapticsEnabled) triggerHaptic('switch', true);
+      });
+      onEl('test-haptics-btn', 'click', function () {
+        triggerHaptic('boom', true);
+        var note = getEl('haptics-status-note');
+        if (note) note.textContent = '⚡ Buzz pulse sent! (Requires phone vibration on)';
+        showToast('📳 Vibration pulse sent!');
+      });
       onEl('adaptive-goals-enabled-toggle', 'change', function () {
         var agState = ensureAdaptiveGoalsState();
         agState.enabled = Boolean(this.checked);
@@ -20172,6 +21064,8 @@
           var agState = ensureAdaptiveGoalsState();
           agState.enabled = Boolean(agChkSave.checked);
         }
+        var hapticsChkSave = getEl('haptics-enabled-toggle');
+        if (hapticsChkSave) appState.hapticsEnabled = Boolean(hapticsChkSave.checked);
         appState.accentColor = getEl('accent-color-select').value || 'emerald';
         var retroSelSave = getEl('retro-skin-select');
         appState.retroSkin = retroSelSave ? (retroSelSave.value || 'none') : 'none';
@@ -29952,6 +30846,503 @@
         });
       }
 
+      // 8B. Late-Night Trivia (2-player side-by-side, 10 rounds, weird trivia + local Notes/Quotes Truth/Lie/Memory, zero cloud calls)
+      var LATE_NIGHT_UNHINGED_BANK = [
+        { q: 'What official collective noun describes a group of flamingos?', choices: ['A flamboyance', 'A flamingoal', 'A coral parade', 'A stilt squad'], answer: 0, note: 'Yes — a flock of flamingos is genuinely called a flamboyance.' },
+        { q: 'Which everyday animal produces cube-shaped poop so it does not roll away?', choices: ['Capybara', 'Wombat', 'Platypus', 'Axolotl'], answer: 1, note: 'Wombats make neat little cubes to mark rocks and logs without them rolling off.' },
+        { q: 'In 1932, Australia famously fought and lost a brief military campaign against which bird?', choices: ['Cassowaries', 'Magpies', 'Emus', 'Pelicans'], answer: 2, note: 'The Great Emu War ended with the emus outrunning machine guns.' },
+        { q: 'How many hearts does an octopus actually have?', choices: ['1 giant heart', '2 hearts', '3 hearts', '8 tiny leg-hearts'], answer: 2, note: 'Two pump blood to the gills and one pumps to the rest of the body.' },
+        { q: 'What is the official national animal of Scotland?', choices: ['Loch Ness Monster', 'Unicorn', 'Highland Cow', 'Golden Eagle'], answer: 1, note: 'Scotland chose the unicorn centuries ago as a symbol of untamable pride.' },
+        { q: 'Which fruit is botanically classified as a berry, while strawberries are NOT?', choices: ['Banana', 'Raspberry', 'Blackberry', 'Cherry'], answer: 0, note: 'Bananas, kiwis, and watermelons are true berries; strawberries are accessory fruits.' },
+        { q: 'What does a sea otter keep tucked inside a built-in armpit pocket?', choices: ['Emergency kelp', 'Its favorite rock', 'Shiny bottle caps', 'Warm sand'], answer: 1, note: 'Otters store their favorite shell-cracking rock in a loose flap of skin under their arm.' },
+        { q: 'Cleopatra lived closer in time to which of these than to the building of the Great Pyramid?', choices: ['The first iPhone', 'The fall of Rome', 'The invention of printing', 'All of them'], answer: 3, note: 'The Great Pyramid was already ~2,500 years old when Cleopatra was alive.' },
+        { q: 'What color is hippo sweat (which acts as natural sunscreen)?', choices: ['Neon green', 'Pink-red', 'Bright blue', 'Clear silver'], answer: 1, note: 'Hippos secrete a reddish-pink oily fluid that blocks UV rays and fights bacteria.' },
+        { q: 'Which U.S. state is the only one whose name can be typed using a single row of a QWERTY keyboard?', choices: ['Ohio', 'Alaska', 'Utah', 'Maine'], answer: 1, note: 'A-L-A-S-K-A sits entirely on the home row.' },
+        { q: 'If you lifted all the ants on Earth onto a giant scale, roughly how would they compare to all humans?', choices: ['Less than 1% of human weight', 'About the weight of one small city', 'Roughly comparable to human biomass', 'Heavier than Mount Everest'], answer: 2, note: 'Roughly 20 quadrillion ants add up to a mind-boggling share of land animal mass.' },
+        { q: 'Why did NASA originally spend time testing regular pencils vs. space pens?', choices: ['Graphite tips break and float into electronics', 'Pencils freeze in zero-G', 'Astronaut gloves cannot hold wood', 'Lead glows under solar radiation'], answer: 0, note: 'Flammable wood shavings and conductive graphite dust floating in a cabin is bad news.' },
+        { q: 'Which planet in our solar system spins clockwise (backwards compared to most others)?', choices: ['Mars', 'Venus', 'Jupiter', 'Mercury'], answer: 1, note: 'On Venus, the sun rises in the west and sets in the east—and a day is longer than its year.' },
+        { q: 'What is the technical name for the plastic or metal tip at the end of a shoelace?', choices: ['Ferrule', 'Aglet', 'Grommet', 'Spindle'], answer: 1, note: 'Phineas and Ferb fans never forget the word aglet.' },
+        { q: 'Which creature can sleep for up to three years straight if the weather is too dry?', choices: ['Desert snail', 'Sloth', 'Tree frog', 'Hedgehog'], answer: 0, note: 'Snails seal their shells with mucus and nap until moisture returns.' },
+        { q: 'Before rubber erasers were invented in 1770, what did people commonly use to erase pencil marks?', choices: ['Dry tree bark', 'Rolled-up white bread', 'Wet chalk', 'Waxed cheese'], answer: 1, note: 'Crustless bread crumbs were the standard desk eraser until rubber took over.' },
+        { q: 'Which animal has fingerprints so similar to humans that they have confused crime-scene experts?', choices: ['Raccoon', 'Koala', 'Chimpanzee', 'Lemur'], answer: 1, note: 'Koalas evolved nearly identical ridged fingerprints independently for gripping eucalyptus.' },
+        { q: 'What happens to the Eiffel Tower during a hot summer day in Paris?', choices: ['It leans 2 feet east', 'It grows up to 6 inches taller', 'Its paint shifts slightly bronze', 'Nothing measurable happens'], answer: 1, note: 'Thermal expansion makes the iron structure stretch up to 15 cm taller in summer heat.' },
+        { q: 'Which tiny ocean animal is biologically capable of hitting a "reset" button back to its baby stage?', choices: ['Immortal jellyfish', 'Tardigrade', 'Glass frog', 'Starfish'], answer: 0, note: 'Turritopsis dohrnii can revert mature cells back into polyps when stressed.' },
+        { q: 'What weird thing do crows routinely do to humans who have wronged them?', choices: ['Drop pebbles on their roof at 5 AM', 'Remember their face for years and warn other crows', 'Steal only left shoes', 'Mimic their ringtone'], answer: 1, note: 'Crows hold multi-year grudges and even teach younger crows which faces to distrust.' },
+        { q: 'About how much does a typical cumulus cloud weigh on a sunny afternoon?', choices: ['About 50 pounds', 'About 500 pounds', 'About 1.1 million pounds', 'Basically zero'], answer: 2, note: 'A fluffy white cloud holds roughly 100 elephants worth of tiny water droplets.' },
+        { q: 'Which famous snack was accidentally invented when a microwave engineer melted a chocolate bar in his pocket?', choices: ['Pop-Tarts', 'Microwave popcorn', 'M&Ms', 'Chocolate chip cookies'], answer: 1, note: 'Percy Spencer noticed a magnetron melted his candy bar, then immediately tested popcorn kernels.' },
+        { q: 'What is the only mammal capable of true sustained flight?', choices: ['Flying squirrel', 'Sugar glider', 'Bat', 'Colugo'], answer: 2, note: 'Flying squirrels and sugar gliders only glide—bats are the sole powered flyers.' },
+        { q: 'Which common kitchen food has never been known to spoil when kept sealed in a jar?', choices: ['Maple syrup', 'Honey', 'Soy sauce', 'Peanut butter'], answer: 1, note: 'Archaeologists have found 3,000-year-old Egyptian honey that was still edible.' },
+        { q: 'What is the dot floating above a lowercase "i" or "j" officially called?', choices: ['A pip', 'A tittle', 'A jotling', 'A speck'], answer: 1, note: 'That tiny dot is called a tittle—where the phrase "to a jot and tittle" comes from.' },
+        { q: 'How do dolphins allegedly get a mild buzz together in the wild?', choices: ['Eating fermented seaweed', 'Gently passing a pufferfish around', 'Riding sonar echoes', 'Napping near thermal vents'], answer: 1, note: 'Marine biologists filmed young dolphins carefully nudging a pufferfish and passing it along.' },
+        { q: 'Which country actually has the most pyramids in the world?', choices: ['Egypt', 'Mexico', 'Sudan', 'Peru'], answer: 2, note: 'Sudan has over 200 ancient Nubian pyramids—nearly double Egypt’s count.' },
+        { q: 'What is "anatidaephobia", the famously absurd joke phobia coined by cartoonist Gary Larson?', choices: ['Fear of wet socks', 'Fear that somewhere a duck is watching you', 'Fear of silent elevators', 'Fear of spoons'], answer: 1, note: 'Pure Far Side energy: the nagging feeling that a duck has eyes on you.' },
+        { q: 'If you somehow folded a standard sheet of paper in half 42 times, how thick would it reach?', choices: ['Height of a skyscraper', 'Top of Mount Everest', 'All the way to the Moon', 'Across the Atlantic Ocean'], answer: 2, note: 'Exponential doubling turns 0.1 mm into over 439,000 km—past the Moon.' },
+        { q: 'Which marine creature has teeth made of one of the strongest biological materials ever measured?', choices: ['Great white shark', 'Limpet (tiny sea snail)', 'Moray eel', 'Giant squid'], answer: 1, note: 'Humble limpet teeth beat spider silk in tensile strength so they can scrape bare rock.' },
+        { q: 'What did ancient Romans actually use as mouthwash to whiten teeth?', choices: ['Crushed charcoal and mint', 'Fermented olive oil', 'Aged urine', 'Volcanic ash paste'], answer: 2, note: 'Ammonia made it an effective whitener—so prized it was literally taxed.' },
+        { q: 'Which everyday vegetable was the very first food ever grown in space?', choices: ['Radish', 'Potato', 'Spinach', 'Cherry tomato'], answer: 1, note: 'NASA and the University of Wisconsin grew tiny potatoes aboard Columbia in 1995.' }
+      ];
+
+      var LATE_NIGHT_FAKE_NOTES = [
+        'Note to self: stop buying fancy mustard when there are already 4 jars in the fridge.',
+        '2:14 AM idea: open a cafe where every chair wobbles just slightly so nobody stays too long.',
+        'If a pigeon makes direct eye contact for more than 3 seconds, it legally owns half your sandwich.',
+        'Reminder: figure out if raccoons have tiny thumbs or just very determined fingers.',
+        'Need to rename all my playlists to sound like suspiciously specific weather forecasts.',
+        'Note: never trust someone who eats string cheese by biting straight into the top.',
+        'Why do I always think of my best comeback 11 hours later in the shower?',
+        'Goal for next month: learn one impressive card trick and immediately retire from magic.',
+        'Remember to check whether ducks get cold feet or if they just pretend not to care.',
+        'Late night thought: cereal is technically just cold breakfast soup and nobody can disprove it.',
+        'Buy a tiny cowboy hat for the houseplant so it feels respected.',
+        'Note: stop saying "I will be there in 5 minutes" when I have not even found my shoes yet.'
+      ];
+
+      var LATE_NIGHT_MEMORY_DISTRACTORS = [
+        'raccoon', 'midnight', 'waffles', 'gravity', 'velvet', 'kazoo', 'pancakes', 'echoes',
+        'sneakers', 'lantern', 'cactus', 'spaghetti', 'glacier', 'toaster', 'hammock', 'avocado',
+        'thunder', 'backpack', 'espresso', 'carousel', 'pineapple', 'compass', 'blanket', 'pretzel'
+      ];
+
+      var LATE_NIGHT_AUTHOR_DISTRACTORS = [
+        'Marcus Aurelius', 'Maya Angelou', 'Alan Watts', 'Seneca', 'Oscar Wilde', 'Mary Oliver',
+        'Carl Sagan', 'Rumi', 'Dolly Parton', 'Bruce Lee', 'Audre Lorde', 'Miyamoto Musashi'
+      ];
+
+      var LATE_NIGHT_TRUTH_BLUFF_PROMPTS = [
+        'Tell your partner a completely weird thing you genuinely believed as a kid—or invent a convincing lie right now.',
+        'Name the strangest snack combo you secretly love (or make up an unhinged fake one). Can they spot Truth vs. Bluff?',
+        'Confess the pettiest reason you ever stopped liking a movie, song, or restaurant—or bluff a totally fake story.',
+        'Describe a bizarre dream you actually remember—or improvise one on the spot. Let them guess Truth or Bluff!',
+        'Share the most ridiculous impulse thing you almost bought at 2 AM—real or completely fabricated.',
+        'Tell them a random skill you claim you could beat them at with zero practice. Truth or pure Bluff?',
+        'Share an awkward celebrity or stranger encounter—real memory or freshly invented fiction?',
+        'Reveal the weirdest alarm name, note title, or reminder you have ever written—or bluff a hilarious fake one.',
+        'Tell a 10-second story about the worst haircut or outfit phase you ever survived—Truth or Bluff?',
+        'Claim one bizarre food you have eaten before—real history or total bluff?',
+        'Tell them a rule you secretly live by that makes zero sense to anyone else—Truth or Bluff?',
+        'Confess the weirdest Wikipedia or late-night rabbit hole you fell down recently—real or made up?'
+      ];
+
+      function playLateNightSfx(kind) {
+        try {
+          var ctx = ensureAudioCtx();
+          if (!ctx) return;
+          var now = ctx.currentTime;
+          var playTone = function (freq, dur, startOffset, type, gainVal) {
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            g.gain.setValueAtTime(0.0001, now + startOffset);
+            g.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + startOffset + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + dur + 0.02);
+          };
+          if (kind === 'correct') {
+            playTone(587.33, 0.14, 0, 'triangle', 0.09);
+            playTone(880, 0.22, 0.07, 'sine', 0.09);
+          } else if (kind === 'wrong') {
+            playTone(230, 0.14, 0, 'sawtooth', 0.05);
+            playTone(175, 0.20, 0.09, 'triangle', 0.06);
+          } else if (kind === 'finish') {
+            playTone(523.25, 0.14, 0, 'triangle', 0.08);
+            playTone(659.25, 0.14, 0.09, 'triangle', 0.08);
+            playTone(783.99, 0.26, 0.18, 'sine', 0.1);
+          }
+        } catch (e) {}
+      }
+
+      function shuffleCopy(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function collectLocalLateNightEntries() {
+        var notes = [];
+        var rawNotes = Array.isArray(appState.notes) ? appState.notes : [];
+        for (var i = 0; i < rawNotes.length; i++) {
+          var t = rawNotes[i] && typeof rawNotes[i].text === 'string' ? rawNotes[i].text.replace(/\s+/g, ' ').trim() : '';
+          if (t.length >= 8) notes.push({ text: t, kind: 'note' });
+        }
+        var quotes = [];
+        var rawQuotes = Array.isArray(appState.favoriteQuotes) ? appState.favoriteQuotes : [];
+        for (var j = 0; j < rawQuotes.length; j++) {
+          var qt = rawQuotes[j] && typeof rawQuotes[j].text === 'string' ? rawQuotes[j].text.replace(/\s+/g, ' ').trim() : '';
+          var qa = rawQuotes[j] && typeof rawQuotes[j].author === 'string' ? rawQuotes[j].author.trim() : '';
+          if (qt.length >= 8) quotes.push({ text: qt, author: qa, kind: 'quote' });
+        }
+        return { notes: notes, quotes: quotes };
+      }
+
+      function buildLocalTruthLieMemoryQuestions(targetCount) {
+        var local = collectLocalLateNightEntries();
+        var realItems = shuffleCopy(local.notes.concat(local.quotes));
+        var fakePool = shuffleCopy(LATE_NIGHT_FAKE_NOTES);
+        var built = [];
+        var usedTexts = {};
+        var stopWords = { that: 1, this: 1, with: 1, from: 1, have: 1, they: 1, your: 1, about: 1, would: 1, there: 1, their: 1, what: 1, when: 1, make: 1, just: 1, like: 1, into: 1, them: 1, some: 1, could: 1, more: 1, than: 1, then: 1, very: 1, really: 1, been: 1, were: 1, will: 1 };
+
+        // 1. Memory Fill-in-the-Blank from real saved notes/quotes
+        for (var i = 0; i < realItems.length && built.length < Math.min(targetCount, 4); i++) {
+          var item = realItems[i];
+          if (usedTexts[item.text]) continue;
+          var words = item.text.split(/\s+/);
+          var candIdx = [];
+          for (var w = 0; w < words.length; w++) {
+            var clean = words[w].replace(/[^a-zA-Z0-9'-]/g, '');
+            if (clean.length >= 4 && !stopWords[clean.toLowerCase()] && !/^\d+$/.test(clean)) {
+              candIdx.push({ idx: w, clean: clean });
+            }
+          }
+          if (candIdx.length > 0 && words.length >= 4) {
+            var pick = candIdx[Math.floor(Math.random() * candIdx.length)];
+            var maskedWords = words.slice();
+            maskedWords[pick.idx] = '______';
+            var snippet = maskedWords.join(' ');
+            if (snippet.length > 160) snippet = snippet.slice(0, 157) + '…';
+            var dist = shuffleCopy(LATE_NIGHT_MEMORY_DISTRACTORS).filter(function (d) {
+              return d.toLowerCase() !== pick.clean.toLowerCase();
+            }).slice(0, 3);
+            var opts = shuffleCopy([pick.clean].concat(dist));
+            built.push({
+              badge: item.kind === 'quote' ? 'MEMORY · SAVED QUOTE' : 'MEMORY · YOUR NOTE',
+              q: 'Fill in the missing word from this ' + (item.kind === 'quote' ? 'saved quote' : 'saved note') + ':',
+              quote: '“' + snippet + '”',
+              choices: opts,
+              answer: opts.indexOf(pick.clean),
+              note: 'Full saved ' + item.kind + ': “' + (item.text.length > 150 ? item.text.slice(0, 147) + '…' : item.text) + '”'
+            });
+            usedTexts[item.text] = true;
+          }
+        }
+
+        // 2. Who Said It? from saved favorite quotes with an author
+        var authoredQuotes = shuffleCopy(local.quotes.filter(function (q) { return q.author && q.author.length >= 2 && !usedTexts[q.text]; }));
+        for (var aq = 0; aq < authoredQuotes.length && built.length < Math.min(targetCount, 6); aq++) {
+          var qObj = authoredQuotes[aq];
+          var wrongAuthors = shuffleCopy(LATE_NIGHT_AUTHOR_DISTRACTORS).filter(function (a) {
+            return a.toLowerCase() !== qObj.author.toLowerCase();
+          }).slice(0, 3);
+          var authorOpts = shuffleCopy([qObj.author].concat(wrongAuthors));
+          built.push({
+            badge: 'MEMORY · QUOTE AUTHOR',
+            q: 'You saved this quote locally. Who actually said it?',
+            quote: '“' + (qObj.text.length > 160 ? qObj.text.slice(0, 157) + '…' : qObj.text) + '”',
+            choices: authorOpts,
+            answer: authorOpts.indexOf(qObj.author),
+            note: 'Saved in your Favorites under — ' + qObj.author + '.'
+          });
+          usedTexts[qObj.text] = true;
+        }
+
+        // 3. Truth or Fabricated 2 AM Lie? (interleaving real saved notes/quotes & fake 2 AM lies)
+        var remainingReal = realItems.filter(function (it) { return !usedTexts[it.text]; });
+        var realCursor = 0;
+        var fakeCursor = 0;
+        var truthLieTarget = Math.min(targetCount, built.length + Math.max(2, remainingReal.length * 2));
+        while (built.length < truthLieTarget && (realCursor < remainingReal.length || fakeCursor < fakePool.length)) {
+          var useReal = realCursor < remainingReal.length && (fakeCursor >= fakePool.length || Math.random() < 0.55);
+          if (useReal) {
+            var rItem = remainingReal[realCursor++];
+            built.push({
+              badge: 'TRUTH OR LIE · LOCAL VAULT',
+              q: 'Is this genuinely saved in your Notes/Quotes, or a fabricated 2 AM lie?',
+              quote: '“' + (rItem.text.length > 165 ? rItem.text.slice(0, 162) + '…' : rItem.text) + '”',
+              choices: ['Real — Saved on this device', 'Lie — Totally fabricated'],
+              answer: 0,
+              note: '100% REAL! Pulled directly from your local ' + (rItem.kind === 'quote' ? 'Favorite Quotes.' : 'Notes.')
+            });
+          } else if (fakeCursor < fakePool.length && (local.notes.length + local.quotes.length) > 0) {
+            var fakeTxt = fakePool[fakeCursor++];
+            built.push({
+              badge: 'TRUTH OR LIE · LOCAL VAULT',
+              q: 'Is this genuinely saved in your Notes/Quotes, or a fabricated 2 AM lie?',
+              quote: '“' + fakeTxt + '”',
+              choices: ['Real — Saved on this device', 'Lie — Totally fabricated'],
+              answer: 1,
+              note: 'TOTAL LIE! We made that one up locally—your vault stays clean.'
+            });
+          } else {
+            break;
+          }
+        }
+
+        // 4. Pad any remaining rounds with 2-player live Truth / Bluff side-by-side prompts
+        var livePrompts = shuffleCopy(LATE_NIGHT_TRUTH_BLUFF_PROMPTS);
+        var lpIdx = 0;
+        while (built.length < targetCount && lpIdx < livePrompts.length) {
+          built.push({
+            badge: 'TRUTH OR BLUFF · SIDE-BY-SIDE',
+            isLiveJudge: true,
+            q: livePrompts[lpIdx++],
+            quote: '',
+            choices: ['Partner guessed right — Award +1 pt', 'Fooled them / Called bluff — 0 pts'],
+            answer: 0,
+            note: 'Pass the phone or debate for 5 seconds—no timer, just laughs.'
+          });
+        }
+
+        return shuffleCopy(built).slice(0, targetCount);
+      }
+
+      function buildLateNightDeck(mode) {
+        var TOTAL = 10;
+        if (mode === 'unhinged') {
+          return shuffleCopy(LATE_NIGHT_UNHINGED_BANK).slice(0, TOTAL).map(function (item) {
+            return { badge: 'WEIRD & UNHINGED TRIVIA', q: item.q, quote: '', choices: item.choices, answer: item.answer, note: item.note };
+          });
+        }
+        if (mode === 'memory') {
+          return buildLocalTruthLieMemoryQuestions(TOTAL);
+        }
+        // Mix mode: 5 weird trivia + 5 local Truth / Lie / Memory rounds
+        var localHalf = buildLocalTruthLieMemoryQuestions(5);
+        var triviaHalf = shuffleCopy(LATE_NIGHT_UNHINGED_BANK).slice(0, TOTAL - localHalf.length).map(function (item) {
+          return { badge: 'WEIRD & UNHINGED TRIVIA', q: item.q, quote: '', choices: item.choices, answer: item.answer, note: item.note };
+        });
+        return shuffleCopy(localHalf.concat(triviaHalf)).slice(0, TOTAL);
+      }
+
+      function mountLateNightTriviaGame(container) {
+        var defaultP1 = (appState.userName && appState.userName.trim()) ? appState.userName.trim() : 'Player 1';
+        var defaultP2 = (appState.partnerName && appState.partnerName.trim()) ? appState.partnerName.trim() : 'Player 2';
+        var state = {
+          phase: 'setup',
+          mode: 'mix',
+          players: [defaultP1, defaultP2],
+          scores: [0, 0],
+          deck: [],
+          roundIdx: 0,
+          answered: false,
+          pickedIdx: -1
+        };
+
+        function render() {
+          if (state.phase === 'setup') {
+            var localInfo = collectLocalLateNightEntries();
+            var localSummary = (localInfo.notes.length + localInfo.quotes.length) > 0
+              ? ('📂 ' + localInfo.notes.length + ' saved note' + (localInfo.notes.length === 1 ? '' : 's') + ' · ' + localInfo.quotes.length + ' saved quote' + (localInfo.quotes.length === 1 ? '' : 's') + ' ready offline')
+              : '📂 0 saved notes/quotes yet — Truth/Bluff side-by-side prompts ready offline';
+
+            container.innerHTML = ''
+              + '<div class="lnt-wrap">'
+              + '  <div class="lnt-question-card">'
+              + '    <div class="lnt-q-kicker">🌙 SIDE-BY-SIDE · 10 ROUNDS · ZERO TIMERS</div>'
+              + '    <div class="lnt-q-text">Sit side-by-side, alternate turns, and wrap cleanly after 10 rapid-fire rounds.</div>'
+              + '    <div style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">' + escapeHtml(localSummary) + '</div>'
+              + '    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px;">'
+              + '      <div>'
+              + '        <label for="lnt-p1-input" style="display:block; font-size:10.5px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Player 1</label>'
+              + '        <input id="lnt-p1-input" type="text" maxlength="18" class="input-field" value="' + escapeHtml(state.players[0]) + '" placeholder="Player 1" />'
+              + '      </div>'
+              + '      <div>'
+              + '        <label for="lnt-p2-input" style="display:block; font-size:10.5px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Player 2</label>'
+              + '        <input id="lnt-p2-input" type="text" maxlength="18" class="input-field" value="' + escapeHtml(state.players[1]) + '" placeholder="Player 2" />'
+              + '      </div>'
+              + '    </div>'
+              + '    <div class="lnt-mode-grid" role="radiogroup" aria-label="Trivia deck mode">'
+              + '      <button type="button" class="lnt-mode-btn' + (state.mode === 'mix' ? ' active' : '') + '" data-lnt-mode="mix">'
+              + '        <span style="font-size:12.5px; font-weight:800;">✨ Late-Night Mix (Recommended)</span>'
+              + '        <span style="font-size:11px; color:var(--text-muted);">5 weird/unhinged trivia + 5 local Truth / Lie / Memory rounds</span>'
+              + '      </button>'
+              + '      <button type="button" class="lnt-mode-btn' + (state.mode === 'unhinged' ? ' active' : '') + '" data-lnt-mode="unhinged">'
+              + '        <span style="font-size:12.5px; font-weight:800;">🤪 Weird &amp; Unhinged Trivia</span>'
+              + '        <span style="font-size:11px; color:var(--text-muted);">10 bizarre real-world multiple-choice questions</span>'
+              + '      </button>'
+              + '      <button type="button" class="lnt-mode-btn' + (state.mode === 'memory' ? ' active' : '') + '" data-lnt-mode="memory">'
+              + '        <span style="font-size:12.5px; font-weight:800;">📝 Truth / Lie / Memory (Local Vault)</span>'
+              + '        <span style="font-size:11px; color:var(--text-muted);">Pulled from your own saved Notes &amp; Quotes + live Truth/Bluff</span>'
+              + '      </button>'
+              + '    </div>'
+              + '    <button type="button" id="lnt-start-btn" class="btn-primary-sm" style="width:100%; min-height:46px; font-size:13px; margin-top:2px;">Start 10-Round Match</button>'
+              + '  </div>'
+              + '</div>';
+
+            var modeBtns = container.querySelectorAll('[data-lnt-mode]');
+            for (var m = 0; m < modeBtns.length; m++) {
+              modeBtns[m].addEventListener('click', function () {
+                var p1El = getEl('lnt-p1-input');
+                var p2El = getEl('lnt-p2-input');
+                if (p1El) state.players[0] = p1El.value.trim() || 'Player 1';
+                if (p2El) state.players[1] = p2El.value.trim() || 'Player 2';
+                state.mode = this.getAttribute('data-lnt-mode') || 'mix';
+                triggerHaptic('tick');
+                render();
+              });
+            }
+
+            onEl('lnt-start-btn', 'click', function () {
+              var p1El = getEl('lnt-p1-input');
+              var p2El = getEl('lnt-p2-input');
+              state.players[0] = (p1El && p1El.value.trim()) ? p1El.value.trim() : 'Player 1';
+              state.players[1] = (p2El && p2El.value.trim()) ? p2El.value.trim() : 'Player 2';
+              state.scores = [0, 0];
+              state.deck = buildLateNightDeck(state.mode);
+              state.roundIdx = 0;
+              state.answered = false;
+              state.pickedIdx = -1;
+              state.phase = 'play';
+              triggerHaptic('switch');
+              render();
+            });
+            return;
+          }
+
+          if (state.phase === 'done') {
+            var s0 = state.scores[0];
+            var s1 = state.scores[1];
+            var headline = s0 === s1
+              ? '🤝 Dead Heat Tie!'
+              : ('🏆 ' + escapeHtml(s0 > s1 ? state.players[0] : state.players[1]) + ' Takes the Night!');
+            var playedCount = safeNum(appState.lateNightTriviaPlayed, 0);
+
+            container.innerHTML = ''
+              + '<div class="lnt-wrap">'
+              + '  <div class="lnt-question-card" style="text-align:center; gap:12px;">'
+              + '    <div class="lnt-q-kicker">🌙 10 ROUNDS COMPLETE</div>'
+              + '    <div style="font-size:20px; font-weight:800; color:var(--text-main);">' + headline + '</div>'
+              + '    <div class="lnt-hud">'
+              + '      <div class="lnt-player-box' + (s0 >= s1 ? ' is-turn' : '') + '">'
+              + '        <span class="lnt-player-name">' + escapeHtml(state.players[0]) + '</span>'
+              + '        <span class="lnt-player-score tabular">' + s0 + ' / 5</span>'
+              + '      </div>'
+              + '      <div class="lnt-round-center">FINAL</div>'
+              + '      <div class="lnt-player-box' + (s1 >= s0 ? ' is-turn' : '') + '">'
+              + '        <span class="lnt-player-name">' + escapeHtml(state.players[1]) + '</span>'
+              + '        <span class="lnt-player-score tabular">' + s1 + ' / 5</span>'
+              + '      </div>'
+              + '    </div>'
+              + '    <div style="font-size:12px; color:var(--text-muted); line-height:1.45;">Natural 10-question stop — zero scroll hole. Matches finished together: <strong class="tabular">' + playedCount + '</strong></div>'
+              + '    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">'
+              + '      <button type="button" id="lnt-replay-btn" class="btn-primary-sm" style="min-height:44px; font-size:12px;">Play Another 10</button>'
+              + '      <button type="button" id="lnt-done-btn" class="btn-secondary-sm" style="min-height:44px; font-size:12px;">Done for Tonight</button>'
+              + '    </div>'
+              + '  </div>'
+              + '</div>';
+
+            onEl('lnt-replay-btn', 'click', function () {
+              state.phase = 'setup';
+              triggerHaptic('tick');
+              render();
+            });
+            onEl('lnt-done-btn', 'click', function () {
+              triggerHaptic('tick');
+              closeFullscreenGame();
+            });
+            return;
+          }
+
+          // Active play phase (Round 1..10)
+          var qObj = state.deck[state.roundIdx];
+          var turnIdx = state.roundIdx % 2;
+          var activePlayer = state.players[turnIdx];
+          var letters = ['A', 'B', 'C', 'D'];
+          var choicesHtml = '';
+          for (var c = 0; c < qObj.choices.length; c++) {
+            var cls = 'lnt-choice-btn';
+            if (state.answered) {
+              if (c === qObj.answer) cls += ' is-correct';
+              else if (c === state.pickedIdx) cls += ' is-wrong';
+            }
+            choicesHtml += '<button type="button" class="' + cls + '" data-lnt-choice="' + c + '"' + (state.answered ? ' disabled' : '') + '>'
+              + '<span class="lnt-choice-key">' + (letters[c] || (c + 1)) + '</span>'
+              + '<span>' + escapeHtml(qObj.choices[c]) + '</span>'
+              + '</button>';
+          }
+
+          var revealHtml = '';
+          if (state.answered) {
+            var gotIt = state.pickedIdx === qObj.answer;
+            var verdict = qObj.isLiveJudge
+              ? (gotIt ? ('✨ Point awarded to ' + escapeHtml(activePlayer) + '!') : '🎭 Bluff called — no point this round!')
+              : (gotIt ? ('✅ Spot on, ' + escapeHtml(activePlayer) + '! (+1 pt)') : ('😅 Not quite — right answer: ' + escapeHtml(qObj.choices[qObj.answer])));
+            var nextLabel = (state.roundIdx + 1 >= state.deck.length)
+              ? 'See Final Scorecard →'
+              : ('Next Turn: ' + escapeHtml(state.players[(turnIdx + 1) % 2]) + ' (Round ' + (state.roundIdx + 2) + ') →');
+            revealHtml = ''
+              + '<div class="lnt-reveal-box">'
+              + '  <div style="font-weight:800; color:var(--text-main); margin-bottom:4px;">' + verdict + '</div>'
+              + '  <div>' + escapeHtml(qObj.note) + '</div>'
+              + '</div>'
+              + '<button type="button" id="lnt-next-btn" class="btn-primary-sm" style="width:100%; min-height:46px; font-size:13px;">' + nextLabel + '</button>';
+          }
+
+          container.innerHTML = ''
+            + '<div class="lnt-wrap">'
+            + '  <div class="lnt-hud">'
+            + '    <div class="lnt-player-box' + (turnIdx === 0 ? ' is-turn' : '') + '">'
+            + '      <span class="lnt-player-name">' + escapeHtml(state.players[0]) + '</span>'
+            + '      <span class="lnt-player-score tabular">' + state.scores[0] + '</span>'
+            + '    </div>'
+            + '    <div class="lnt-round-center tabular">ROUND<br><span style="font-size:14px; color:var(--text-main);">' + (state.roundIdx + 1) + ' / ' + state.deck.length + '</span></div>'
+            + '    <div class="lnt-player-box' + (turnIdx === 1 ? ' is-turn' : '') + '">'
+            + '      <span class="lnt-player-name">' + escapeHtml(state.players[1]) + '</span>'
+            + '      <span class="lnt-player-score tabular">' + state.scores[1] + '</span>'
+            + '    </div>'
+            + '  </div>'
+            + '  <div class="lnt-turn-banner">'
+            + '    <span>🎯 ' + escapeHtml(activePlayer) + '’s Turn</span>'
+            + '    <span style="font-size:10.5px; color:var(--text-muted); font-weight:600;">No timer · Take your pick</span>'
+            + '  </div>'
+            + '  <div class="lnt-question-card">'
+            + '    <div class="lnt-q-kicker">' + escapeHtml(qObj.badge) + '</div>'
+            + '    <div class="lnt-q-text">' + escapeHtml(qObj.q) + '</div>'
+            + (qObj.quote ? ('<div class="lnt-q-quote">' + escapeHtml(qObj.quote) + '</div>') : '')
+            + '    <div class="lnt-choices">' + choicesHtml + '</div>'
+            + revealHtml
+            + '  </div>'
+            + '</div>';
+
+          if (!state.answered) {
+            var cBtns = container.querySelectorAll('[data-lnt-choice]');
+            for (var b = 0; b < cBtns.length; b++) {
+              cBtns[b].addEventListener('click', function () {
+                if (state.answered) return;
+                var idx = parseInt(this.getAttribute('data-lnt-choice'), 10);
+                state.answered = true;
+                state.pickedIdx = idx;
+                if (idx === qObj.answer) {
+                  state.scores[turnIdx] += 1;
+                  playLateNightSfx('correct');
+                  triggerHaptic('log');
+                } else {
+                  playLateNightSfx('wrong');
+                  triggerHaptic('switch');
+                }
+                render();
+              });
+            }
+          } else {
+            onEl('lnt-next-btn', 'click', function () {
+              if (state.roundIdx + 1 >= state.deck.length) {
+                state.phase = 'done';
+                appState.lateNightTriviaPlayed = safeNum(appState.lateNightTriviaPlayed, 0) + 1;
+                saveState();
+                playLateNightSfx('finish');
+                triggerHaptic('heavy');
+              } else {
+                state.roundIdx += 1;
+                state.answered = false;
+                state.pickedIdx = -1;
+                triggerHaptic('tick');
+              }
+              render();
+            });
+          }
+        }
+
+        render();
+      }
+
       function openFullscreenGame(gameId) {
         stopActiveFsLoop();
         activeFsGameId = gameId;
@@ -29965,7 +31356,9 @@
         if (!inner) return;
         setHidden('fullscreen-game-modal', false);
         syncModalScrollLock();
-        if (gameId === 'stack') {
+        if (gameId === 'lateNightTrivia') {
+          mountLateNightTriviaGame(inner);
+        } else if (gameId === 'stack') {
           mountStackingTowerGame(inner);
         } else if (gameId === 'hoops') {
           mountBasketballHoopsGame(inner);
@@ -29986,9 +31379,380 @@
       }
       onEl('close-fs-game-btn', 'click', closeFullscreenGame);
       onEl('fs-game-inner', 'click', function (e) {
-        if (!activeFsGameId || activeFsGameId === 'stack' || activeFsGameId === 'hoops' || activeFsGameId === 'slots') return;
+        if (!activeFsGameId || activeFsGameId === 'lateNightTrivia' || activeFsGameId === 'stack' || activeFsGameId === 'hoops' || activeFsGameId === 'slots') return;
         handleClassicGameInteraction(e);
       });
+
+      // 8C. Ice Breaker Block (Weird Funny Prompts + Physical Ice-Break Shatter Animation & Synthesized Audio)
+      function initIceBreakerBlock() {
+        var ICE_BREAKER_PROMPTS = [
+          { vibe: 'weird', text: 'If a raccoon handed you a crumpled business card in a parking lot, what job title would make you actually call him?' },
+          { vibe: 'unhinged', text: 'You have to fight 1 horse-sized duck OR 100 duck-sized horses, except they both know karate. What is your game plan?' },
+          { vibe: 'weird', text: 'What completely normal human habit would be hardest to explain to a polite alien visiting for dinner?' },
+          { vibe: 'deep', text: 'What is a weirdly specific core memory that lives rent-free in your head for absolutely no useful reason?' },
+          { vibe: 'unhinged', text: 'If your phone’s autocorrect became a real person at this table, what is the first rumor it would spread about you?' },
+          { vibe: 'weird', text: 'Which household appliance do you secretly suspect has the darkest inner monologue?' },
+          { vibe: 'unhinged', text: 'You are cursed to have one dramatic movie sound effect play every time you enter a room. Which sound do you pick?' },
+          { vibe: 'weird', text: 'If animals could leave 1-star Yelp reviews on humans, what would the nearest pigeon complain about?' },
+          { vibe: 'deep', text: 'What tiny, low-stakes hill are you 100% willing to defend like a courtroom lawyer at 1 AM?' },
+          { vibe: 'weird', text: 'If you had to replace both of your hands with two kitchen utensils for a week, which combo survives?' },
+          { vibe: 'unhinged', text: 'What completely harmless crime would you commit if you knew you’d only be sentenced to 20 minutes in a bouncy castle?' },
+          { vibe: 'weird', text: 'Which flavor of potato chip feels like it was invented during a fever dream—and do you respect it?' },
+          { vibe: 'deep', text: 'If you could instantly download the skill of one very niche hobbyist—like competitive dog grooming or bell ringing—which one?' },
+          { vibe: 'unhinged', text: 'Your villain origin story can ONLY start inside a grocery store. What happened in aisle 4?' },
+          { vibe: 'weird', text: 'What food looks fancy enough to fool rich people even though it costs $1.50?' },
+          { vibe: 'weird', text: 'If ghosts are real, what is the pettiest way you would haunt someone without actually scaring them?' },
+          { vibe: 'unhinged', text: 'You wake up as the mayor of a town inhabited exclusively by golden retrievers. What is your first law?' },
+          { vibe: 'deep', text: 'What song instantly turns you into the main character staring out a rainy car window?' },
+          { vibe: 'weird', text: 'If you had to assemble a heist crew using only cartoon characters, who is driving the getaway van?' },
+          { vibe: 'unhinged', text: 'What is the worst possible thing to whisper right before blowing out birthday candles?' },
+          { vibe: 'weird', text: 'Which inanimate object in this room looks like it is currently judging our life choices?' },
+          { vibe: 'deep', text: 'If you could rewind one hilariously awkward moment just to add a laugh track behind it, which one?' },
+          { vibe: 'unhinged', text: 'You get $10,000 every time you sincerely compliment a stranger’s shoes, but you must wear clown squeakers. Do you take the deal?' },
+          { vibe: 'weird', text: 'What everyday word stops sounding real the fastest if you repeat it ten times out loud?' },
+          { vibe: 'weird', text: 'If clouds had flavors based on their shape, what does a thunderstorm taste like?' },
+          { vibe: 'unhinged', text: 'You must give a 5-minute TED Talk with zero prep time. What absurd topic could you fake your way through?' },
+          { vibe: 'deep', text: 'What was your most embarrassing childhood career dream—and would you secretly still try it for a weekend?' },
+          { vibe: 'weird', text: 'Which mythical creature would be the absolute worst roommate because of how they leave the sink?' },
+          { vibe: 'unhinged', text: 'If your sleep schedule were a restaurant, what would the health inspector write on the clipboard?' },
+          { vibe: 'weird', text: 'Is cereal a soup, is a hot dog a taco, and which culinary hot take starts the biggest argument at this table?' },
+          { vibe: 'deep', text: 'What bizarre compliment from a stranger did you receive years ago that still boosts your ego today?' },
+          { vibe: 'unhinged', text: 'A genie grants you a superpower, except it only works while you are holding a raw potato. What power do you choose?' },
+          { vibe: 'weird', text: 'What sport becomes 10x more entertaining if every athlete has to wear oversized oven mitts?' },
+          { vibe: 'weird', text: 'If dogs had podcasts, what would be the #1 episode title trending in your neighborhood?' },
+          { vibe: 'deep', text: 'What late-night snack hits completely different after midnight than it does at 2 PM?' },
+          { vibe: 'unhinged', text: 'You are trapped in an elevator with a mime who refuses to break character. How do you pass the next 40 minutes?' },
+          { vibe: 'weird', text: 'Which emoji do you use with a completely different meaning than what it was probably designed for?' },
+          { vibe: 'unhinged', text: 'If squirrels finally organized a union, what would be their top three demands?' },
+          { vibe: 'deep', text: 'If you could see one useless lifetime stat above your head—like total miles scrolled or sneezes survived—which stat do you pick?' },
+          { vibe: 'weird', text: 'What movie plot would immediately end in 4 minutes if one character just sent a normal text message?' },
+          { vibe: 'unhinged', text: 'You have to invent a new Olympic event using only things found in a junk drawer. What are the rules?' },
+          { vibe: 'weird', text: 'What is the most suspicious item to buy at 11:58 PM along with a single banana?' },
+          { vibe: 'deep', text: 'Which completely fake conspiracy theory do you wish were true just because it would make life funnier?' },
+          { vibe: 'unhinged', text: 'If you had to narrate your own morning routine like a nature documentary, what does the narrator say right after your alarm rings?' }
+        ];
+
+        var VIBE_LABELS = {
+          weird: '🧊 WEIRD',
+          unhinged: '⚡ UNHINGED',
+          deep: '🌙 LATE-NIGHT'
+        };
+
+        var SHARD_POLYGONS = [
+          'polygon(12% 0%, 100% 18%, 74% 100%, 0% 72%)',
+          'polygon(50% 0%, 100% 42%, 66% 100%, 4% 62%)',
+          'polygon(0% 18%, 82% 0%, 100% 88%, 24% 100%)',
+          'polygon(28% 0%, 96% 24%, 70% 100%, 0% 82%)',
+          'polygon(0% 0%, 100% 26%, 56% 100%)'
+        ];
+
+        var currentVibe = 'all';
+        var deck = [];
+        var deckPos = 0;
+        var currentPromptObj = ICE_BREAKER_PROMPTS[0];
+        var crackFadeTimer = null;
+        var crackClearTimer = null;
+        var joltTimer = null;
+
+        function getFilteredPrompts(vibe) {
+          if (vibe === 'all') return ICE_BREAKER_PROMPTS.slice();
+          return ICE_BREAKER_PROMPTS.filter(function (p) { return p.vibe === vibe; });
+        }
+
+        function rebuildDeck(vibe, avoidText) {
+          var pool = shuffleCopy(getFilteredPrompts(vibe));
+          if (pool.length > 1 && avoidText && pool[0].text === avoidText) {
+            var first = pool.shift();
+            pool.push(first);
+          }
+          deck = pool;
+          deckPos = 0;
+        }
+
+        function updateIceBreakerMeta() {
+          var count = safeNum(appState.iceBreakerCracks, 0);
+          setText('ice-breaker-count-meta', safeLocale(count) + ' cracked');
+        }
+
+        function playIceShatterSfx() {
+          try {
+            var ctx = ensureAudioCtx();
+            if (!ctx) return;
+            var now = ctx.currentTime;
+            // 1. Crisp frozen noise burst (crack + crunch)
+            var bufLen = Math.floor(ctx.sampleRate * 0.14);
+            var noiseBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            var ch = noiseBuf.getChannelData(0);
+            for (var i = 0; i < bufLen; i++) {
+              var env = Math.pow(1 - i / bufLen, 1.8);
+              ch[i] = (Math.random() * 2 - 1) * env;
+            }
+            var src = ctx.createBufferSource();
+            src.buffer = noiseBuf;
+            var bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(3400, now);
+            bp.Q.setValueAtTime(1.4, now);
+            var nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.16, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            src.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(ctx.destination);
+            src.start(now);
+
+            // 2. Three crystalline high icy chime shards
+            var freqs = [2280 + Math.random() * 280, 3140 + Math.random() * 320, 4120 + Math.random() * 440];
+            for (var f = 0; f < freqs.length; f++) {
+              var osc = ctx.createOscillator();
+              var g = ctx.createGain();
+              var offset = f * 0.022;
+              osc.type = f === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(freqs[f], now + offset);
+              osc.frequency.exponentialRampToValueAtTime(freqs[f] * 0.86, now + offset + 0.16);
+              g.gain.setValueAtTime(0.0001, now + offset);
+              g.gain.exponentialRampToValueAtTime(0.055 / (f + 1), now + offset + 0.006);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.17);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.19);
+            }
+
+            // 3. Subtle cold glacier thump
+            var sub = ctx.createOscillator();
+            var sGain = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(125, now);
+            sub.frequency.exponentialRampToValueAtTime(48, now + 0.11);
+            sGain.gain.setValueAtTime(0.085, now);
+            sGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+            sub.connect(sGain);
+            sGain.connect(ctx.destination);
+            sub.start(now);
+            sub.stop(now + 0.13);
+          } catch (e) {}
+        }
+
+        function updateCrackSvgOrigin(relXRatio, relYRatio) {
+          var svg = getEl('ice-crack-svg');
+          if (!svg) return;
+          var cx = Math.round(Math.max(0.14, Math.min(0.86, relXRatio)) * 320);
+          var cy = Math.round(Math.max(0.18, Math.min(0.82, relYRatio)) * 150);
+          var rays = 7;
+          var mainPaths = '';
+          var accentPaths = '';
+          for (var r = 0; r < rays; r++) {
+            var baseAng = (Math.PI * 2 * r) / rays + (Math.random() * 0.36 - 0.18);
+            var len1 = 36 + Math.random() * 28;
+            var len2 = len1 + 38 + Math.random() * 44;
+            var len3 = len2 + 44 + Math.random() * 58;
+            var x1 = Math.round(cx + Math.cos(baseAng) * len1);
+            var y1 = Math.round(cy + Math.sin(baseAng) * len1);
+            var ang2 = baseAng + (Math.random() * 0.45 - 0.225);
+            var x2 = Math.round(cx + Math.cos(ang2) * len2);
+            var y2 = Math.round(cy + Math.sin(ang2) * len2);
+            var ang3 = ang2 + (Math.random() * 0.4 - 0.2);
+            var x3 = Math.round(cx + Math.cos(ang3) * len3);
+            var y3 = Math.round(cy + Math.sin(ang3) * len3);
+            mainPaths += '<path d="M' + cx + ' ' + cy + ' L' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + ' L' + x3 + ' ' + y3 + '" />';
+            if (r % 2 === 0) {
+              var bAng = baseAng + (Math.random() < 0.5 ? 0.65 : -0.65);
+              var bx = Math.round(x1 + Math.cos(bAng) * (24 + Math.random() * 22));
+              var by = Math.round(y1 + Math.sin(bAng) * (24 + Math.random() * 22));
+              accentPaths += '<path d="M' + x1 + ' ' + y1 + ' L' + bx + ' ' + by + '" />';
+            }
+          }
+          svg.innerHTML = '<g stroke="#e0f2fe" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">' + mainPaths + '</g>'
+            + '<g stroke="#38bdf8" stroke-width="1.15" fill="none" opacity="0.88">' + accentPaths + '</g>';
+        }
+
+        function triggerIceShatterVisual(clientX, clientY) {
+          var stage = getEl('ice-breaker-stage');
+          var svg = getEl('ice-crack-svg');
+          var promptEl = getEl('ice-breaker-prompt');
+          if (!stage) return;
+
+          var rect = stage.getBoundingClientRect();
+          var originX = rect.width * 0.5;
+          var originY = rect.height * 0.5;
+          if (typeof clientX === 'number' && typeof clientY === 'number' && rect.width > 0 && rect.height > 0) {
+            originX = Math.max(14, Math.min(rect.width - 14, clientX - rect.left));
+            originY = Math.max(14, Math.min(rect.height - 14, clientY - rect.top));
+          }
+
+          updateCrackSvgOrigin(rect.width > 0 ? originX / rect.width : 0.5, rect.height > 0 ? originY / rect.height : 0.5);
+
+          // 1. Re-trigger block jolt every single click
+          stage.classList.remove('is-cracking');
+          void stage.offsetWidth;
+          stage.classList.add('is-cracking');
+          if (joltTimer) clearTimeout(joltTimer);
+          joltTimer = setTimeout(function () { stage.classList.remove('is-cracking'); }, 320);
+
+          // 2. Pop prompt text
+          if (promptEl) {
+            promptEl.classList.remove('is-popping');
+            void promptEl.offsetWidth;
+            promptEl.classList.add('is-popping');
+          }
+
+          // 3. Flash radial fracture lines
+          if (svg) {
+            if (crackFadeTimer) clearTimeout(crackFadeTimer);
+            if (crackClearTimer) clearTimeout(crackClearTimer);
+            svg.classList.remove('is-fading');
+            svg.classList.add('is-visible');
+            crackFadeTimer = setTimeout(function () {
+              svg.classList.remove('is-visible');
+              svg.classList.add('is-fading');
+            }, 340);
+            crackClearTimer = setTimeout(function () {
+              svg.classList.remove('is-fading');
+            }, 900);
+          }
+
+          // 4. Spawn impact ring + 14 flying polygonal ice shards
+          var ring = document.createElement('span');
+          ring.className = 'ice-flash-ring';
+          ring.style.left = originX + 'px';
+          ring.style.top = originY + 'px';
+          stage.appendChild(ring);
+          setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 460);
+
+          var shardCount = 14;
+          for (var s = 0; s < shardCount; s++) {
+            var shard = document.createElement('span');
+            shard.className = 'ice-shard';
+            var size = 7 + Math.round(Math.random() * 11);
+            var angle = (Math.PI * 2 * s) / shardCount + (Math.random() * 0.45 - 0.225);
+            var dist = 42 + Math.random() * 98;
+            var dx = Math.round(Math.cos(angle) * dist);
+            var dy = Math.round(Math.sin(angle) * dist + 18); // slight downward gravity pull
+            var rot = Math.round((Math.random() < 0.5 ? -1 : 1) * (110 + Math.random() * 210));
+            shard.style.width = size + 'px';
+            shard.style.height = Math.round(size * (0.65 + Math.random() * 0.6)) + 'px';
+            shard.style.left = (originX - size / 2) + 'px';
+            shard.style.top = (originY - size / 2) + 'px';
+            shard.style.clipPath = SHARD_POLYGONS[s % SHARD_POLYGONS.length];
+            shard.style.setProperty('--sx', dx + 'px');
+            shard.style.setProperty('--sy', dy + 'px');
+            shard.style.setProperty('--sr', rot + 'deg');
+            stage.appendChild(shard);
+            (function (el) {
+              setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 620);
+            })(shard);
+          }
+        }
+
+        function breakIceNext(clientX, clientY) {
+          if (deckPos >= deck.length) {
+            rebuildDeck(currentVibe, currentPromptObj ? currentPromptObj.text : '');
+          }
+          currentPromptObj = deck[deckPos++];
+          setText('ice-breaker-vibe-label', VIBE_LABELS[currentPromptObj.vibe] || '🧊 ICE BREAKER');
+          setText('ice-breaker-index-label', deckPos + ' / ' + deck.length);
+          setText('ice-breaker-prompt', currentPromptObj.text);
+
+          appState.iceBreakerCracks = safeNum(appState.iceBreakerCracks, 0) + 1;
+          updateIceBreakerMeta();
+          saveState();
+
+          playIceShatterSfx();
+          triggerHaptic('heavy');
+          triggerIceShatterVisual(clientX, clientY);
+        }
+
+        // Initialize deck & counter
+        rebuildDeck('all', '');
+        if (deck.length > 0) {
+          currentPromptObj = deck[0];
+          deckPos = 1;
+          setText('ice-breaker-vibe-label', VIBE_LABELS[currentPromptObj.vibe] || '🧊 WEIRD');
+          setText('ice-breaker-index-label', '1 / ' + deck.length);
+          setText('ice-breaker-prompt', currentPromptObj.text);
+        }
+        updateIceBreakerMeta();
+
+        // Accordion toggle
+        onEl('toggle-ice-breaker-btn', 'click', function () {
+          var body = getEl('ice-breaker-body');
+          var chev = getEl('ice-breaker-chevron');
+          if (!body) return;
+          var willOpen = body.classList.contains('hidden');
+          body.classList.toggle('hidden', !willOpen);
+          this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (chev) chev.classList.toggle('open', willOpen);
+          triggerHaptic('tick');
+        });
+
+        // Vibe filter buttons
+        var vibeBtns = document.querySelectorAll('[data-ice-vibe]');
+        for (var v = 0; v < vibeBtns.length; v++) {
+          vibeBtns[v].addEventListener('click', function () {
+            var nextVibe = this.getAttribute('data-ice-vibe') || 'all';
+            currentVibe = nextVibe;
+            for (var k = 0; k < vibeBtns.length; k++) {
+              vibeBtns[k].classList.toggle('active', vibeBtns[k] === this);
+            }
+            rebuildDeck(currentVibe, currentPromptObj ? currentPromptObj.text : '');
+            breakIceNext(null, null);
+          });
+        }
+
+        // Click / tap anywhere on the ice block stage
+        onEl('ice-breaker-stage', 'click', function (ev) {
+          var cx = (ev && typeof ev.clientX === 'number' && ev.clientX > 0) ? ev.clientX : null;
+          var cy = (ev && typeof ev.clientY === 'number' && ev.clientY > 0) ? ev.clientY : null;
+          breakIceNext(cx, cy);
+        });
+        onEl('ice-breaker-stage', 'keydown', function (ev) {
+          if (ev && (ev.key === 'Enter' || ev.key === ' ')) {
+            ev.preventDefault();
+            breakIceNext(null, null);
+          }
+        });
+
+        // Primary Break Ice CTA button
+        onEl('ice-breaker-crack-btn', 'click', function () {
+          breakIceNext(null, null);
+        });
+
+        // Copy prompt button
+        onEl('ice-breaker-copy-btn', 'click', function () {
+          var txt = currentPromptObj ? currentPromptObj.text : '';
+          if (!txt) return;
+          triggerHaptic('tick');
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(txt).then(function () {
+              showToast('🧊 Copied ice breaker!');
+            }).catch(function () {
+              showToast('🧊 Ready to ask out loud!');
+            });
+          } else {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = txt;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              showToast('🧊 Copied ice breaker!');
+            } catch (e) {
+              showToast('🧊 Ready to ask out loud!');
+            }
+          }
+        });
+
+        // Quick-launch Late-Night Trivia right from Ice Breaker
+        onEl('ice-breaker-trivia-link-btn', 'click', function () {
+          triggerHaptic('switch');
+          openFullscreenGame('lateNightTrivia');
+        });
+      }
+      initIceBreakerBlock();
 
       // 9. Mad Libs Block (5 creative stories directly under Games)
       var MAD_LIBS_STORIES = [
@@ -37193,7 +38957,13 @@
               document.addEventListener('visibilitychange', function () {
                 if (document.visibilityState === 'visible') checkSwUpdate();
               });
-              window.addEventListener('online', checkSwUpdate);
+              window.addEventListener('online', function () {
+                checkSwUpdate();
+                try { showToast('✅ Back online — Checking for updates'); } catch (e) {}
+              });
+              window.addEventListener('offline', function () {
+                try { showToast('📡 Offline Mode — Saved data & games work locally'); } catch (e) {}
+              });
             }).catch(function () {});
           });
         }
